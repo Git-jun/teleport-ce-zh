@@ -121,6 +121,8 @@ const Panel = styled.section`
 `;
 export function AssetBook({ clusterId }: { clusterId: string }) {
   const [book, set] = useState<Book>();
+  type Row = Pick<Asset, 'IP' | 'Alias' | 'Note' | 'Group'> & { ID: string };
+  const [batch, setBatch] = useState<{ rows: Row[]; revision: number }>();
   const [open, toggle] = useState(false);
   const [group, select] = useState('*');
   const [query, search] = useState('');
@@ -143,6 +145,14 @@ export function AssetBook({ clusterId }: { clusterId: string }) {
         ...data,
       });
       set(next);
+      if (Action === 'batch') setBatch(undefined);
+      if (Action === 'stop')
+        window.alert(
+          t(
+            'Stop queued. Verify after heartbeat expiry.',
+            '下线已提交，等待心跳过期后核实。'
+          )
+        );
       if (Action !== 'read') {
         check([]);
         target('');
@@ -352,7 +362,96 @@ export function AssetBook({ clusterId }: { clusterId: string }) {
                   >
                     {t('Bulk notes', '批量备注')}
                   </button>
+                  <button
+                    disabled={
+                      busy ||
+                      !!batch ||
+                      !selected.length ||
+                      selected.length > 500
+                    }
+                    onClick={() =>
+                      setBatch({
+                        revision: book.Revision,
+                        rows: selected.map((ID) => {
+                          const { Alias, IP, Note, Group } = book.Assets[ID];
+                          return { ID, Alias, IP, Note, Group };
+                        }),
+                      })
+                    }
+                  >
+                    {t('Bulk edit', '批量编辑')}
+                  </button>
                 </header>
+                {batch && (
+                  <section>
+                    <strong>
+                      {t('Review before saving', '逐行核对后统一保存')} ·{' '}
+                      {batch.rows.length}
+                    </strong>
+                    {batch.rows.map((row, i) => (
+                      <header key={row.ID}>
+                        <b title={row.ID}>{book.Assets[row.ID]?.Name}</b>
+                        {(['Alias', 'IP', 'Note', 'Group'] as const).map(
+                          (key, k) => {
+                            const label = t(
+                              key,
+                              ['别名', '台账 IP', '备注', '分组'][k]
+                            );
+                            const change = (value: string) =>
+                              setBatch({
+                                ...batch,
+                                rows: batch.rows.map((old, j) =>
+                                  i === j ? { ...old, [key]: value } : old
+                                ),
+                              });
+                            return (
+                              <label key={key}>
+                                {label}{' '}
+                                {key === 'Group' ? (
+                                  <select
+                                    value={row.Group}
+                                    onChange={(e) => change(e.target.value)}
+                                  >
+                                    <option value="">
+                                      {t('Ungrouped', '未分组')}
+                                    </option>
+                                    {groups.map((g) => (
+                                      <option key={g}>{g}</option>
+                                    ))}
+                                  </select>
+                                ) : (
+                                  <input
+                                    value={row[key]}
+                                    onChange={(e) => change(e.target.value)}
+                                  />
+                                )}
+                              </label>
+                            );
+                          }
+                        )}
+                      </header>
+                    ))}
+                    <button
+                      disabled={busy || batch.revision !== book.Revision}
+                      onClick={() =>
+                        run('batch', {
+                          Rows: batch.rows,
+                          Revision: batch.revision,
+                        })
+                      }
+                    >
+                      {t('Save all', '全部保存')}
+                    </button>
+                    <button disabled={busy} onClick={() => setBatch(undefined)}>
+                      {t('Cancel', '取消')}
+                    </button>
+                    {batch.revision !== book.Revision &&
+                      t(
+                        'Inventory changed. Reopen editor.',
+                        '数据已更新，请重新打开编辑器。'
+                      )}
+                  </section>
+                )}
                 <div className={cards ? 'cards' : 'list'}>
                   {visible.map(([id, a]) => (
                     <article
@@ -454,33 +553,23 @@ export function AssetBook({ clusterId }: { clusterId: string }) {
                         <button
                           disabled={
                             !book.ServiceControl ||
+                            !a.Online ||
                             busy ||
                             a.Name === 'ops-teleport'
                           }
                           title={t(
-                            'Independent recovery channel required',
-                            '需独立恢复通道及启停权限'
+                            'Requires operator role and root login',
+                            '需要下线权限及目标机 root 登录权限'
                           )}
                           onClick={() => {
-                            const label = a.Online
-                              ? t(
-                                  'Stop agent and disconnect sessions',
-                                  '停止 Agent 并中断连接'
-                                )
-                              : t('Start agent', '启动 Agent');
-                            if (
-                              prompt(
-                                `${label}: ${a.Name}\n${id}\n${t('Type node name to confirm', '输入真实节点名称确认')}`
-                              ) === a.Name
-                            )
-                              void run(a.Online ? 'stop' : 'start', {
-                                IDs: [id],
-                              });
+                            const Confirm = prompt(
+                              `${t('Stop Agent, disable startup and disconnect sessions. Manual rejoin required.', '停止 Agent 并禁用自启，现有会话将断开，需手动重新接入。')}\n${a.Name} · ${a.IP || '—'}\n${id}\n${t('Type node name to confirm', '输入真实节点名称确认')}`
+                            );
+                            if (Confirm && Confirm === a.Name)
+                              void run('stop', { Confirm, IDs: [id] });
                           }}
                         >
-                          {a.Online
-                            ? t('Stop agent', '下线')
-                            : t('Start agent', '启动节点')}
+                          {t('Stop agent', '下线')}
                         </button>
                       </footer>
                     </article>
@@ -488,8 +577,8 @@ export function AssetBook({ clusterId }: { clusterId: string }) {
                 </div>
                 <small>
                   {t(
-                    'Registration is not a connectivity test. Agent stop requires a separate recovery channel.',
-                    '注册状态不代表 SSH 可连接。未绑定独立恢复通道时，禁止停止 Agent。'
+                    'Registration is not a connectivity test. Queued stops require independent verification.',
+                    '注册状态不代表 SSH 可连接。下线已提交不代表停服成功，请核实节点状态。'
                   )}
                 </small>
                 <details>

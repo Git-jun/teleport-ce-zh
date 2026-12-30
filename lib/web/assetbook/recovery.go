@@ -3,45 +3,18 @@ package assetbook
 
 import (
 	"context"
-	"encoding/json"
-	"io"
-	"net"
-	"time"
+	"regexp"
 )
 
-// Recovery is a separate, administrator-provisioned service on a protected
-// Unix socket. It owns the UUID allowlist and independently verified channel.
-// No shell, host address, credential or command can be passed by the browser.
-type Request struct{ Cluster, Actor, Action, ID string }
-type Reply struct {
-	ID, State   string
-	Recoverable bool
-}
+var hostID = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
 
-func Recovery(ctx context.Context, socket string, r Request) error {
-	if r.ID == "" || r.Actor == "" || r.Cluster == "" || (r.Action != "start" && r.Action != "stop" && r.Action != "check") {
+// A successful exit confirms scheduling, not service shutdown. No shell text
+// is supplied by the browser. The timer runs outside the agent cgroup.
+func QueueStop(ctx context.Context, id, self string, run func(context.Context, []string) error) error {
+	if !hostID.MatchString(id) || !hostID.MatchString(self) || id == self {
 		return Invalid
 	}
-	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
-	defer cancel()
-	conn, e := (&net.Dialer{}).DialContext(ctx, "unix", socket)
-	if e != nil {
-		return e
-	}
-	defer conn.Close()
-	deadline, _ := ctx.Deadline()
-	if e = conn.SetDeadline(deadline); e != nil {
-		return e
-	}
-	if e = json.NewEncoder(conn).Encode(r); e != nil {
-		return e
-	}
-	var reply Reply
-	if e = json.NewDecoder(io.LimitReader(conn, 4096)).Decode(&reply); e != nil {
-		return e
-	}
-	if !reply.Recoverable || reply.ID != r.ID || r.Action == "stop" && reply.State != "inactive" || r.Action == "start" && reply.State != "active" {
-		return Invalid
-	}
-	return nil
+	const check = `test "$(/usr/bin/id -u)" = 0 && test "$(/usr/bin/cat /var/lib/teleport/host_uuid)" = `
+	const schedule = ` && /usr/bin/systemctl is-active --quiet teleport.service && /usr/bin/systemd-run --quiet --collect --unit=teleport-inventory-stop --on-active=5s /usr/bin/systemctl disable --now teleport.service`
+	return run(ctx, []string{check + id + schedule})
 }

@@ -17,9 +17,12 @@ type Asset struct {
 	Name, IP, Alias, Note, Group string
 	Labels                       map[string]string
 	Online                       bool
-	Seen                         time.Time
+	Seen, StopRequested          time.Time
 }
+type Patch struct{ ID, Alias, IP, Note, Group string }
 type Change struct {
+	Rows                 []Patch
+	Confirm              string
 	Action, Group, Value string
 	IDs                  []string
 	Alias, Note, IP      *string
@@ -109,6 +112,27 @@ func (b *Book) Apply(actor string, c Change) error {
 			}
 		}
 		slices.Sort(b.Groups)
+	case "batch":
+		if len(c.Rows) == 0 || len(c.Rows) > 500 {
+			return Invalid
+		}
+		seen := map[string]bool{}
+		c.IDs = nil
+		for _, p := range c.Rows {
+			if _, ok := b.Assets[p.ID]; !ok || seen[p.ID] || !valid(p.Alias, 240) || !valid(p.Note, 1200) || (p.IP != "" && net.ParseIP(p.IP) == nil) || (p.Group != "" && !has(p.Group)) {
+				return Invalid
+			}
+			seen[p.ID] = true
+			c.IDs = append(c.IDs, p.ID)
+		}
+		for _, p := range c.Rows {
+			a := b.Assets[p.ID]
+			a.Alias = p.Alias
+			a.IP = p.IP
+			a.Note = p.Note
+			a.Group = p.Group
+			b.Assets[p.ID] = a
+		}
 	case "move", "edit":
 		if len(c.IDs) == 0 || len(c.IDs) > 500 || c.Action == "move" && c.Group != "" && !has(c.Group) {
 			return Invalid

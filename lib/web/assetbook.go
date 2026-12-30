@@ -2,18 +2,22 @@
 package web
 
 import (
+	"context"
 	"encoding/json"
 	"github.com/google/uuid"
 	"github.com/gravitational/teleport/api/types"
+	tpclient "github.com/gravitational/teleport/lib/client"
 	"github.com/gravitational/teleport/lib/reversetunnelclient"
 	"github.com/gravitational/teleport/lib/web/assetbook"
 	"github.com/gravitational/trace"
 	"github.com/julienschmidt/httprouter"
+	"io"
 	"net"
 	"net/http"
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"sync"
 	"time"
 )
@@ -87,7 +91,7 @@ func (h *Handler) assetBook(w http.ResponseWriter, r *http.Request, _ httprouter
 	actor := s.GetUser()
 	switch c.Action {
 	case "read":
-	case "pause", "resume", "stop", "start":
+	case "pause", "resume", "stop":
 		if len(c.IDs) != 1 || h.cfg.HostUUID == "" || c.IDs[0] == h.cfg.HostUUID {
 			return nil, trace.AccessDenied("protected or invalid target")
 		}
@@ -96,28 +100,47 @@ func (h *Handler) assetBook(w http.ResponseWriter, r *http.Request, _ httprouter
 		if !ok || uuid.Validate(id) != nil || a.Name == "ops-teleport" {
 			return nil, trace.AccessDenied("protected or unknown target")
 		}
-		if c.Action == "stop" || c.Action == "start" {
-			if !slices.Contains(identity.Groups, "asset-service-operator") || (c.Action == "stop" && !a.Online) {
+		if c.Action == "stop" {
+			if !slices.Contains(identity.Groups, "asset-service-operator") || !a.Online || c.Confirm == "" || c.Confirm != a.Name {
 				return nil, trace.AccessDenied("operator permission and verified target required")
 			}
-			socket := filepath.Join(dir, "recovery.sock")
-			req := assetbook.Request{Cluster: b.Cluster, Actor: actor, Action: "check", ID: id}
-			if assetbook.Recovery(ctx, socket, req) != nil {
-				return nil, trace.AccessDenied("independent recovery channel not verified")
+			if time.Since(a.StopRequested) < time.Minute {
+				return nil, trace.BadParameter("stop already requested")
 			}
+			stopCtx, cancel := context.WithTimeout(ctx, 20*time.Second)
+			defer cancel()
+			cfg, e := makeTeleportClientConfig(stopCtx, s)
+			if e != nil {
+				return nil, trace.Wrap(e)
+			}
+			if e = cfg.ParseProxyHost(h.ProxyHostPort()); e != nil {
+				return nil, trace.Wrap(e)
+			}
+			cfg.SiteName = b.Cluster
+			cfg.Host = id
+			cfg.HostLogin = "root"
+			cfg.ClientAddr = r.RemoteAddr
+			cfg.Stdin = strings.NewReader("")
+			cfg.Stdout = io.Discard
+			cfg.Stderr = io.Discard
+			tc, e := tpclient.NewClient(cfg)
+			if e != nil {
+				return nil, trace.Wrap(e)
+			}
+			a.StopRequested = now
+			b.Assets[id] = a
 			b.Record(actor, assetbook.Change{Action: c.Action + "-requested", IDs: c.IDs})
 			if err := b.Save(path); err != nil {
 				return nil, trace.Wrap(err)
 			}
-			req.Action = c.Action
-			if assetbook.Recovery(ctx, socket, req) != nil {
+			if assetbook.QueueStop(stopCtx, id, h.cfg.HostUUID, func(ctx context.Context, args []string) error { return tc.SSH(ctx, args) }) != nil {
 				b.Record(actor, assetbook.Change{Action: c.Action + "-unconfirmed", IDs: c.IDs})
 				if err := b.Save(path); err != nil {
 					return nil, trace.Wrap(err)
 				}
 				return nil, trace.BadParameter("agent state unconfirmed; verify independently before retrying")
 			}
-			b.Record(actor, assetbook.Change{Action: c.Action, IDs: c.IDs})
+			b.Record(actor, assetbook.Change{Action: "stop-queued", IDs: c.IDs})
 			dirty = true
 			break
 		}
@@ -161,8 +184,7 @@ func (h *Handler) assetBook(w http.ResponseWriter, r *http.Request, _ httprouter
 			return nil, trace.Wrap(err, "inventory write failed; check native lock state before retrying")
 		}
 	}
-	info, statErr := os.Lstat(filepath.Join(dir, "recovery.sock"))
-	enabled := statErr == nil && info.Mode()&os.ModeSocket != 0 && slices.Contains(identity.Groups, "asset-service-operator")
+	enabled := h.cfg.HostUUID != "" && slices.Contains(identity.Groups, "asset-service-operator")
 	return struct {
 		assetbook.Book
 		ServiceControl bool
