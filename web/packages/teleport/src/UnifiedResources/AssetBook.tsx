@@ -250,7 +250,7 @@ export function AssetBook({
         ...data,
       });
       set(next);
-      if (Action === 'add' || Action === 'rename') {
+      if (Action === 'add' || Action === 'rename' || Action === 'remove') {
         setFolder(undefined);
         fold([]);
       }
@@ -303,8 +303,7 @@ export function AssetBook({
   const selected = visible.map(([id]) => id).filter((id) => ids.includes(id));
   function manage(Action: string) {
     if (Action === 'remove') {
-      if (confirm(t('Delete empty group?', '删除空分组？') + group))
-        void run(Action, { Group: group });
+      setFolder({ action: 'remove', value: group });
       return;
     }
     setFolder({
@@ -417,7 +416,35 @@ export function AssetBook({
                         </button>
                       </div>
                     ))}
-                  {folder && (
+                  {folder?.action === 'remove' && folder.value === group && (
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        void run('remove', { Group: group });
+                      }}
+                    >
+                      <strong>
+                        {t('Delete empty group?', '确认删除空分组？')} {group}
+                      </strong>
+                      <button
+                        type="submit"
+                        disabled={
+                          busy ||
+                          rows.some(([, a]) => inside(group, a)) ||
+                          groups.some((g) => g.startsWith(group + '/'))
+                        }
+                      >
+                        {t('Confirm deletion', '确认删除')}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setFolder(undefined)}
+                      >
+                        {t('Cancel', '取消')}
+                      </button>
+                    </form>
+                  )}
+                  {folder && folder.action !== 'remove' && (
                     <form
                       onSubmit={(e) => {
                         e.preventDefault();
