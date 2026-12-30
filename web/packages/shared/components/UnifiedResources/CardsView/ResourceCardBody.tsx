@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { UiText } from 'shared/libs/webLocale';
 import styled from 'styled-components';
 
@@ -108,7 +109,7 @@ export function ResourceCardBody({
             }}
             onClick={onMoreLabelsClick}
           >
-            + {numMoreLabels} more
+            + {numMoreLabels} {uiLabel('more')}
           </MoreLabelsButton>
           {labels.map((label, i) => {
             let kind: LabelKind = 'secondary';

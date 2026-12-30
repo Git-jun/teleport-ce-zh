@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 import styled from 'styled-components';
 
@@ -103,22 +104,32 @@ export function CreateAppAccess() {
     <Validation>
       {({ validator }) => (
         <>
-          <Header>Enable Access to AWS with Teleport Application Access</Header>
+          <Header>
+            {uiLabel('Enable Access to AWS with Teleport Application Access')}
+          </Header>
           <P mt={1} mb={3}>
-            An application will be created that will use the selected AWS OIDC
-            Integration <Mark>{agentMeta.awsIntegration.name}</Mark> for
-            proxying access to AWS Management Console, AWS CLI, and AWS APIs.
+            {uiLabel(
+              'An application will be created that will use the selected AWS OIDC Integration'
+            )}{' '}
+            <Mark>{agentMeta.awsIntegration.name}</Mark>{' '}
+            {uiLabel(
+              'for proxying access to AWS Management Console, AWS CLI, and AWS APIs.'
+            )}
           </P>
           {attempt.status === 'error' && (
             <Danger mt={3}>{attempt.statusText}</Danger>
           )}
           <Container>
-            <H3>Step 1</H3>
+            <H3>{uiLabel('Step 1')}</H3>
             <Flex alignItems="center" gap={1} mb={1}>
-              <Subtitle3>Configure your AWS IAM permissions</Subtitle3>
+              <Subtitle3>
+                {uiLabel('Configure your AWS IAM permissions')}
+              </Subtitle3>
               <IconTooltip sticky={true} maxWidth={450}>
-                The following IAM permissions will be added as an inline policy
-                named <Mark>{IAM_POLICY_NAME}</Mark> to IAM role{' '}
+                {uiLabel(
+                  'The following IAM permissions will be added as an inline policy named'
+                )}{' '}
+                <Mark>{IAM_POLICY_NAME}</Mark> {uiLabel('to IAM role')}{' '}
                 <Mark>{iamRoleName}</Mark>
                 <Box mb={2}>
                   <EditorWrapper $height={250}>
@@ -132,14 +143,14 @@ export function CreateAppAccess() {
               </IconTooltip>
             </Flex>
             <P mb={2}>
-              Run the command below on your{' '}
+              {uiLabel('Run the command below on your')}{' '}
               <Link
                 href="https://console.aws.amazon.com/cloudshell/home"
                 target="_blank"
               >
-                AWS CloudShell
+                {uiLabel('AWS CloudShell')}
               </Link>{' '}
-              to configure your IAM permissions.
+              {uiLabel('to configure your IAM permissions.')}
             </P>
             <TextSelectCopyMulti
               lines={[{ text: `bash -c "$(curl '${scriptUrl}')"` }]}
@@ -147,9 +158,9 @@ export function CreateAppAccess() {
           </Container>
 
           <Container mt={4}>
-            <H3>Step 2 (Optional)</H3>
+            <H3>{uiLabel('Step 2 (Optional)')}</H3>
             <Flex alignItems="center" gap={1} mb={2}>
-              <Subtitle3>Add Labels</Subtitle3>
+              <Subtitle3>{uiLabel('Add Labels')}</Subtitle3>
               <ResourceLabelTooltip resourceKind="app" />
             </Flex>
             <LabelsCreater

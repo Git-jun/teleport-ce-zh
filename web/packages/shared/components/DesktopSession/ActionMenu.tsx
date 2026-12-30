@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import * as Icons from 'design/Icon';
 import { MenuIcon, MenuItem, MenuItemIcon } from 'shared/components/MenuAction';
 
@@ -34,7 +35,7 @@ export default function ActionMenu(props: Props) {
       buttonIconProps={{
         color: buttonIconColor,
         style: { fontSize: '20px', borderRadius: '8px' },
-        title: 'More actions',
+        title: uiLabel('More actions'),
         // square highlight instead of default circle
         css: 'border-radius: 0',
       }}
@@ -43,16 +44,16 @@ export default function ActionMenu(props: Props) {
       {showShareDirectory && (
         <MenuItem onClick={onShareDirectory}>
           <MenuItemIcon as={Icons.FolderPlus} mr="2" />
-          Share Directory
+          {uiLabel('Share Directory')}
         </MenuItem>
       )}
       <MenuItem onClick={onCtrlAltDel}>
         <MenuItemIcon as={Icons.Keyboard} mr="2" />
-        Send Ctrl+Alt+Del
+        {uiLabel('Send Ctrl+Alt+Del')}
       </MenuItem>
       <MenuItem onClick={onDisconnect}>
         <MenuItemIcon as={Icons.PowerSwitch} mr="2" />
-        Disconnect
+        {uiLabel('Disconnect')}
       </MenuItem>
     </MenuIcon>
   );

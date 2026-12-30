@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useRef, useState } from 'react';
 import { Prompt } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -178,11 +179,11 @@ export function NewLockView(props: Props) {
               as={Link}
               size="large"
               mr={2}
-              title="Go Back"
+              title={uiLabel('Go Back')}
               to={cfg.getLocksRoute()}
               style={{ cursor: 'pointer', textDecoration: 'none' }}
             />
-            <Box>New Lock Request</Box>
+            <Box>{uiLabel('New Lock Request')}</Box>
           </Flex>
         </FeatureHeaderTitle>
       </FeatureHeader>
@@ -265,7 +266,10 @@ function CheckoutFooter({
         background: ${({ theme }) => theme.colors.spotBackground[0]};
       `}
     >
-      <Text bold>Targets Added ({numAddedResources})</Text>
+      <Text bold>
+        {uiLabel('Targets Added (')}
+        {numAddedResources})
+      </Text>
       <Box>
         {numAddedResources > 0 && (
           <ButtonSecondary
@@ -274,7 +278,7 @@ function CheckoutFooter({
             onClick={() => clearSelectedResources()}
             disabled={isProcessing}
           >
-            Clear Selections
+            {uiLabel('Clear Selections')}
           </ButtonSecondary>
         )}
         <ButtonPrimary
@@ -282,7 +286,7 @@ function CheckoutFooter({
           onClick={() => setShowCheckout(true)}
           disabled={!numAddedResources || isProcessing}
         >
-          Proceed to Lock
+          {uiLabel('Proceed to Lock')}
         </ButtonPrimary>
       </Box>
     </Flex>

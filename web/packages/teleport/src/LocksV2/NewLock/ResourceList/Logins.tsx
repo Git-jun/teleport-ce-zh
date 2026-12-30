@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useState } from 'react';
 
 import { Box, ButtonSecondary, Flex, Input, Text } from 'design';
@@ -42,9 +43,11 @@ export function Logins(props: LoginsProps) {
   return (
     <Box>
       <Text mb={3}>
-        Listing logins are not supported. Use the input box below to manually
-        define a login to lock. <br />
-        Double check the spelling before adding.
+        {uiLabel(
+          'Listing logins are not supported. Use the input box below to manually define a login to lock.'
+        )}{' '}
+        <br />
+        {uiLabel('Double check the spelling before adding.')}
       </Text>
       <Flex
         alignItems="center"
@@ -55,7 +58,7 @@ export function Logins(props: LoginsProps) {
       >
         <Input
           autoFocus
-          placeholder={`Enter a login name to lock`}
+          placeholder={uiLabel('Enter a login name to lock')}
           width={500}
           value={loginInput}
           onChange={e => setLoginInput(e.currentTarget.value)}
@@ -67,7 +70,7 @@ export function Logins(props: LoginsProps) {
             !loginInput.length || !!props.selectedResources['login'][loginInput]
           }
         >
-          + Add Login
+          {uiLabel('+ Add Login')}
         </ButtonSecondary>
       </Flex>
       <Table
@@ -75,7 +78,7 @@ export function Logins(props: LoginsProps) {
         columns={[
           {
             key: 'login',
-            headerText: 'Login',
+            headerText: uiLabel('Login'),
           },
           {
             altKey: 'action-btn',
@@ -90,7 +93,7 @@ export function Logins(props: LoginsProps) {
               ),
           },
         ]}
-        emptyText="No Logins Added Yet"
+        emptyText={uiLabel('No Logins Added Yet')}
         pagination={{ pageSize: props.pageSize }}
         isSearchable
       />

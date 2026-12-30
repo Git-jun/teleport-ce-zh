@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Flex } from 'design';
 import { PageIndicatorText } from 'design/DataTable/Pager/PageIndicatorText';
 import { CircleArrowLeft, CircleArrowRight } from 'design/Icon';
@@ -42,14 +43,14 @@ export function ClientSidePager(props: Props) {
             disabled={fetchStatus === 'loading'}
             onClick={onFetchMore}
           >
-            Fetch More
+            {uiLabel('Fetch More')}
           </StyledFetchMoreBtn>
         )}
       </Flex>
       <Flex>
         <StyledArrowBtn
           onClick={prevPage}
-          title="Previous page"
+          title={uiLabel('Previous page')}
           disabled={isPrevDisabled}
           mx={0}
         >
@@ -58,7 +59,7 @@ export function ClientSidePager(props: Props) {
         <StyledArrowBtn
           ml={0}
           onClick={nextPage}
-          title="Next page"
+          title={uiLabel('Next page')}
           disabled={isNextDisabled}
         >
           <CircleArrowRight />

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useHistory, useLocation } from 'react-router';
 
 import { ButtonPrimary, ButtonSecondary } from 'design/Button';
@@ -53,7 +54,7 @@ export function FlowButtons({
           mr="3"
           data-testid="button-next"
         >
-          {isLastStep ? 'Complete Integration' : 'Next'}
+          {isLastStep ? uiLabel('Complete Integration') : uiLabel('Next')}
         </ButtonPrimary>
       )}
       {!backButton?.hidden && (
@@ -93,7 +94,7 @@ function BackButton({
         }}
         data-testid="button-back-first-step"
       >
-        Back
+        {uiLabel('Back')}
       </ButtonSecondary>
     );
   }
@@ -103,7 +104,7 @@ function BackButton({
       disabled={disabled}
       onClick={prevStep}
     >
-      Back
+      {uiLabel('Back')}
     </ButtonSecondary>
   );
 }

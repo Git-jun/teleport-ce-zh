@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useState } from 'react';
 import styled from 'styled-components';
 
@@ -125,7 +126,9 @@ export default function RequestReview({
           style={{ position: 'relative' }}
         >
           <Box bg="levels.sunken" py={1} px={3}>
-            <H3 mr={3}>{user} - add a review</H3>
+            <H3 mr={3}>
+              {user} {uiLabel('- add a review')}
+            </H3>
           </Box>
           <Box p={3} bg="levels.elevated">
             {submitReviewAttempt.status === 'error' && (
@@ -209,9 +212,9 @@ export default function RequestReview({
                             fontSize={1}
                             color="text.slightlyMuted"
                           >
-                            Requested resource(s) include Constraints; access
-                            granted via membership in an Access List will be
-                            broader than requested.
+                            {uiLabel(
+                              'Requested resource(s) include Constraints; access granted via membership in an Access List will be broader than requested.'
+                            )}
                           </Text>
                         )}
                       </Box>
@@ -223,8 +226,8 @@ export default function RequestReview({
               })}
             </Flex>
             <FieldTextArea
-              label="Message"
-              placeholder="Optional message..."
+              label={uiLabel('Message')}
+              placeholder={uiLabel('Optional message...')}
               value={reason}
               mb={4}
               maxWidth="500px"
@@ -237,7 +240,7 @@ export default function RequestReview({
               disabled={submitReviewAttempt.status === 'processing'}
               onClick={() => onSubmitReview(validator)}
             >
-              Submit Review
+              {uiLabel('Submit Review')}
             </ButtonPrimary>
           </Box>
         </Box>
@@ -277,7 +280,7 @@ function makeSuggestedAccessListOptions(
           <Text>{a.title}</Text>
           <TextWithSmallerLineHeight>{a.description}</TextWithSmallerLineHeight>
           <Flex alignItems="center">
-            <TextMutedNoEllipsis>Grants:</TextMutedNoEllipsis>
+            <TextMutedNoEllipsis>{uiLabel('Grants:')}</TextMutedNoEllipsis>
             <Flex flexWrap="wrap">{$labels}</Flex>
           </Flex>
         </Box>
@@ -329,7 +332,7 @@ function makeReviewStateOptions(
   }
 
   const opts: ReviewStateOption[] = [
-    { value: 'DENIED', label: <>Reject request</> },
+    { value: 'DENIED', label: <>{uiLabel('Reject request')}</> },
   ];
 
   // Don't allow approving short-term access for long-term requests.
@@ -338,7 +341,7 @@ function makeReviewStateOptions(
       value: 'APPROVED',
       label: (
         <>
-          Approve short-term access
+          {uiLabel('Approve short-term access')}{' '}
           {shortTermDuration ? ` (${shortTermDuration})` : ''}
         </>
       ),

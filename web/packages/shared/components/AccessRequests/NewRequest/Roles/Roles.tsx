@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ButtonBorder, ButtonPrimary } from 'design/Button';
 import Table, { Cell } from 'design/DataTable';
 
@@ -38,7 +39,7 @@ export function Roles(props: {
       columns={[
         {
           key: 'role',
-          headerText: 'Role Name',
+          headerText: uiLabel('Role Name'),
           isSortable: true,
         },
         {
@@ -54,7 +55,9 @@ export function Roles(props: {
             return (
               <Cell align="right">
                 {isAdded ? (
-                  <ButtonPrimary {...commonProps}>Remove</ButtonPrimary>
+                  <ButtonPrimary {...commonProps}>
+                    {uiLabel('Remove')}
+                  </ButtonPrimary>
                 ) : (
                   <ButtonBorder {...commonProps}>
                     {addToRequestText}
@@ -65,7 +68,7 @@ export function Roles(props: {
           },
         },
       ]}
-      emptyText="No Requestable Roles Found"
+      emptyText={uiLabel('No Requestable Roles Found')}
     />
   );
 }

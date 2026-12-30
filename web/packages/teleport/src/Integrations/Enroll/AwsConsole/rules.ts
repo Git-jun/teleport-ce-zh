@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ValidationResult } from 'shared/components/Validation/rules';
 
 /**
@@ -67,7 +68,9 @@ export const validTrustAnchorInput =
     if (!role) {
       return {
         valid: false,
-        message: 'Output is missing role, please double check the output',
+        message: uiLabel(
+          'Output is missing role, please double check the output'
+        ),
       };
     }
 

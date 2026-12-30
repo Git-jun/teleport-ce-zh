@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   ComponentPropsWithoutRef,
   ReactElement,
@@ -121,7 +122,7 @@ export const MenuLoginWithActionMenu = ({
           border-top-left-radius: 0;
           border-bottom-left-radius: 0;
         `}
-        title="Open menu"
+        title={uiLabel('Open menu')}
       >
         <icons.MoreVert size={size} color="text.slightlyMuted" />
       </ButtonBorder>

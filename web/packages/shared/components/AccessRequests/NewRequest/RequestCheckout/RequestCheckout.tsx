@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, {
   forwardRef,
   useEffect,
@@ -206,7 +207,7 @@ const AWSConsoleConstraintsList = <T extends PendingListItem>({
   addedResourceConstraints: RequestCheckoutProps<T>['addedResourceConstraints'];
 }) => (
   <Flex flexDirection="column" gap={1} mt={1} width="100%">
-    <Text bold>Role ARNs</Text>
+    <Text bold>{uiLabel('Role ARNs')}</Text>
     <Flex flexDirection="column" width="100%">
       {item.constraints.aws_console.role_arns.map((arn, idx) => (
         <StyledAWSRoleARNDisplayRow
@@ -219,7 +220,7 @@ const AWSConsoleConstraintsList = <T extends PendingListItem>({
           </Text>
           <ButtonIcon
             size={0}
-            title="Remove Role ARN"
+            title={uiLabel('Remove Role ARN')}
             onClick={() => {
               clearAttempt();
               const ridStr = getResourceIDString({
@@ -424,7 +425,8 @@ export function RequestCheckout<T extends PendingListItem>({
         <Box>
           <H2>
             {numPendingAccessRequests}{' '}
-            {pluralize(numPendingAccessRequests, 'Resource')} Selected
+            {pluralize(numPendingAccessRequests, 'Resource')}{' '}
+            {uiLabel('Selected')}
           </H2>
         </Box>
       </Flex>
@@ -566,25 +568,26 @@ export function RequestCheckout<T extends PendingListItem>({
                 </ShortenedText>
               </HoverTooltip>
               <Text mb={2}>
-                The listed allowed kinds are currently only supported through
-                the{' '}
+                {uiLabel(
+                  'The listed allowed kinds are currently only supported through the'
+                )}{' '}
                 <ExternalLink
                   target="_blank"
                   href="https://goteleport.com/docs/connect-your-client/tsh/#installing-tsh"
                 >
                   tsh CLI tool
                 </ExternalLink>
-                . Use the{' '}
+                {uiLabel('. Use the')}{' '}
                 <ExternalLink
                   target="_blank"
                   href="https://goteleport.com/docs/admin-guides/access-controls/access-requests/resource-requests/#search-for-kubernetes-resources"
                 >
                   tsh request search
                 </ExternalLink>{' '}
-                that will help you construct the request.
+                {uiLabel('that will help you construct the request.')}
               </Text>
               <Box width="325px">
-                Example:
+                {uiLabel('Example:')}{' '}
                 <TextSelectCopyMulti
                   lines={[
                     {
@@ -614,9 +617,12 @@ export function RequestCheckout<T extends PendingListItem>({
                 <>
                   <Box>
                     <Box as="header" mt={2} mb={7} textAlign="center">
-                      <H2 mb={1}>Resources Requested Successfully</H2>
+                      <H2 mb={1}>
+                        {uiLabel('Resources Requested Successfully')}
+                      </H2>
                       <Subtitle2 color="text.slightlyMuted">
-                        You've successfully requested {numRequestedResources}{' '}
+                        {uiLabel("You've successfully requested")}{' '}
+                        {numRequestedResources}{' '}
                         {pluralize(numRequestedResources, 'resource')}
                       </Subtitle2>
                     </Box>
@@ -653,19 +659,19 @@ export function RequestCheckout<T extends PendingListItem>({
                     columns={[
                       {
                         key: 'clusterName',
-                        headerText: 'Cluster Name',
+                        headerText: uiLabel('Cluster Name'),
                         isNonRender: !showClusterNameColumn,
                       },
                       {
                         key: 'kind',
-                        headerText: 'Type',
+                        headerText: uiLabel('Type'),
                         render: item => (
                           <Cell>{getPrettyResourceKind(item.kind)}</Cell>
                         ),
                       },
                       {
                         key: 'name',
-                        headerText: 'Name',
+                        headerText: uiLabel('Name'),
                       },
                       {
                         altKey: 'delete-btn',
@@ -681,7 +687,7 @@ export function RequestCheckout<T extends PendingListItem>({
                         ),
                       },
                     ]}
-                    emptyText="No resources are selected"
+                    emptyText={uiLabel('No resources are selected')}
                   />
                   {userGroupFetchAttempt?.status === 'processing' && (
                     <Flex mt={4} alignItems="center" justifyContent="center">
@@ -698,16 +704,16 @@ export function RequestCheckout<T extends PendingListItem>({
                   {supportsLongTerm && (
                     <>
                       <Flex flexDirection="column" gap={2} mt={4}>
-                        <Text bold>Request Type</Text>
+                        <Text bold>{uiLabel('Request Type')}</Text>
                         <ButtonSelect
                           options={[
                             {
                               value: RequestKind.ShortTerm,
-                              label: 'Temporary',
+                              label: uiLabel('Temporary'),
                             },
                             {
                               value: RequestKind.LongTerm,
-                              label: 'Permanent',
+                              label: uiLabel('Permanent'),
                               disabled: longTermDisabled,
                               tooltip: longTermButtonTooltipText,
                             },
@@ -796,7 +802,7 @@ export function RequestCheckout<T extends PendingListItem>({
                         onClick={() => handleOnSubmit(validator)}
                         disabled={submitBtnDisabled}
                       >
-                        Submit Request
+                        {uiLabel('Submit Request')}
                       </ButtonPrimary>
                       <ButtonSecondary
                         width="100%"
@@ -808,7 +814,7 @@ export function RequestCheckout<T extends PendingListItem>({
                         }}
                         disabled={cancelBtnDisabled}
                       >
-                        Cancel
+                        {uiLabel('Cancel')}
                       </ButtonSecondary>
                     </Flex>
                   </Flex>
@@ -840,11 +846,11 @@ function AppsGrantedAccess({ apps }: { apps: string[] }) {
     return (
       <Box mt={4} width="100%">
         <Text mb={0}>
-          Grants access to the{' '}
+          {uiLabel('Grants access to the')}{' '}
           <Text style={{ display: 'inline' }} color="brand">
             {apps[0]}
           </Text>{' '}
-          app
+          {'app'}
         </Text>
       </Box>
     );
@@ -925,11 +931,11 @@ function ResourceRequestRoles({
           <Flex alignItems="center" gap={2}>
             <Flex flexDirection="column" width="100%">
               <LabelInput mb={0} style={{ cursor: 'pointer' }}>
-                Roles
+                {uiLabel('Roles')}
               </LabelInput>
               <Text typography="body4" mb={2}>
-                {selectedRoles.length} role
-                {selectedRoles.length !== 1 ? 's' : ''} selected
+                {selectedRoles.length} {'role'}{' '}
+                {selectedRoles.length !== 1 ? 's' : ''} {uiLabel('selected')}
               </Text>
             </Flex>
             {selectedRoles.length ? (
@@ -938,7 +944,7 @@ function ResourceRequestRoles({
                 size="small"
                 width="50px"
               >
-                Clear
+                {uiLabel('Clear')}
               </ButtonBorder>
             ) : null}
           </Flex>
@@ -1000,8 +1006,9 @@ function ResourceRequestRoles({
             >
               <Warning mr={3} size="medium" color="warning.main" />
               <P3>
-                Modifying this role set may disable access to some of the above
-                resources. Use with caution.
+                {uiLabel(
+                  'Modifying this role set may disable access to some of the above resources. Use with caution.'
+                )}
               </P3>
             </Flex>
           )}
@@ -1126,7 +1133,7 @@ const requireText = (value: string, requireReason: boolean) => () => {
   if (requireReason && (!value || value.trim().length === 0)) {
     return {
       valid: false,
-      message: 'Reason Required',
+      message: uiLabel('Reason Required'),
     };
   }
   return { valid: true };

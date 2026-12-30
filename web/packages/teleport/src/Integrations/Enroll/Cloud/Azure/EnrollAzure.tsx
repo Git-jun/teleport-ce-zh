@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useMemo, useState } from 'react';
 import { Link as InternalLink } from 'react-router-dom';
 
@@ -116,11 +117,12 @@ export function EnrollAzure() {
                     alignItems="center"
                     mb={1}
                   >
-                    <Header>Connect Azure</Header>
+                    <Header>{uiLabel('Connect Azure')}</Header>
                   </Flex>
                   <Subtitle1 mb={3}>
-                    Connect your Azure account to automatically discover and
-                    enroll resources in your Teleport Cluster.
+                    {uiLabel(
+                      'Connect your Azure account to automatically discover and enroll resources in your Teleport Cluster.'
+                    )}
                   </Subtitle1>
                 </Box>
               </Flex>
@@ -174,7 +176,7 @@ export function EnrollAzure() {
                   as={InternalLink}
                   to={cfg.getIntegrationEnrollRoute(null)}
                 >
-                  Back
+                  {uiLabel('Back')}
                 </ButtonSecondary>
               </Box>
             </Box>
@@ -209,10 +211,12 @@ export function IntegrationSection({
     <>
       <Flex alignItems="center" fontSize={4} fontWeight="medium" mb={1}>
         <CircleNumber>1</CircleNumber>
-        Integration Details
+        {uiLabel('Integration Details')}
       </Flex>
       <Text ml={4} mb={3}>
-        Provide a name to identify this Azure integration in Teleport.
+        {uiLabel(
+          'Provide a name to identify this Azure integration in Teleport.'
+        )}
       </Text>
       <FieldInput
         ml={4}
@@ -220,7 +224,7 @@ export function IntegrationSection({
         rule={requiredIntegrationName}
         value={integrationName}
         required={true}
-        label="Integration name"
+        label={uiLabel('Integration name')}
         placeholder="my-azure-integration"
         maxWidth={360}
         disabled={disabled}
@@ -251,27 +255,28 @@ export function ManagedIdentitySection({
     <>
       <Flex alignItems="center" fontSize={4} fontWeight="medium" mb={1}>
         <CircleNumber>2</CircleNumber>
-        Azure Managed Identity
+        {uiLabel('Azure Managed Identity')}
       </Flex>
       <Text ml={4} mb={3}>
-        Configure access for the managed identity used by the Discovery Service
-        and where it is deployed.
+        {uiLabel(
+          'Configure access for the managed identity used by the Discovery Service and where it is deployed.'
+        )}
       </Text>
 
       <Text ml={4} bold>
-        Scope
+        {uiLabel('Scope')}
       </Text>
       <Text ml={4} mb={1} fontSize="small" color="text.slightlyMuted">
-        Configure the scope for the managed identity's role assignments. Use a
-        root Management Group to discover resources across all child
-        subscriptions or specific subscriptions.
+        {uiLabel(
+          "Configure the scope for the managed identity's role assignments. Use a root Management Group to discover resources across all child subscriptions or specific subscriptions."
+        )}
       </Text>
       <Box ml={4} mb={3}>
         <RadioGroup
           name="azureScope"
           options={[
-            { value: 'managementGroup', label: 'Management Group' },
-            { value: 'subscription', label: 'Subscription' },
+            { value: 'managementGroup', label: uiLabel('Management Group') },
+            { value: 'subscription', label: uiLabel('Subscription') },
           ]}
           value={managedIdentity.scope}
           size="small"
@@ -293,7 +298,7 @@ export function ManagedIdentitySection({
           rule={requiredField('Management Group ID is required')}
           value={managedIdentity.managementGroupId || ''}
           required
-          label="Management Group ID"
+          label={uiLabel('Management Group ID')}
           placeholder="my-management-group-id"
           maxWidth={400}
           disabled={disabled}
@@ -311,7 +316,7 @@ export function ManagedIdentitySection({
           rule={requiredAzureSubscriptionId}
           value={vmConfig.subscriptions[0] || ''}
           required
-          label="Subscription ID"
+          label={uiLabel('Subscription ID')}
           placeholder="11111111-2222-3333-4444-555555555555"
           maxWidth={400}
           disabled={disabled}
@@ -341,8 +346,8 @@ export function ManagedIdentitySection({
               region: option.value,
             })
           }
-          label="Location"
-          placeholder="Select region..."
+          label={uiLabel('Location')}
+          placeholder={uiLabel('Select region...')}
           isDisabled={disabled}
           required={true}
           rule={requiredField('Managed identity location is required')}
@@ -354,7 +359,7 @@ export function ManagedIdentitySection({
         rule={requiredField('Resource group name is required')}
         value={managedIdentity.resourceGroup}
         required={true}
-        label="Resource Group Name"
+        label={uiLabel('Resource Group Name')}
         placeholder="my-resource-group"
         maxWidth={400}
         disabled={disabled}

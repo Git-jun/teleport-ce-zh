@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Alert, ButtonSecondary, ButtonWarning, P1, Text } from 'design';
 import Dialog, {
   DialogContent,
@@ -60,12 +61,12 @@ export function DeleteAwsOidcIntegrationDialog(props: Props) {
   return (
     <Dialog onClose={close} open={true}>
       <DialogHeader>
-        <DialogTitle>Delete AWS OIDC Integration?</DialogTitle>
+        <DialogTitle>{uiLabel('Delete AWS OIDC Integration?')}</DialogTitle>
       </DialogHeader>
       <DialogContent width="600px">
         {attempt.status === 'failed' && <Alert children={attempt.statusText} />}
         <P1 mb={3}>
-          Are you sure you want to delete integration{' '}
+          {uiLabel('Are you sure you want to delete integration')}{' '}
           <Text as="span" bold color="text.main">
             {integration.name}
           </Text>
@@ -78,21 +79,22 @@ export function DeleteAwsOidcIntegrationDialog(props: Props) {
             href: awsResourceExplorerUrl,
           }}
         >
-          AWS resources created by this integration may require manual clean up.
-          Visit AWS Resource Explorer to see AWS resources tagged by this
-          integration.
+          {uiLabel(
+            'AWS resources created by this integration may require manual clean up. Visit AWS Resource Explorer to see AWS resources tagged by this integration.'
+          )}
         </Alert>
         <Alert kind="warning">
-          Teleport will also remove App servers and resources used for
-          auto-discovery that reference this integration.
+          {uiLabel(
+            'Teleport will also remove App servers and resources used for auto-discovery that reference this integration.'
+          )}
         </Alert>
       </DialogContent>
       <DialogFooter>
         <ButtonWarning mr="3" disabled={isDisabled} onClick={onOk}>
-          Yes, Delete Integration
+          {uiLabel('Yes, Delete Integration')}
         </ButtonWarning>
         <ButtonSecondary disabled={isDisabled} onClick={close}>
-          Cancel
+          {uiLabel('Cancel')}
         </ButtonSecondary>
       </DialogFooter>
     </Dialog>

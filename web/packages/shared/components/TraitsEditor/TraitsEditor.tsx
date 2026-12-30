@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Dispatch, SetStateAction } from 'react';
 import styled from 'styled-components';
 
@@ -152,10 +153,10 @@ export function TraitsEditor({
           <thead>
             <tr>
               <th scope="col">
-                <LabelContent required>Key</LabelContent>
+                <LabelContent required>{uiLabel('Key')}</LabelContent>
               </th>
               <th scope="col">
-                <LabelContent required>Value</LabelContent>
+                <LabelContent required>{uiLabel('Value')}</LabelContent>
               </th>
             </tr>
           </thead>
@@ -175,7 +176,7 @@ export function TraitsEditor({
                       value: r,
                       label: r,
                     }))}
-                    placeholder="Type a trait name and press enter"
+                    placeholder={uiLabel('Type a trait name and press enter')}
                     autoFocus={autoFocus}
                     isSearchable
                     value={traitKey}
@@ -201,7 +202,7 @@ export function TraitsEditor({
                     stylesConfig={customStyles}
                     data-testid="trait-values"
                     ariaLabel="trait-values"
-                    placeholder="Type a trait value and press enter"
+                    placeholder={uiLabel('Type a trait value and press enter')}
                     isMulti
                     isSearchable
                     isClearable={false}
@@ -227,8 +228,8 @@ export function TraitsEditor({
                   >
                     <ButtonIcon
                       size={buttonIconSize}
-                      title="Remove Trait"
-                      aria-label="Remove Trait"
+                      title={uiLabel('Remove Trait')}
+                      aria-label={uiLabel('Remove Trait')}
                       onClick={() => removeTraitPair(index)}
                       css={`
                         &:disabled {
@@ -288,7 +289,10 @@ const requireNoDuplicateTraits =
       }
     });
     if (occurance > 1) {
-      return { valid: false, message: 'Trait key should be unique for a user' };
+      return {
+        valid: false,
+        message: uiLabel('Trait key should be unique for a user'),
+      };
     }
     return { valid: true };
   };

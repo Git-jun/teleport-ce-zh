@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Suspense, useEffect, useState } from 'react';
 
 import {
@@ -220,17 +221,18 @@ export function HelmChart(
 const Heading = () => {
   return (
     <>
-      <Header>Configure Resource</Header>
+      <Header>{uiLabel('Configure Resource')}</Header>
       <HeaderSubtitle>
-        Install Teleport Service in your cluster via Helm to easily connect your
-        Kubernetes cluster with Teleport.
+        {uiLabel(
+          'Install Teleport Service in your cluster via Helm to easily connect your Kubernetes cluster with Teleport.'
+        )}{' '}
         <br />
-        For all the available values of the helm chart see the{' '}
+        {uiLabel('For all the available values of the helm chart see the')}{' '}
         <Link
           href="https://goteleport.com/docs/reference/helm-reference/teleport-kube-agent/"
           target="_blank"
         >
-          the documentation
+          {uiLabel('the documentation')}
         </Link>
         .
       </HeaderSubtitle>
@@ -242,9 +244,9 @@ const StepOne = () => {
   return (
     <StyledBox mb={5}>
       <header>
-        <H3>Step 1</H3>
+        <H3>{uiLabel('Step 1')}</H3>
         <Subtitle3 mb={3}>
-          Add teleport-agent chart to your charts repository
+          {uiLabel('Add teleport-agent chart to your charts repository')}
         </Subtitle3>
       </header>
       <TextSelectCopyMulti
@@ -298,10 +300,11 @@ const StepTwo = ({
   return (
     <StyledBox mb={5}>
       <header>
-        <H3>Step 2</H3>
+        <H3>{uiLabel('Step 2')}</H3>
         <Subtitle3 mb={3}>
-          Generate a command to automatically configure and install the
-          teleport-agent namespace
+          {uiLabel(
+            'Generate a command to automatically configure and install the teleport-agent namespace'
+          )}
         </Subtitle3>
       </header>
       <Validation>
@@ -312,7 +315,7 @@ const StepTwo = ({
                 mb={3}
                 disabled={disabled}
                 rule={requiredField('Namespace is required')}
-                label="Teleport Service Namespace"
+                label={uiLabel('Teleport Service Namespace')}
                 autoFocus
                 value={namespace}
                 placeholder="teleport"
@@ -323,8 +326,10 @@ const StepTwo = ({
               <FieldInput
                 disabled={disabled}
                 rule={requiredField('Kubernetes Cluster Name is required')}
-                label="Kubernetes Cluster Name"
-                helperText="Name shown to Teleport users connecting to the cluster"
+                label={uiLabel('Kubernetes Cluster Name')}
+                helperText={uiLabel(
+                  'Name shown to Teleport users connecting to the cluster'
+                )}
                 value={clusterName}
                 placeholder="my-cluster"
                 width="100%"
@@ -333,7 +338,7 @@ const StepTwo = ({
               />
             </Box>
             <Flex alignItems="center" gap={1} mb={2}>
-              <Subtitle3>Add Labels (Optional)</Subtitle3>
+              <Subtitle3>{uiLabel('Add Labels (Optional)')}</Subtitle3>
               <ResourceLabelTooltip resourceKind="kube" toolTipPosition="top" />
             </Flex>
             <Validation>
@@ -354,7 +359,7 @@ const StepTwo = ({
                       type="submit"
                       onClick={() => onEdit()}
                     >
-                      Edit
+                      {uiLabel('Edit')}
                     </ButtonSecondary>
                   ) : (
                     <ButtonSecondary
@@ -365,7 +370,7 @@ const StepTwo = ({
                       }
                       disabled={processing}
                     >
-                      Generate Command
+                      {uiLabel('Generate Command')}
                     </ButtonSecondary>
                   )}
                 </>
@@ -378,7 +383,7 @@ const StepTwo = ({
         <Box>
           <TextIcon mt={3}>
             <Icons.Warning size="medium" ml={1} mr={2} color="error.main" />
-            Encountered Error: {error.message}
+            {uiLabel('Encountered Error:')} {error.message}
           </TextIcon>
         </Box>
       )}
@@ -482,47 +487,53 @@ const InstallHelmChart = ({
     const details = (
       <>
         <Text mb={3}>
-          There are a couple of possible reasons for why we haven&apos;t been
-          able to detect your Kubernetes cluster.
+          {uiLabel(
+            "There are a couple of possible reasons for why we haven't been able to detect your Kubernetes cluster."
+          )}
         </Text>
 
         <ul>
           <li>
             <Text mb={1}>
-              The command was not run on the server you were trying to add.
+              {uiLabel(
+                'The command was not run on the server you were trying to add.'
+              )}
             </Text>
           </li>
           <li>
             <Text mb={3}>
-              The Teleport Service could not join this Teleport cluster. Check
-              the logs for errors by running
+              {uiLabel(
+                'The Teleport Service could not join this Teleport cluster. Check the logs for errors by running'
+              )}{' '}
               <Mark>kubectl logs -l app=teleport-agent -n {namespace}</Mark>
             </Text>
           </li>
         </ul>
 
         <Text>
-          We&apos;ll continue to look for your Kubernetes cluster while you
-          diagnose the issue.
+          {uiLabel(
+            "We'll continue to look for your Kubernetes cluster while you diagnose the issue."
+          )}
         </Text>
       </>
     );
     hint = (
       <Alert kind="warning" details={details} alignItems="flex-start">
-        We&apos;re still looking for your Kubernetes cluster.
+        {uiLabel("We're still looking for your Kubernetes cluster.")}
       </Alert>
     );
   } else if (result) {
     hint = (
       <Alert kind="success">
-        Successfully detected your new Kubernetes cluster.
+        {uiLabel('Successfully detected your new Kubernetes cluster.')}
       </Alert>
     );
   } else {
     hint = (
       <Alert kind="neutral" icon={Icons.Restore}>
-        After running the command above, we&apos;ll automatically detect your
-        new Kubernetes cluster.
+        {uiLabel(
+          "After running the command above, we'll automatically detect your new Kubernetes cluster."
+        )}
       </Alert>
     );
   }
@@ -555,11 +566,11 @@ const InstallHelmChart = ({
       <CommandBox
         header={
           <>
-            <H3>Step 3</H3>
+            <H3>{uiLabel('Step 3')}</H3>
             <P mb={3}>
-              Run the command below on the server running your Kubernetes
-              cluster. It may take up to a minute for the Teleport Service to
-              join after running the command.
+              {uiLabel(
+                'Run the command below on the server running your Kubernetes cluster. It may take up to a minute for the Teleport Service to join after running the command.'
+              )}
             </P>
           </>
         }

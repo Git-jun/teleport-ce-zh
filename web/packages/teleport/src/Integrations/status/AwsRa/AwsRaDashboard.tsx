@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useQueries } from '@tanstack/react-query';
 import { useHistory, useParams } from 'react-router';
 import { Link as InternalLink } from 'react-router-dom';
@@ -80,7 +81,8 @@ export function AwsRaDashboard() {
       <Alerts.Danger
         details={integrationResp?.error?.message || statsResp?.error?.message}
       >
-        Error: {integrationResp?.error?.name || statsResp?.error?.name}
+        {uiLabel('Error:')}{' '}
+        {integrationResp?.error?.name || statsResp?.error?.name}
       </Alerts.Danger>
     );
   }
@@ -95,7 +97,7 @@ export function AwsRaDashboard() {
   if (!integration || !stats) {
     return (
       <Alerts.Danger>
-        There was an error loading this integration.
+        {uiLabel('There was an error loading this integration.')}
       </Alerts.Danger>
     );
   }
@@ -135,11 +137,14 @@ function AwsRaTitle({ integration }: { integration: IntegrationAwsRa }) {
   return (
     <Flex mt={3} justifyContent="space-between" alignItems="center" mb={4}>
       <Flex alignItems="center" data-testid="aws-oidc-title">
-        <HoverTooltip placement="bottom" tipContent="Back to integrations">
+        <HoverTooltip
+          placement="bottom"
+          tipContent={uiLabel('Back to integrations')}
+        >
           <ButtonIcon
             as={InternalLink}
             to={cfg.routes.integrations}
-            aria-label="back"
+            aria-label={uiLabel('back')}
           >
             <ArrowLeft size="medium" />
           </ButtonIcon>
@@ -152,7 +157,7 @@ function AwsRaTitle({ integration }: { integration: IntegrationAwsRa }) {
             <StatusLabel integration={integration} />
           </Flex>
           <Flex gap={1}>
-            Trust Anchor ARN:{' '}
+            {uiLabel('Trust Anchor ARN:')}{' '}
             {trustAnchorId && trustAnchorId.length === 1 ? (
               <Link
                 target="_blank"
@@ -194,10 +199,10 @@ function AwsRaTitle({ integration }: { integration: IntegrationAwsRa }) {
               )
             }
           >
-            Edit…
+            {uiLabel('Edit…')}
           </MenuItem>
           <MenuItem onClick={() => integrationOps.onRemove(integration)}>
-            Delete…
+            {uiLabel('Delete…')}
           </MenuItem>
         </MenuButton>
         <InfoGuideButton config={{ guide: <Guide /> }} />

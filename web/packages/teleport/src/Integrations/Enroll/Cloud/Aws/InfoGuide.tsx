@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Box, Flex, Link as ExternalLink, Text } from 'design';
@@ -30,15 +31,15 @@ import {
 
 const referenceLinks: ReferenceLink[] = [
   {
-    title: 'Teleport AWS Discovery Documentation',
+    title: uiLabel('Teleport AWS Discovery Documentation'),
     href: 'https://goteleport.com/docs/enroll-resources/auto-discovery/servers/ec2-discovery/',
   },
   {
-    title: 'AWS IAM Roles',
+    title: uiLabel('AWS IAM Roles'),
     href: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html',
   },
   {
-    title: 'AWS Organizations',
+    title: uiLabel('AWS Organizations'),
     href: 'https://docs.aws.amazon.com/organizations/',
   },
 ];
@@ -46,7 +47,7 @@ const referenceLinks: ReferenceLink[] = [
 export function InfoGuideContent() {
   return (
     <Box>
-      <InfoTitle>How It Works</InfoTitle>
+      <InfoTitle>{uiLabel('How It Works')}</InfoTitle>
       <Box pl={2}>
         <ol
           css={`
@@ -54,37 +55,43 @@ export function InfoGuideContent() {
           `}
         >
           <li>
-            <strong>Configure what to discover.</strong>
+            <strong>{uiLabel('Configure what to discover.')}</strong>
             <br />
             <Text as="span" color="text.slightlyMuted">
-              Specify resource types, regions, and tag filters to control which
-              resources are discovered.
+              {uiLabel(
+                'Specify resource types, regions, and tag filters to control which resources are discovered.'
+              )}
             </Text>
           </li>
           <li>
-            <strong>Use the generated Terraform module.</strong>
+            <strong>{uiLabel('Use the generated Terraform module.')}</strong>
             <br />
             <Text as="span" color="text.slightlyMuted">
-              The Terraform module will set up an OIDC connection in AWS and
-              configure Teleport discovery to scan for your resources.
+              {uiLabel(
+                'The Terraform module will set up an OIDC connection in AWS and configure Teleport discovery to scan for your resources.'
+              )}
             </Text>
           </li>
           <li>
             <strong>
-              Your cloud resources automatically appear in your Teleport
-              cluster.
+              {uiLabel(
+                'Your cloud resources automatically appear in your Teleport cluster.'
+              )}
             </strong>
             <br />
             <Text as="span" color="text.slightlyMuted">
-              Teleport scans every 30 minutes to find matching resources.
-              Resources are enrolled in Teleport and ready for secure access.
+              {uiLabel(
+                'Teleport scans every 30 minutes to find matching resources. Resources are enrolled in Teleport and ready for secure access.'
+              )}
             </Text>
           </li>
         </ol>
       </Box>
 
-      <InfoTitle>Prerequisites</InfoTitle>
-      <InfoParagraph>Before you begin, ensure you have:</InfoParagraph>
+      <InfoTitle>{uiLabel('Prerequisites')}</InfoTitle>
+      <InfoParagraph>
+        {uiLabel('Before you begin, ensure you have:')}
+      </InfoParagraph>
       <InfoUl>
         <InfoLinkLi>
           <ExternalLink
@@ -92,7 +99,7 @@ export function InfoGuideContent() {
             target="_blank"
           >
             <Flex>
-              AWS IAM permissions for discovery
+              {uiLabel('AWS IAM permissions for discovery')}{' '}
               <NewTab size="small" ml={1} />
             </Flex>
           </ExternalLink>
@@ -103,7 +110,7 @@ export function InfoGuideContent() {
             target="_blank"
           >
             <Flex>
-              SSM agent running on EC2 instances
+              {uiLabel('SSM agent running on EC2 instances')}{' '}
               <NewTab size="small" ml={1} />
             </Flex>
           </ExternalLink>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useCallback, useState } from 'react';
 
 import {
@@ -450,23 +451,27 @@ export function EnrollEksCluster(props: AgentStepProps) {
 
   return (
     <Box maxWidth="1000px">
-      <Header>Enroll an EKS Cluster</Header>
+      <Header>{uiLabel('Enroll an EKS Cluster')}</Header>
       {fetchClustersAttempt.status === 'failed' && !hasIamPermError && (
         <Danger mt={3}>{fetchClustersAttempt.statusText}</Danger>
       )}
       <Text mt={4}>
-        <b>Note:</b> EKS enrollment will work only with clusters that have
-        access entries authentication mode enabled, see{' '}
+        <b>{uiLabel('Note:')}</b>{' '}
+        {uiLabel(
+          'EKS enrollment will work only with clusters that have access entries authentication mode enabled, see'
+        )}{' '}
         <Link
           href="https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html#authentication-modes"
           target="_blank"
           color="text.main"
         >
-          documentation.
+          {uiLabel('documentation.')}
         </Link>
       </Text>
       <Text mt={1}>
-        Select the AWS Region you would like to see EKS clusters for:
+        {uiLabel(
+          'Select the AWS Region you would like to see EKS clusters for:'
+        )}
       </Text>
       <AwsRegionSelector
         onFetch={fetchClustersWithNewRegion}
@@ -482,12 +487,12 @@ export function EnrollEksCluster(props: AgentStepProps) {
               onToggle={() => setAppDiscoveryEnabled(isEnabled => !isEnabled)}
             >
               <Box ml={2} mr={1}>
-                Enable Kubernetes App Discovery
+                {uiLabel('Enable Kubernetes App Discovery')}
               </Box>
               <IconTooltip>
-                Teleport's Kubernetes App Discovery will automatically identify
-                and enroll to Teleport HTTP applications running inside a
-                Kubernetes cluster.
+                {uiLabel(
+                  "Teleport's Kubernetes App Discovery will automatically identify and enroll to Teleport HTTP applications running inside a Kubernetes cluster."
+                )}
               </IconTooltip>
             </Toggle>
             <Toggle
@@ -495,12 +500,12 @@ export function EnrollEksCluster(props: AgentStepProps) {
               onToggle={() => setAutoDiscoveryEnabled(isEnabled => !isEnabled)}
             >
               <Box ml={2} mr={1}>
-                Auto-enroll all EKS clusters for selected region
+                {uiLabel('Auto-enroll all EKS clusters for selected region')}
               </Box>
               <IconTooltip>
-                Auto-enroll will automatically identify all EKS clusters from
-                the selected region and register them as Kubernetes resources in
-                your infrastructure.
+                {uiLabel(
+                  'Auto-enroll will automatically identify all EKS clusters from the selected region and register them as Kubernetes resources in your infrastructure.'
+                )}
               </IconTooltip>
             </Toggle>
           </Box>
@@ -528,7 +533,9 @@ export function EnrollEksCluster(props: AgentStepProps) {
                   {selectedCluster && (
                     <>
                       <Flex alignItems="center" gap={1} mb={2} mt={4}>
-                        <Subtitle1>Optionally Add More Labels</Subtitle1>
+                        <Subtitle1>
+                          {uiLabel('Optionally Add More Labels')}
+                        </Subtitle1>
                         <ResourceLabelTooltip
                           toolTipPosition="top"
                           resourceKind="eks"
@@ -545,7 +552,7 @@ export function EnrollEksCluster(props: AgentStepProps) {
                   )}
                   <StyledBox mb={5} mt={5}>
                     <Text mb={2}>
-                      Automatically enroll selected EKS cluster
+                      {uiLabel('Automatically enroll selected EKS cluster')}
                     </Text>
                     <Flex
                       alignItems="center"
@@ -560,7 +567,7 @@ export function EnrollEksCluster(props: AgentStepProps) {
                         mt={2}
                         mb={2}
                       >
-                        Enroll EKS Cluster
+                        {uiLabel('Enroll EKS Cluster')}
                       </ButtonPrimary>
                       <Box>
                         <ButtonText
@@ -568,7 +575,7 @@ export function EnrollEksCluster(props: AgentStepProps) {
                           disabled={enrollmentNotAllowed}
                           onClick={() => showManualHelmDialog(validator)}
                         >
-                          Or enroll manually
+                          {uiLabel('Or enroll manually')}
                         </ButtonText>
                       </Box>
                     </Flex>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useEffect, useState } from 'react';
 
 import {
@@ -120,19 +121,20 @@ export function SelectSubnetIds({
   return (
     <>
       <Flex alignItems="center" gap={1} mb={2}>
-        <Subtitle3>Select ECS Subnets</Subtitle3>
+        <Subtitle3>{uiLabel('Select ECS Subnets')}</Subtitle3>
         <IconTooltip>
           <Text>
-            A subnet has an outbound internet route if it has a route to an
-            internet gateway or a NAT gateway in a public subnet.
+            {uiLabel(
+              'A subnet has an outbound internet route if it has a route to an internet gateway or a NAT gateway in a public subnet.'
+            )}
           </Text>
         </IconTooltip>
       </Flex>
 
       <Text mb={2}>
-        Select ECS subnets to assign to the Fargate service that will be running
-        the Teleport Database Service. All of the subnets you select must have
-        an outbound internet route and a local route to the database subnets.
+        {uiLabel(
+          'Select ECS subnets to assign to the Fargate service that will be running the Teleport Database Service. All of the subnets you select must have an outbound internet route and a local route to the database subnets.'
+        )}
       </Text>
       {attempt.status === 'failed' && (
         <>
@@ -141,7 +143,7 @@ export function SelectSubnetIds({
             <Text>{attempt.statusText}</Text>
           </Flex>
           <ButtonBlueText ml={1} onClick={fetchSubnets}>
-            Retry
+            {uiLabel('Retry')}
           </ButtonBlueText>
         </>
       )}
@@ -163,7 +165,7 @@ export function SelectSubnetIds({
           />
           <Flex alignItems="center" gap={3} mt={2}>
             <HoverTooltip
-              tipContent="Refreshing subnets will reset selections"
+              tipContent={uiLabel('Refreshing subnets will reset selections')}
               placement="top-start"
             >
               <ButtonSecondary
@@ -171,7 +173,7 @@ export function SelectSubnetIds({
                 px={2}
                 disabled={disabled}
               >
-                <Icons.Refresh size="medium" mr={2} /> Refresh
+                <Icons.Refresh size="medium" mr={2} /> {uiLabel('Refresh')}
               </ButtonSecondary>
             </HoverTooltip>
             <P3>

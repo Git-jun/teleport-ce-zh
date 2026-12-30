@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import { Box, Indicator } from 'design';
@@ -69,14 +70,14 @@ export function Sessions(props: ReturnType<typeof useSessions>) {
           }
         `}
       >
-        <FeatureHeaderTitle>Active Sessions</FeatureHeaderTitle>
+        <FeatureHeaderTitle>{uiLabel('Active Sessions')}</FeatureHeaderTitle>
         {showActiveSessionsCTA && (
           <Box>
             <ButtonLockedFeature
               height="36px"
               event={CtaEvent.CTA_ACTIVE_SESSIONS}
             >
-              Join Active Sessions With Teleport Enterprise
+              {uiLabel('Join Active Sessions With Teleport Enterprise')}
             </ButtonLockedFeature>
           </Box>
         )}

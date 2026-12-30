@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { formatDistanceStrict } from 'date-fns';
 
 import { ButtonSecondary, Text } from 'design';
@@ -46,32 +47,36 @@ export default function UserTokenLink({
       open={true}
     >
       <DialogHeader>
-        <DialogTitle>Share Link</DialogTitle>
+        <DialogTitle>{uiLabel('Share Link')}</DialogTitle>
       </DialogHeader>
       <DialogContent>
         {asInvite ? (
           <Text mb={4} mt={1}>
-            User
+            {uiLabel('User')}{' '}
             <Text bold as="span">
               {` ${token.username} `}
             </Text>
-            has been created but requires a password. Share this URL with the
-            user to set up a password, link is valid for {expiresText}.
+            {uiLabel(
+              'has been created but requires a password. Share this URL with the user to set up a password, link is valid for'
+            )}{' '}
+            {expiresText}.
           </Text>
         ) : (
           <Text mb={4} mt={1}>
-            User
+            {uiLabel('User')}{' '}
             <Text bold as="span">
               {` ${token.username} `}
             </Text>
-            has been reset. Share this URL with the user to set up a new
-            password, link is valid for {expiresText}.
+            {uiLabel(
+              'has been reset. Share this URL with the user to set up a new password, link is valid for'
+            )}{' '}
+            {expiresText}.
           </Text>
         )}
         <TextSelectCopy text={tokenUrl} bash={false} />
       </DialogContent>
       <DialogFooter>
-        <ButtonSecondary onClick={onClose}>Close</ButtonSecondary>
+        <ButtonSecondary onClick={onClose}>{uiLabel('Close')}</ButtonSecondary>
       </DialogFooter>
     </Dialog>
   );

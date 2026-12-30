@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React from 'react';
 
 import cfg from 'teleport/config';
@@ -61,12 +62,12 @@ export const DatabaseResource: ResourceViewConfig<ResourceSpec> = {
         case DatabaseLocation.Aws:
           configureResourceViews = [
             {
-              title: 'Connect AWS Account',
+              title: uiLabel('Connect AWS Account'),
               component: AwsAccount,
               eventName: DiscoverEvent.IntegrationAWSOIDCConnectEvent,
             },
             {
-              title: 'Enroll RDS Database',
+              title: uiLabel('Enroll RDS Database'),
               component: EnrollRdsDatabase,
               eventName: DiscoverEvent.DatabaseRDSEnrollEvent,
             },
@@ -76,7 +77,7 @@ export const DatabaseResource: ResourceViewConfig<ResourceSpec> = {
             ...(!cfg.isCloud
               ? [
                   {
-                    title: 'Configure Discovery Service',
+                    title: uiLabel('Configure Discovery Service'),
                     component: () => (
                       <ConfigureDiscoveryService withCreateConfig={true} />
                     ),
@@ -89,7 +90,7 @@ export const DatabaseResource: ResourceViewConfig<ResourceSpec> = {
             //  - auto (default): we deploy for them using aws
             //    fargate container
             {
-              title: 'Deploy Database Service',
+              title: uiLabel('Deploy Database Service'),
               component: DeployService,
               eventName: DiscoverEvent.DeployService,
               manuallyEmitSuccessEvent: true,
@@ -102,7 +103,7 @@ export const DatabaseResource: ResourceViewConfig<ResourceSpec> = {
             // Or if user auto deployed a database service (the first step
             // requires them to configure IAM policy)
             {
-              title: 'Configure IAM Policy',
+              title: uiLabel('Configure IAM Policy'),
               component: IamPolicy,
               eventName: DiscoverEvent.DatabaseConfigureIAMPolicy,
             },
@@ -113,17 +114,17 @@ export const DatabaseResource: ResourceViewConfig<ResourceSpec> = {
         case DatabaseLocation.SelfHosted:
           configureResourceViews = [
             {
-              title: 'Register a Database',
+              title: uiLabel('Register a Database'),
               component: CreateDatabase,
               eventName: DiscoverEvent.DatabaseRegister,
             },
             {
-              title: 'Deploy Database Service',
+              title: uiLabel('Deploy Database Service'),
               component: ManualDeploy,
               eventName: DiscoverEvent.DeployService,
             },
             {
-              title: 'Configure mTLS',
+              title: uiLabel('Configure mTLS'),
               component: MutualTls,
               eventName: DiscoverEvent.DatabaseConfigureMTLS,
             },
@@ -135,22 +136,22 @@ export const DatabaseResource: ResourceViewConfig<ResourceSpec> = {
 
     return [
       {
-        title: 'Configure Resource',
+        title: uiLabel('Configure Resource'),
         views: configureResourceViews,
       },
       {
-        title: 'Set Up Access',
+        title: uiLabel('Set Up Access'),
         component: SetupAccess,
         eventName: DiscoverEvent.PrincipalsConfigure,
       },
       {
-        title: 'Test Connection',
+        title: uiLabel('Test Connection'),
         component: TestConnection,
         eventName: DiscoverEvent.TestConnection,
         manuallyEmitSuccessEvent: true,
       },
       {
-        title: 'Finished',
+        title: uiLabel('Finished'),
         component: Finished,
         eventName: DiscoverEvent.Completed,
         hide: true,

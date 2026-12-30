@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { type ReactNode } from 'react';
 import styled from 'styled-components';
 
@@ -48,7 +49,10 @@ export function ResizableSidePanel({
         <Header>
           {typeof title === 'string' ? <H2>{title}</H2> : title}
           {onClose && (
-            <ButtonIcon aria-label="Close side panel" onClick={onClose}>
+            <ButtonIcon
+              aria-label={uiLabel('Close side panel')}
+              onClick={onClose}
+            >
               <Cross size="small" />
             </ButtonIcon>
           )}

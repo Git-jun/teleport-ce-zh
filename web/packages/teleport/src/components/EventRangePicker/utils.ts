@@ -16,22 +16,23 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { endOfDay, startOfDay, subDays } from 'date-fns';
 
 export function getRangeOptions(): EventRange[] {
   return [
     {
-      name: 'Today',
+      name: uiLabel('Today'),
       from: startOfDay(new Date()),
       to: endOfDay(new Date()),
     },
     {
-      name: '7 days',
+      name: uiLabel('7 days'),
       from: startOfDay(subDays(new Date(), 6)),
       to: endOfDay(new Date()),
     },
     {
-      name: 'Custom Range...',
+      name: uiLabel('Custom Range...'),
       isCustom: true,
       from: new Date(),
       to: new Date(),

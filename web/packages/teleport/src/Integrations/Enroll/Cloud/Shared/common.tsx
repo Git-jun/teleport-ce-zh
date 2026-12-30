@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Link as InternalLink } from 'react-router-dom';
 import styled from 'styled-components';
 
@@ -46,7 +47,7 @@ export function CheckIntegrationButton({
       disabled={!integrationExists || !integrationName}
       gap={2}
     >
-      View Integration
+      {uiLabel('View Integration')}
     </ButtonPrimary>
   );
 }

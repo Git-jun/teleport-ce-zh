@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Box, Flex, H2, Link, Text } from 'design';
 import Table, { Cell } from 'design/DataTable';
 import { ArrowSquareOut } from 'design/Icon';
@@ -87,18 +88,19 @@ export function GroupDetailsPanel({
 
       <Box mb={4}>
         <InfoItem
-          label="Status"
+          label={uiLabel('Status')}
           value={<StatusBadge state={group.state} />}
           labelWidth={100}
           mb={2}
         />
         <InfoItem
-          label="Progress"
+          label={uiLabel('Progress')}
           value={
             <>
-              {percent}% complete{' '}
+              {percent}
+              {uiLabel('% complete')}{' '}
               <Text as="span" color="text.muted">
-                ({group.upToDateCount} of {group.presentCount})
+                ({group.upToDateCount} {uiLabel('of')} {group.presentCount})
               </Text>
             </>
           }
@@ -107,19 +109,23 @@ export function GroupDetailsPanel({
         />
         {rollout?.strategy === 'halt-on-error' && (
           <InfoItem
-            label="Group Order"
+            label={uiLabel('Group Order')}
             value={group.position || '-'}
             labelWidth={100}
             mb={2}
           />
         )}
         <InfoItem
-          label="Group Count"
+          label={uiLabel('Group Count')}
           value={
             <Flex flexDirection="column">
               <Flex alignItems="center" gap={1}>
-                <Text>{group.presentCount} agent instances</Text>
-                <HoverTooltip tipContent="View in instance inventory">
+                <Text>
+                  {group.presentCount} {uiLabel('agent instances')}
+                </Text>
+                <HoverTooltip
+                  tipContent={uiLabel('View in instance inventory')}
+                >
                   <Link
                     href={getInstanceInventoryUrlFilteredByGroup(group.name)}
                     onClick={e => e.stopPropagation()}
@@ -134,7 +140,7 @@ export function GroupDetailsPanel({
               </Flex>
               {group.initialCount > 0 && (
                 <Text typography="body2" color="text.muted">
-                  {group.initialCount} at start time
+                  {group.initialCount} {uiLabel('at start time')}
                 </Text>
               )}
             </Flex>
@@ -149,26 +155,28 @@ export function GroupDetailsPanel({
       {hasOrphanedAgents && (
         <Box mt={4}>
           <Text typography="h3" mb={2} color="interactive.solid.alert.default">
-            + {orphanedCount} ungrouped agent instances
+            + {orphanedCount} {uiLabel('ungrouped agent instances')}
           </Text>
           <Text typography="body2" color="text.muted" mb={3}>
-            Ungrouped agent instances are agent instances not assigned to any
-            rollout group defined in the rollout configuration. If detected,
-            these ungrouped agent instances are automatically added to the last
-            group. <br />
+            {uiLabel(
+              'Ungrouped agent instances are agent instances not assigned to any rollout group defined in the rollout configuration. If detected, these ungrouped agent instances are automatically added to the last group.'
+            )}{' '}
             <br />
-            If this is unexpected, double check your cluster&apos;s rollout
-            configuration.
+            <br />
+            {uiLabel(
+              "If this is unexpected, double check your cluster's rollout configuration."
+            )}
           </Text>
 
           <Box mb={3}>
             <InfoItem
-              label="Progress"
+              label={uiLabel('Progress')}
               value={
                 <>
-                  {orphanedPercent}% complete{' '}
+                  {orphanedPercent}
+                  {uiLabel('% complete')}{' '}
                   <Text as="span" color="text.muted">
-                    ({orphanedUpToDate} of {orphanedCount})
+                    ({orphanedUpToDate} {uiLabel('of')} {orphanedCount})
                   </Text>
                 </>
               }
@@ -176,7 +184,7 @@ export function GroupDetailsPanel({
               mb={2}
             />
             <InfoItem
-              label="Group Count"
+              label={uiLabel('Group Count')}
               value={`${orphanedCount} agent instances`}
               labelWidth={100}
               mb={2}
@@ -211,7 +219,7 @@ function VersionTable({
         columns={[
           {
             key: 'version',
-            headerText: 'Version',
+            headerText: uiLabel('Version'),
             isSortable: true,
             render: item => (
               <Cell>
@@ -219,12 +227,12 @@ function VersionTable({
                   <Text typography="body2">{item.version}</Text>
                   {item.isStart && (
                     <Text color="text.muted" typography="body2">
-                      (Start)
+                      {uiLabel('(Start)')}
                     </Text>
                   )}
                   {item.isTarget && (
                     <Text color="text.muted" typography="body2">
-                      (Target)
+                      {uiLabel('(Target)')}
                     </Text>
                   )}
                 </Flex>
@@ -233,7 +241,7 @@ function VersionTable({
           },
           {
             key: 'count',
-            headerText: 'Instances Updated',
+            headerText: uiLabel('Instances Updated'),
             isSortable: true,
             render: item => {
               const pct =
@@ -253,7 +261,7 @@ function VersionTable({
             },
           },
         ]}
-        emptyText="No version data found"
+        emptyText={uiLabel('No version data found')}
         initialSort={{ key: 'version', dir: 'ASC' }}
       />
     </VersionTableContainer>

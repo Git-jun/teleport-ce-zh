@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Flex } from 'design';
 import { CircleArrowLeft, CircleArrowRight } from 'design/Icon';
 
@@ -34,7 +35,7 @@ export function ServerSidePager({ nextPage, prevPage, isLoading }: Props) {
       <Flex>
         <StyledArrowBtn
           onClick={prevPage}
-          title="Previous page"
+          title={uiLabel('Previous page')}
           disabled={isPrevDisabled}
           mx={0}
         >
@@ -43,7 +44,7 @@ export function ServerSidePager({ nextPage, prevPage, isLoading }: Props) {
         <StyledArrowBtn
           ml={0}
           onClick={nextPage}
-          title="Next page"
+          title={uiLabel('Next page')}
           disabled={isNextDisabled}
         >
           <CircleArrowRight />

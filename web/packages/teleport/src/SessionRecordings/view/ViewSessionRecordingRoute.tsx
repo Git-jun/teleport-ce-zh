@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Suspense, useEffect, type ComponentType } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 
@@ -256,8 +257,9 @@ export function RecordingPlayerError() {
     <Flex width="100%" height="100%" flexDirection="column">
       <Box textAlign="center" mx={10} mt={5}>
         <Danger mb={0}>
-          Unable to determine the length of this session. The session recording
-          may be incomplete or corrupted.
+          {uiLabel(
+            'Unable to determine the length of this session. The session recording may be incomplete or corrupted.'
+          )}
         </Danger>
       </Box>
     </Flex>

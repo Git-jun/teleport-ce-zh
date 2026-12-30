@@ -15,6 +15,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+import { uiLabel } from 'design/uiLabel';
 import { ResourceIcon } from 'design/ResourceIcon';
 
 import { GuidedFlow, View } from '../Shared/GuidedFlow';
@@ -47,7 +48,9 @@ export function GitHubActionsSsh() {
   return (
     <GitHubSshFlowProvider>
       <GuidedFlow
-        title="GitHub Actions and Machine & Workload Identity Integration"
+        title={uiLabel(
+          'GitHub Actions and Machine & Workload Identity Integration'
+        )}
         icon={<ResourceIcon name="github" width="20px" />}
         views={views}
         name="GitHub Actions + SSH"

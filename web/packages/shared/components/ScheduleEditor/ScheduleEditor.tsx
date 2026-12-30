@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { StylesConfig } from 'react-select';
 import styled from 'styled-components';
 
@@ -69,7 +70,7 @@ export const ScheduleEditor = ({
   return (
     <Flex flexDirection="column" width="330px" gap={3}>
       <Box>
-        <LabelContent>Time Zone</LabelContent>
+        <LabelContent>{uiLabel('Time Zone')}</LabelContent>
         <Select
           value={schedule.timezone}
           onChange={setTimezone}
@@ -146,7 +147,7 @@ const ShiftSelect = ({
           stylesConfig={selectCreatableStyles}
         />
       </Box>
-      <Text color="text.muted">to</Text>
+      <Text color="text.muted">{uiLabel('to')}</Text>
       <Box flex="1" textAlign="center">
         <SelectCreatable
           value={shift.endTime}

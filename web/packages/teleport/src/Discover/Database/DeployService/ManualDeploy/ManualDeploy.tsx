@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Suspense, useEffect, useState } from 'react';
 
 import { Alert, Box, ButtonSecondary, H3, Mark, Text } from 'design';
@@ -80,7 +81,7 @@ export default function Container({ toggleDeployMethod }: DeployServiceProp) {
           fallbackFn={fbProps => (
             <Box>
               {heading}
-              <H3>Define Matcher Labels</H3>
+              <H3>{uiLabel('Define Matcher Labels')}</H3>
               <Labels {...labelProps} />
               <Box>
                 <TextIcon mt={3}>
@@ -90,7 +91,7 @@ export default function Container({ toggleDeployMethod }: DeployServiceProp) {
                     mr={2}
                     color="error.main"
                   />
-                  Encountered Error: {fbProps.error.message}
+                  {uiLabel('Encountered Error:')} {fbProps.error.message}
                 </TextIcon>
               </Box>
               <ActionButtons onProceed={() => null} disableProceed={true} />
@@ -101,7 +102,7 @@ export default function Container({ toggleDeployMethod }: DeployServiceProp) {
             fallback={
               <Box>
                 {heading}
-                <H3>Define Matcher Labels</H3>
+                <H3>{uiLabel('Define Matcher Labels')}</H3>
                 <Labels {...labelProps} disableBtns={true} />
                 <ActionButtons onProceed={() => null} disableProceed={true} />
               </Box>
@@ -179,47 +180,53 @@ export function ManualDeploy(props: {
     const details = (
       <>
         <Text mb={3}>
-          There are a couple of possible reasons for why we haven&apos;t been
-          able to detect your database service.
+          {uiLabel(
+            "There are a couple of possible reasons for why we haven't been able to detect your database service."
+          )}
         </Text>
 
         <ul>
           <li>
             <Text mb={1}>
-              The command was not run on the server you were trying to add.
+              {uiLabel(
+                'The command was not run on the server you were trying to add.'
+              )}
             </Text>
           </li>
           <li>
             <Text mb={3}>
-              The Teleport database service could not join this Teleport
-              cluster. Check the logs for errors by running{' '}
+              {uiLabel(
+                'The Teleport database service could not join this Teleport cluster. Check the logs for errors by running'
+              )}{' '}
               <Mark>journalctl -fu teleport</Mark>.
             </Text>
           </li>
         </ul>
 
         <Text>
-          We&apos;ll continue to look for the database service whilst you
-          diagnose the issue.
+          {uiLabel(
+            "We'll continue to look for the database service whilst you diagnose the issue."
+          )}
         </Text>
       </>
     );
     hint = (
       <Alert kind="warning" alignItems="flex-start" details={details}>
-        We&apos;re still looking for your database service
+        {uiLabel("We're still looking for your database service")}
       </Alert>
     );
   } else if (result) {
     hint = (
       <Alert kind="success">
-        Successfully detected your new Teleport database service.
+        {uiLabel('Successfully detected your new Teleport database service.')}
       </Alert>
     );
   } else {
     hint = (
       <Alert kind="neutral" icon={Icons.Restore}>
-        After running the command above, we&apos;ll automatically detect your
-        new Teleport database service.
+        {uiLabel(
+          "After running the command above, we'll automatically detect your new Teleport database service."
+        )}
       </Alert>
     );
   }
@@ -227,7 +234,7 @@ export function ManualDeploy(props: {
   return (
     <Box>
       <Heading toggleDeployMethod={props.toggleDeployMethod} />
-      <H3>Define Matcher Labels</H3>
+      <H3>{uiLabel('Define Matcher Labels')}</H3>
       <Labels
         labels={props.labels}
         setLabels={props.setLabels}
@@ -258,14 +265,14 @@ const Heading = ({ toggleDeployMethod }: { toggleDeployMethod(): void }) => {
 
   return (
     <>
-      <Header>Manually Deploy a Database Service</Header>
+      <Header>{uiLabel('Manually Deploy a Database Service')}</Header>
       <HeaderSubtitle>
-        On the host where you will run the Teleport Database Service, execute
-        the generated command that will install and start Teleport with the
-        appropriate configuration.
+        {uiLabel(
+          'On the host where you will run the Teleport Database Service, execute the generated command that will install and start Teleport with the appropriate configuration.'
+        )}{' '}
         {canChangeDeployMethod && (
           <>
-            <br /> Want us to deploy the database service for you?{' '}
+            <br /> {uiLabel('Want us to deploy the database service for you?')}{' '}
             <AlternateInstructionButton onClick={toggleDeployMethod} />
           </>
         )}
@@ -307,7 +314,7 @@ function LoadedView({
   return (
     <Box>
       <Heading toggleDeployMethod={toggleDeployMethod} />
-      <H3>Define Matcher Labels</H3>
+      <H3>{uiLabel('Define Matcher Labels')}</H3>
       <Labels
         labels={labels}
         setLabels={setLabels}
@@ -315,7 +322,7 @@ function LoadedView({
         showLabelMatchErr={showLabelMatchErr}
       />
       <ButtonSecondary width="200px" onClick={handleGenerateCommand}>
-        Generate Command
+        {uiLabel('Generate Command')}
       </ButtonSecondary>
       <ActionButtons onProceed={() => null} disableProceed={true} />
     </Box>

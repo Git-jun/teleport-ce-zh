@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { FormEvent, JSX } from 'react';
 import styled from 'styled-components';
 
@@ -36,7 +37,7 @@ export default function InputSearch({
   children,
   bigInputSize = false,
   autoFocus = false,
-  placeholder = 'Search...',
+  placeholder = uiLabel('Search...'),
   isDisabled = false,
 }: Props) {
   function submitSearch(e: FormEvent<HTMLFormElement>) {

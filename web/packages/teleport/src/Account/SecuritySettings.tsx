@@ -15,6 +15,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import { Box, Flex } from 'design';
@@ -116,7 +117,7 @@ export function SecuritySettings({
     toastNotification.add({
       severity: 'info',
       content: {
-        title: 'Your password has been changed.',
+        title: uiLabel('Your password has been changed.'),
       },
     });
     onPasswordChangeCb();
@@ -125,8 +126,8 @@ export function SecuritySettings({
   function onAddDeviceSuccess() {
     const message =
       newDeviceUsage === 'passwordless'
-        ? 'Passkey successfully saved.'
-        : 'MFA method successfully saved.';
+        ? uiLabel('Passkey successfully saved.')
+        : uiLabel('MFA method successfully saved.');
     toastNotification.add({ severity: 'info', content: { title: message } });
     onDeviceAdded();
   }
@@ -134,8 +135,8 @@ export function SecuritySettings({
   function onDeleteDeviceSuccess() {
     const message =
       deviceToRemove.usage === 'passwordless'
-        ? 'Passkey successfully deleted.'
-        : 'MFA method successfully deleted.';
+        ? uiLabel('Passkey successfully deleted.')
+        : uiLabel('MFA method successfully deleted.');
     toastNotification.add({
       severity: 'info',
       content: { title: message },
@@ -157,29 +158,29 @@ export function SecuritySettings({
               <Header
                 title={
                   <Flex gap={2} alignItems="center">
-                    Multi-factor Authentication
+                    {uiLabel('Multi-factor Authentication')}{' '}
                     <StatePill
                       data-testid="mfa-state-pill"
                       state={mfaPillState}
                     />
                   </Flex>
                 }
-                description="Provide secondary authentication when signing in
-                      with a password. Unlike passkeys, multi-factor methods do
-                      not enable passwordless sign-in."
+                description={uiLabel(
+                  'Provide secondary authentication when signing in with a password. Unlike passkeys, multi-factor methods do not enable passwordless sign-in.'
+                )}
                 icon={<Icon.ShieldCheck />}
                 actions={
                   <ActionButtonSecondary
                     disabled={disableAddMfa}
                     title={
                       disableAddMfa
-                        ? 'Multi-factor authentication is disabled'
+                        ? uiLabel('Multi-factor authentication is disabled')
                         : ''
                     }
                     onClick={() => onAddDevice('mfa')}
                   >
                     <Icon.Add size={20} />
-                    Add MFA
+                    {uiLabel('Add MFA')}
                   </ActionButtonSecondary>
                 }
               />
@@ -250,19 +251,29 @@ function PasskeysHeader({
   const button = (
     <ActionButton
       disabled={disableAddPasskey}
-      title={disableAddPasskey ? 'Passwordless authentication is disabled' : ''}
+      title={
+        disableAddPasskey
+          ? uiLabel('Passwordless authentication is disabled')
+          : ''
+      }
       onClick={() => onAddDevice('passwordless')}
     >
       <Icon.Add size={20} />
-      Add a Passkey
+      {uiLabel('Add a Passkey')}
     </ActionButton>
   );
 
-  const title = empty ? 'Passwordless sign-in using Passkeys' : 'Passkeys';
+  const title = empty
+    ? uiLabel('Passwordless sign-in using Passkeys')
+    : uiLabel('Passkeys');
 
   const description = empty
-    ? 'Passkeys are a password replacement that validates your identity using touch, facial recognition, a device password, or a PIN.'
-    : 'Enable secure passwordless sign-in using fingerprint or facial recognition, a one-time code, or a device password.';
+    ? uiLabel(
+        'Passkeys are a password replacement that validates your identity using touch, facial recognition, a device password, or a PIN.'
+      )
+    : uiLabel(
+        'Enable secure passwordless sign-in using fingerprint or facial recognition, a one-time code, or a device password.'
+      );
 
   return (
     <Header

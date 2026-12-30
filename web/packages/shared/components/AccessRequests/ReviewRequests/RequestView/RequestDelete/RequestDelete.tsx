@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Alert, ButtonSecondary, ButtonWarning, Flex } from 'design';
 import Dialog, {
   DialogContent,
@@ -57,7 +58,7 @@ export function RequestDelete({
       open={true}
     >
       <DialogHeader>
-        <DialogTitle>Delete Request?</DialogTitle>
+        <DialogTitle>{uiLabel('Delete Request?')}</DialogTitle>
       </DialogHeader>
       <DialogContent>
         {deleteRequestAttempt.status === 'error' && (
@@ -65,18 +66,17 @@ export function RequestDelete({
         )}
         <Flex flexWrap="wrap" gap={1} alignItems="baseline">
           <P>
-            You are about to delete a request from <strong>{user}</strong> for
-            the following roles:
+            {uiLabel('You are about to delete a request from')}{' '}
+            <strong>{user}</strong> {uiLabel('for the following roles:')}
           </P>
           <RolesRequested roles={roles} />
         </Flex>
         {requestState === 'APPROVED' && (
           <>
             <P mt={3} mb={2}>
-              Since this access request has already been approved, deleting the
-              request now will NOT remove the user's access to these roles. If
-              you would like to lock the user's access to the requested roles,
-              you can run:
+              {uiLabel(
+                "Since this access request has already been approved, deleting the request now will NOT remove the user's access to these roles. If you would like to lock the user's access to the requested roles, you can run:"
+              )}
             </P>
             <TextSelectCopy
               mt={2}
@@ -91,13 +91,13 @@ export function RequestDelete({
           disabled={deleteRequestAttempt.status === 'processing'}
           onClick={onDelete}
         >
-          Delete Request
+          {uiLabel('Delete Request')}
         </ButtonWarning>
         <ButtonSecondary
           disabled={deleteRequestAttempt.status === 'processing'}
           onClick={onClose}
         >
-          Cancel
+          {uiLabel('Cancel')}
         </ButtonSecondary>
       </DialogFooter>
     </Dialog>

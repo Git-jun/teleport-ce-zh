@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
@@ -95,7 +96,7 @@ export function InstancesList(props: {
   if (error) {
     return (
       <Danger m={3} details={error.message}>
-        Failed to fetch instances
+        {uiLabel('Failed to fetch instances')}
       </Danger>
     );
   }
@@ -104,7 +105,7 @@ export function InstancesList(props: {
     return (
       <Box textAlign="center" m={10}>
         <Text typography="h3" mb={3}>
-          No instances found
+          {uiLabel('No instances found')}
         </Text>
       </Box>
     );
@@ -117,7 +118,7 @@ export function InstancesList(props: {
         columns={[
           {
             key: 'name',
-            headerText: 'Host/Bot Name',
+            headerText: uiLabel('Host/Bot Name'),
             isSortable: true,
             render: (row: TableInstance) => (
               <NameCell instance={row.original} />
@@ -125,30 +126,32 @@ export function InstancesList(props: {
           },
           {
             key: 'version',
-            headerText: 'Version',
+            headerText: uiLabel('Version'),
             isSortable: true,
             render: (row: TableInstance) => <Cell>{row.version}</Cell>,
           },
           {
             key: 'type',
-            headerText: 'Type',
+            headerText: uiLabel('Type'),
             isSortable: true,
             render: (row: TableInstance) => (
               <Cell>
-                {row.type === 'instance' ? 'Instance' : 'Bot Instance'}
+                {row.type === 'instance'
+                  ? uiLabel('Instance')
+                  : uiLabel('Bot Instance')}
               </Cell>
             ),
           },
           {
             altKey: 'services',
-            headerText: 'Services',
+            headerText: uiLabel('Services'),
             render: (row: TableInstance) => (
               <ServicesCell instance={row.original} />
             ),
           },
           {
             altKey: 'upgrader',
-            headerText: 'Upgrader',
+            headerText: uiLabel('Upgrader'),
             render: (row: TableInstance) => {
               const upgraderType =
                 row.type === 'instance'
@@ -159,7 +162,7 @@ export function InstancesList(props: {
           },
           {
             altKey: 'upgrader-group',
-            headerText: 'Upgrader Group',
+            headerText: uiLabel('Upgrader Group'),
             render: (row: TableInstance) => {
               const group =
                 row.type === 'instance'
@@ -169,7 +172,7 @@ export function InstancesList(props: {
             },
           },
         ]}
-        emptyText="No instances found"
+        emptyText={uiLabel('No instances found')}
         customSort={{
           fieldName: sortField,
           dir: sortDir === 'DESC' ? 'DESC' : 'ASC',
@@ -208,7 +211,10 @@ function NameCell({ instance }: { instance: UnifiedInstance }) {
           <IdText>{instance.id.substring(0, 7)}</IdText>
         </HoverTooltip>
         <CopyButtonWrapper>
-          <CopyButton value={instance.id} tooltip="Copy instance ID" />
+          <CopyButton
+            value={instance.id}
+            tooltip={uiLabel('Copy instance ID')}
+          />
         </CopyButtonWrapper>
       </IdContainer>
     </Cell>
@@ -222,7 +228,7 @@ function UpgraderCell({ upgrader }: { upgrader: string | undefined }) {
   if (!upgrader || upgrader === '') {
     return (
       <Cell>
-        <Text color="editor.abbey">None</Text>
+        <Text color="editor.abbey">{uiLabel('None')}</Text>
       </Cell>
     );
   }
@@ -230,7 +236,7 @@ function UpgraderCell({ upgrader }: { upgrader: string | undefined }) {
   if (upgrader === 'unit-updater') {
     return (
       <Cell>
-        <Text color="editor.sunflower">Unit Updater (legacy)</Text>
+        <Text color="editor.sunflower">{uiLabel('Unit Updater (legacy)')}</Text>
       </Cell>
     );
   }
@@ -238,7 +244,7 @@ function UpgraderCell({ upgrader }: { upgrader: string | undefined }) {
   if (upgrader === 'systemd-unit-updater') {
     return (
       <Cell>
-        <Text>Systemd Unit Updater</Text>
+        <Text>{uiLabel('Systemd Unit Updater')}</Text>
       </Cell>
     );
   }
@@ -246,7 +252,7 @@ function UpgraderCell({ upgrader }: { upgrader: string | undefined }) {
   if (upgrader === 'kube-updater') {
     return (
       <Cell>
-        <Text>Kubernetes</Text>
+        <Text>{'Kubernetes'}</Text>
       </Cell>
     );
   }
@@ -275,7 +281,7 @@ function ServicesCell({ instance }: { instance: UnifiedInstance }) {
       <Cell>
         <Link to={url}>
           <ButtonBorder size="small" px={2} py={1}>
-            Services <Icons.ArrowSquareIn size="small" ml={1} />
+            {uiLabel('Services')} <Icons.ArrowSquareIn size="small" ml={1} />
           </ButtonBorder>
         </Link>
       </Cell>

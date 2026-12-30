@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import { Box, H3, Link, Mark } from 'design';
@@ -70,18 +71,19 @@ export function TestConnection() {
 
   return (
     <Box>
-      <Header>Test Connection</Header>
+      <Header>{uiLabel('Test Connection')}</Header>
       <HeaderSubtitle>
-        Optionally, verify that you can successfully connect to the application
-        you just added.
+        {uiLabel(
+          'Optionally, verify that you can successfully connect to the application you just added.'
+        )}
       </HeaderSubtitle>
       <StyledBox mb={5}>
-        <H3 mb={3}>Access the AWS Management Console</H3>
-        <P>Select the AWS role ARN to test.</P>
+        <H3 mb={3}>{uiLabel('Access the AWS Management Console')}</H3>
+        <P>{uiLabel('Select the AWS role ARN to test.')}</P>
         <P mb={2}>
-          AWS Management Console will launch in another tab. You should see your
-          Teleport user name as a federated login with the selected role in the
-          top-right corner of the AWS Console.
+          {uiLabel(
+            'AWS Management Console will launch in another tab. You should see your Teleport user name as a federated login with the selected role in the top-right corner of the AWS Console.'
+          )}
         </P>
         <Box width="500px">
           <Select
@@ -95,8 +97,8 @@ export function TestConnection() {
         </Box>
       </StyledBox>
       <StyledBox mb={5}>
-        <H3 mb={3}>Access the AWS CLI</H3>
-        <P mb={2}>Log into your Teleport cluster:</P>
+        <H3 mb={3}>{uiLabel('Access the AWS CLI')}</H3>
+        <P mb={2}>{uiLabel('Log into your Teleport cluster:')}</P>
         <TextSelectCopy
           mt="1"
           text={generateTshLoginCommand({
@@ -105,18 +107,19 @@ export function TestConnection() {
             clusterId,
           })}
         />
-        <P my={2}>Connect to your application:</P>
+        <P my={2}>{uiLabel('Connect to your application:')}</P>
         <TextSelectCopy mt="1" text={tshCmd} />
       </StyledBox>
       <Info mb={3} linkColor="buttons.link.default">
         <P>
-          If the connection can&apos;t be established, ensure the IAM role you
-          are trying to assume is{' '}
+          {uiLabel(
+            "If the connection can't be established, ensure the IAM role you are trying to assume is"
+          )}{' '}
           <Link target="_blank" href={AWS_TAG_INFO_LINK}>
-            tagged
+            {uiLabel('tagged')}
           </Link>{' '}
-          with key <Mark>teleport.dev/integration</Mark> and value{' '}
-          <Mark>true</Mark>.
+          {uiLabel('with key')} <Mark>teleport.dev/integration</Mark>{' '}
+          {uiLabel('and value')} <Mark>true</Mark>.
         </P>
       </Info>
 

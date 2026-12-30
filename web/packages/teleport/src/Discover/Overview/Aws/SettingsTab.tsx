@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useQuery } from '@tanstack/react-query';
 import { type ReactNode, useState } from 'react';
 
@@ -159,7 +160,7 @@ export function SettingsTab({
     return (
       <SettingsTabContainer>
         {header}
-        <Danger>Failed to load the integration settings.</Danger>
+        <Danger>{uiLabel('Failed to load the integration settings.')}</Danger>
       </SettingsTabContainer>
     );
   }

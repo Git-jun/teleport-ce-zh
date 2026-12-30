@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useWebText } from 'shared/libs/webLocale';
 import React, { useState, type JSX } from 'react';
 import styled from 'styled-components';
@@ -65,9 +66,9 @@ function getSortOptions(t: (value: string) => string): SortItem[] {
 }
 const resourceStatusOptions: { label: string; value: ResourceHealthStatus }[] =
   [
-    { label: 'Healthy', value: 'healthy' },
-    { label: 'Unhealthy', value: 'unhealthy' },
-    { label: 'Unknown', value: 'unknown' },
+    { label: uiLabel('Healthy'), value: 'healthy' },
+    { label: uiLabel('Unhealthy'), value: 'unhealthy' },
+    { label: uiLabel('Unknown'), value: 'unknown' },
   ];
 
 interface FilterPanelProps {
@@ -168,7 +169,11 @@ export function FilterPanel({
       <Flex gap={2} alignItems="center">
         {LeftContent}
         {visibleFilterPanelFields.checkbox && (
-          <HoverTooltip tipContent={selected ? 'Deselect all' : 'Select all'}>
+          <HoverTooltip
+            tipContent={
+              selected ? uiLabel('Deselect all') : uiLabel('Select all')
+            }
+          >
             <CheckboxInput
               css={`
                 // add extra margin so it aligns with the checkboxes of the resources
@@ -197,7 +202,7 @@ export function FilterPanel({
               selected={kinds || []}
               onChange={onKindsChanged}
               label={t('Types')}
-              tooltip="Filter by resource type"
+              tooltip={uiLabel('Filter by resource type')}
               buffered
             />
           )}
@@ -218,9 +223,9 @@ export function FilterPanel({
             selected={statuses || []}
             onChange={onHealthStatusChange}
             label={t('Health Status')}
-            tooltip={
+            tooltip={uiLabel(
               'Health status filter is only available for database and Kubernetes resources. Support for more resource types will be added in the future.'
-            }
+            )}
             disabled={!isResourceStatusFilterSupported}
             buffered
           />
@@ -228,7 +233,7 @@ export function FilterPanel({
       </Flex>
       <Flex gap={2} alignItems="center">
         <Flex mr={1}>{BulkActions}</Flex>
-        <HoverTooltip tipContent="Refresh">
+        <HoverTooltip tipContent={uiLabel('Refresh')}>
           <ButtonBorder
             onClick={onRefresh}
             textTransform="none"
@@ -263,7 +268,8 @@ export function FilterPanel({
                     ) : (
                       <ArrowsOut size="small" mr={1} />
                     )}
-                    {expandAllLabels ? 'Collapse ' : 'Expand '} All Labels
+                    {expandAllLabels ? uiLabel('Collapse') : uiLabel('Expand')}{' '}
+                    {uiLabel('All Labels')}
                   </Flex>
                 </ButtonBorder>
               )}
@@ -340,14 +346,14 @@ const IncludedResourcesSelector = ({
 
   return (
     <Flex textAlign="center" alignItems="center">
-      <HoverTooltip tipContent={'Filter by resource availability'}>
+      <HoverTooltip tipContent={uiLabel('Filter by resource availability')}>
         <ButtonSecondary
           px={2}
           textTransform="none"
           size="small"
           onClick={handleOpen}
         >
-          Access Requests
+          {uiLabel('Access Requests')}{' '}
           <ChevronDown ml={2} size="small" color="text.slightlyMuted" />
           {availabilityFilter.mode === 'accessible' && (
             <FiltersExistIndicator />
@@ -379,7 +385,7 @@ const IncludedResourcesSelector = ({
             }
             onToggle={handleToggle}
           >
-            <Text ml={2}>Show requestable resources</Text>
+            <Text ml={2}>{uiLabel('Show requestable resources')}</Text>
           </Toggle>
         </AccessRequestsToggleItem>
       </Menu>

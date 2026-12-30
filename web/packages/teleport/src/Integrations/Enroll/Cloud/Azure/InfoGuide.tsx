@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Box, Text, Flex, Link as ExternalLink } from 'design';
@@ -30,7 +31,7 @@ import {
 
 const referenceLinks: ReferenceLink[] = [
   {
-    title: 'Teleport Azure Discovery Documentation',
+    title: uiLabel('Teleport Azure Discovery Documentation'),
     href: 'https://goteleport.com/docs/enroll-resources/auto-discovery/servers/azure-discovery/',
   },
 ];
@@ -38,13 +39,14 @@ const referenceLinks: ReferenceLink[] = [
 export function InfoGuideContent() {
   return (
     <Box>
-      <InfoTitle>Overview</InfoTitle>
+      <InfoTitle>{uiLabel('Overview')}</InfoTitle>
       <InfoParagraph>
-        Connect your Azure account to Teleport to automatically discover and
-        enroll resources in your cluster.
+        {uiLabel(
+          'Connect your Azure account to Teleport to automatically discover and enroll resources in your cluster.'
+        )}
       </InfoParagraph>
 
-      <InfoTitle>How It Works</InfoTitle>
+      <InfoTitle>{uiLabel('How It Works')}</InfoTitle>
       <Box pl={2}>
         <ol
           css={`
@@ -52,36 +54,41 @@ export function InfoGuideContent() {
           `}
         >
           <li>
-            <strong>Configure what to discover.</strong> <br />
+            <strong>{uiLabel('Configure what to discover.')}</strong> <br />
             <Text as="span" color="text.slightlyMuted">
-              Specify resource types, subscriptions, regions, and tag filters to
-              control which resources are discovered.
+              {uiLabel(
+                'Specify resource types, subscriptions, regions, and tag filters to control which resources are discovered.'
+              )}
             </Text>
           </li>
           <li>
-            <strong>Use the generated Terraform module.</strong> <br />
+            <strong>{uiLabel('Use the generated Terraform module.')}</strong>{' '}
+            <br />
             <Text as="span" color="text.slightlyMuted">
-              The generated Terraform module configuration will create an Azure
-              managed identity that grants Teleport read-only access and
-              configures Teleport discovery service to scan for your Azure
-              resources.
+              {uiLabel(
+                'The generated Terraform module configuration will create an Azure managed identity that grants Teleport read-only access and configures Teleport discovery service to scan for your Azure resources.'
+              )}
             </Text>
           </li>
           <li>
             <strong>
-              Your cloud resources automatically appear in your Teleport
-              cluster.
+              {uiLabel(
+                'Your cloud resources automatically appear in your Teleport cluster.'
+              )}
             </strong>
             <br />
             <Text as="span" color="text.slightlyMuted">
-              Teleport scans every 30 minutes to find matching resources.
-              Resources are enrolled in Teleport and ready for secure access.
+              {uiLabel(
+                'Teleport scans every 30 minutes to find matching resources. Resources are enrolled in Teleport and ready for secure access.'
+              )}
             </Text>
           </li>
         </ol>
       </Box>
-      <InfoTitle>Prerequisites</InfoTitle>
-      <InfoParagraph>Before you begin, ensure you have:</InfoParagraph>
+      <InfoTitle>{uiLabel('Prerequisites')}</InfoTitle>
+      <InfoParagraph>
+        {uiLabel('Before you begin, ensure you have:')}
+      </InfoParagraph>
       <InfoUl>
         <InfoLinkLi>
           <ExternalLink
@@ -89,7 +96,7 @@ export function InfoGuideContent() {
             target="_blank"
           >
             <Flex>
-              Azure identity for VMs to be discovered
+              {uiLabel('Azure identity for VMs to be discovered')}{' '}
               <NewTab size="small" ml={1} />
             </Flex>
           </ExternalLink>

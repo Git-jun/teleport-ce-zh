@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import Box from 'design/Box';
 
 import { PasskeyIcons } from 'teleport/components/Passkeys';
@@ -32,13 +33,15 @@ export function PasskeyBlurb() {
     >
       <PasskeyIcons />
       <p>
-        {productName} supports passkeys, a password replacement that validates
-        your identity using touch, facial recognition, a device password, or a
-        PIN.
+        {productName}{' '}
+        {uiLabel(
+          'supports passkeys, a password replacement that validates your identity using touch, facial recognition, a device password, or a PIN.'
+        )}
       </p>
       <p style={{ marginBottom: 0 }}>
-        Passkeys can be used to sign in as a simple and secure alternative to
-        your password and multi-factor credentials.
+        {uiLabel(
+          'Passkeys can be used to sign in as a simple and secure alternative to your password and multi-factor credentials.'
+        )}
       </p>
     </Box>
   );

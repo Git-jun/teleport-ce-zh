@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ResourceViewConfig } from 'teleport/Discover/flow';
 import { Finished, ResourceKind } from 'teleport/Discover/Shared';
 import { DiscoverEvent } from 'teleport/services/userEvent';
@@ -29,18 +30,18 @@ export const ConnectMyComputerResource: ResourceViewConfig<ResourceSpec> = {
   shouldPrompt: () => false,
   views: [
     {
-      title: 'Set Up Teleport Connect',
+      title: uiLabel('Set Up Teleport Connect'),
       component: SetupConnect,
       eventName: DiscoverEvent.DeployService,
     },
     {
-      title: 'Test Connection',
+      title: uiLabel('Test Connection'),
       component: TestConnection,
       eventName: DiscoverEvent.TestConnection,
       manuallyEmitSuccessEvent: true,
     },
     {
-      title: 'Finished',
+      title: uiLabel('Finished'),
       component: Finished,
       hide: true,
       eventName: DiscoverEvent.Completed,

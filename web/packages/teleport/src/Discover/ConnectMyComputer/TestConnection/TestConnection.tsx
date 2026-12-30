@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 import {
@@ -179,10 +180,13 @@ export function TestConnection(props: AgentStepProps) {
         />
       )}
       <Header>
-        Test Connection to &ldquo;{props.agentMeta.resourceName}&rdquo;
+        {uiLabel('Test Connection to &ldquo;')}
+        {props.agentMeta.resourceName}&rdquo;
       </Header>
       <HeaderSubtitle>
-        Optionally verify that you can connect to the computer you just added.
+        {uiLabel(
+          'Optionally verify that you can connect to the computer you just added.'
+        )}
       </HeaderSubtitle>
 
       {(fetchLoginsAttempt.status === '' ||
@@ -192,36 +196,38 @@ export function TestConnection(props: AgentStepProps) {
         (fetchLoginsAttempt.error instanceof ApiError &&
         fetchLoginsAttempt.error.response.status === 404 ? (
           <FetchLoginsAttemptError
-            buttonText="Refresh"
+            buttonText={uiLabel('Refresh')}
             buttonOnClick={() => window.location.reload()}
           >
             <P>
-              For Connect My Computer to work, the role{' '}
+              {uiLabel('For Connect My Computer to work, the role')}{' '}
               {connectMyComputer.getRoleNameForUser(storeUser.getUsername())}{' '}
-              must be assigned to you.
+              {uiLabel('must be assigned to you.')}
             </P>
             <P>{$restartSetupInstructions}</P>
           </FetchLoginsAttemptError>
         ) : (
           <FetchLoginsAttemptError
-            buttonText="Retry"
+            buttonText={uiLabel('Retry')}
             buttonOnClick={() =>
               fetchLoginsAndUpdateLoginSelection(abortController.current.signal)
             }
           >
-            Encountered Error: {fetchLoginsAttempt.statusText}
+            {uiLabel('Encountered Error:')} {fetchLoginsAttempt.statusText}
           </FetchLoginsAttemptError>
         ))}
 
       {fetchLoginsAttempt.status === 'success' &&
         (fetchLoginsAttempt.data.length === 0 ? (
           <FetchLoginsAttemptError
-            buttonText="Refresh"
+            buttonText={uiLabel('Refresh')}
             buttonOnClick={() => window.location.reload()}
           >
-            The role{' '}
-            {connectMyComputer.getRoleNameForUser(storeUser.getUsername())} does
-            not contain any logins. It has likely been manually edited.
+            {uiLabel('The role')}{' '}
+            {connectMyComputer.getRoleNameForUser(storeUser.getUsername())}{' '}
+            {uiLabel(
+              'does not contain any logins. It has likely been manually edited.'
+            )}{' '}
             <br />
             {$restartSetupInstructions}
           </FetchLoginsAttemptError>
@@ -230,7 +236,7 @@ export function TestConnection(props: AgentStepProps) {
             {hasMultipleLogins && (
               <StepSkeletonPickUser>
                 <Box width="320px">
-                  <LabelInput>Select Login</LabelInput>
+                  <LabelInput>{uiLabel('Select Login')}</LabelInput>
                   <Select
                     value={selectedLoginOpt}
                     options={sortNodeLogins(fetchLoginsAttempt.data).map(
@@ -258,13 +264,14 @@ export function TestConnection(props: AgentStepProps) {
             />
             <StyledBox>
               <Text bold mb={3}>
-                Step {2 + stepOffset}: Connect to Your Computer
+                {uiLabel('Step')} {2 + stepOffset}
+                {uiLabel(': Connect to Your Computer')}
               </Text>
               <ButtonSecondary
                 width="200px"
                 onClick={() => startSshSession(selectedLoginOpt.value)}
               >
-                Start Session
+                {uiLabel('Start Session')}
               </ButtonSecondary>
             </StyledBox>
           </>
@@ -287,8 +294,8 @@ export function TestConnection(props: AgentStepProps) {
 const StepSkeletonPickUser = (props: { children: React.ReactNode }) => (
   <StyledBox mb={5}>
     <header>
-      <H3>Step 1</H3>
-      <Subtitle3 mb={3}>Pick the OS user to test</Subtitle3>
+      <H3>{uiLabel('Step 1')}</H3>
+      <Subtitle3 mb={3}>{uiLabel('Pick the OS user to test')}</Subtitle3>
     </header>
     {props.children}
   </StyledBox>
@@ -322,13 +329,15 @@ const mapLoginToSelectOption = (login: string) => ({
 
 const $restartSetupInstructions = (
   <>
-    Refresh this page to repeat the process of enrolling a new resource and then{' '}
+    {uiLabel(
+      'Refresh this page to repeat the process of enrolling a new resource and then'
+    )}{' '}
     <Link
       href="https://goteleport.com/docs/connect-your-client/teleport-connect/#restarting-the-setup"
       target="_blank"
     >
-      restart the Connect My Computer setup
+      {uiLabel('restart the Connect My Computer setup')}
     </Link>{' '}
-    in Teleport Connect.
+    {uiLabel('in Teleport Connect.')}
   </>
 );

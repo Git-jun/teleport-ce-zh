@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 import styled from 'styled-components';
 
@@ -96,7 +97,9 @@ export function AwsRdsAuthRequirements({
   return (
     <Box {...spaceProps}>
       <Text mb={3}>
-        Teleport uses AWS IAM authentication to connect to RDS databases.
+        {uiLabel(
+          'Teleport uses AWS IAM authentication to connect to RDS databases.'
+        )}
       </Text>
       <Flex
         alignItems="center"
@@ -107,21 +110,23 @@ export function AwsRdsAuthRequirements({
         <Flex css={{ cursor: 'pointer' }}>
           <ExpandIcon expanded={showEnableInfo} />
           <Text bold>
-            You must enable IAM authentication on your RDS databases
+            {uiLabel(
+              'You must enable IAM authentication on your RDS databases'
+            )}
           </Text>
         </Flex>
       </Flex>
       {showEnableInfo && (
         <Box ml={4} mb={3}>
-          Follow AWS{' '}
+          {uiLabel('Follow AWS')}{' '}
           <Link
             target="_blank"
             href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.Enabling.html"
           >
-            documentation
+            {uiLabel('documentation')}
           </Link>{' '}
-          on how to enable IAM authentication on your{' '}
-          {wantAutoDiscover ? 'databases' : 'database'}.
+          {uiLabel('on how to enable IAM authentication on your')}{' '}
+          {wantAutoDiscover ? uiLabel('databases') : uiLabel('database')}.
         </Box>
       )}
 
@@ -134,25 +139,26 @@ export function AwsRdsAuthRequirements({
         <Flex css={{ cursor: 'pointer' }}>
           <ExpandIcon expanded={showCreateInfo} />
           <Text bold>
-            You must create or alter database users to allow them to log in with
-            IAM authentication
+            {uiLabel(
+              'You must create or alter database users to allow them to log in with IAM authentication'
+            )}
           </Text>
         </Flex>
       </Flex>
       {showCreateInfo && (
         <Box mx={4}>
           <Box width="100%">{createInfo}</Box>
-          <H3 mt={4}>Connecting to your RDS Databases</H3>
+          <H3 mt={4}>{uiLabel('Connecting to your RDS Databases')}</H3>
           <Text mb={2}>
-            AWS documents how to{' '}
+            {uiLabel('AWS documents how to')}{' '}
             <Link target="_blank" href={getAwsRdsConnectLink(id)}>
-              connect to your RDS database
+              {uiLabel('connect to your RDS database')}
             </Link>{' '}
-            in various ways.
+            {uiLabel('in various ways.')}
           </Text>
           {!wantAutoDiscover && uri && (
             <Box mt={2} mb={3}>
-              Database URI:
+              {uiLabel('Database URI:')}{' '}
               <TextSelectCopyMulti lines={[{ text: uri }]} />
             </Box>
           )}
@@ -162,26 +168,26 @@ export function AwsRdsAuthRequirements({
             openLabel="Connect with AWS CloudShell"
             closeLabel="Connect with AWS CloudShell"
           >
-            Alternatively, you can use{' '}
+            {uiLabel('Alternatively, you can use')}{' '}
             <Link
               href="https://console.aws.amazon.com/cloudshell/home"
               target="_blank"
             >
-              AWS CloudShell
+              {uiLabel('AWS CloudShell')}
             </Link>{' '}
-            to connect to your RDS database. See{' '}
+            {uiLabel('to connect to your RDS database. See')}{' '}
             <Link
               target="_blank"
               href="https://docs.aws.amazon.com/cloudshell/latest/userguide/creating-vpc-environment.html"
             >
-              Creating a CloudShell VPC environment
+              {uiLabel('Creating a CloudShell VPC environment')}
             </Link>{' '}
-            for more information.
+            {uiLabel('for more information.')}{' '}
             {serviceDeploy && (
               <>
-                {
-                  ' Use the same security groups and subnets you specified for your database service.'
-                }
+                {uiLabel(
+                  'Use the same security groups and subnets you specified for your database service.'
+                )}
                 <DatabaseInfo serviceDeploy={serviceDeploy} />
               </>
             )}
@@ -205,7 +211,7 @@ function DatabaseInfo({
   if (serviceDeploy?.selectedSecurityGroups?.length) {
     securityGroups = (
       <Box mb={2}>
-        <b>Selected Security Groups:</b>{' '}
+        <b>{uiLabel('Selected Security Groups:')}</b>{' '}
         {serviceDeploy.selectedSecurityGroups.map(sg => (
           <Label key={sg} kind="secondary" mr={2}>
             {sg}
@@ -219,7 +225,7 @@ function DatabaseInfo({
   if (serviceDeploy?.selectedSubnetIds?.length) {
     subnetIds = (
       <Box>
-        <b>Selected Subnet IDs:</b>{' '}
+        <b>{uiLabel('Selected Subnet IDs:')}</b>{' '}
         {serviceDeploy.selectedSubnetIds.map(sg => (
           <Label key={sg} kind="secondary" mr={2}>
             {sg}
@@ -241,7 +247,8 @@ function AwsPostgresUserInfo({ id }: { id: AwsRdsGuideIds }) {
   return (
     <Box>
       <Text mb={2}>
-        Database users must have an <Mark>rds_iam</Mark> role:
+        {uiLabel('Database users must have an')} <Mark>rds_iam</Mark>{' '}
+        {uiLabel('role:')}
       </Text>
       <TextSelectCopyMulti
         bash={false}
@@ -263,7 +270,9 @@ function AwsMysqlUserInfo({ id }: { id: AwsRdsGuideIds }) {
     <Box>
       <Box mb={2}>
         <Text mb={2}>
-          Database users must have the RDS authentication plugin enabled:
+          {uiLabel(
+            'Database users must have the RDS authentication plugin enabled:'
+          )}
         </Text>
         <TextSelectCopyMulti
           bash={false}
@@ -276,8 +285,9 @@ function AwsMysqlUserInfo({ id }: { id: AwsRdsGuideIds }) {
       </Box>
       <Box>
         <Text mb={2}>
-          Created user may not have access to anything by default. You can grant
-          some permissions by:
+          {uiLabel(
+            'Created user may not have access to anything by default. You can grant some permissions by:'
+          )}
         </Text>
         <TextSelectCopyMulti
           bash={false}
@@ -296,11 +306,11 @@ function AwsMysqlUserInfo({ id }: { id: AwsRdsGuideIds }) {
 function CreateRdsIamAccountText({ id }: { id: AwsRdsGuideIds }) {
   return (
     <Text mt={2}>
-      See{' '}
+      {uiLabel('See')}{' '}
       <Link target="_blank" href={getRdsIamAuthnHref(id)}>
-        Creating a database account using IAM authentication
+        {uiLabel('Creating a database account using IAM authentication')}
       </Link>{' '}
-      for more information.
+      {uiLabel('for more information.')}
     </Text>
   );
 }
@@ -344,8 +354,10 @@ export function AwsRdsAuthRequirementAlert({
           font-weight: normal;
         `}
       >
-        Your RDS databases must have password and IAM authentication enabled.
-        You can set this up now, or later in the <b>Set Up Access</b> step.
+        {uiLabel(
+          'Your RDS databases must have password and IAM authentication enabled. You can set this up now, or later in the'
+        )}{' '}
+        <b>{uiLabel('Set Up Access')}</b> {uiLabel('step.')}{' '}
         <CollapsibleInfoSection
           size="small"
           mt={3}

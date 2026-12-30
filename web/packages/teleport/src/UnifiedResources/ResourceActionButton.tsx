@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { UiText } from 'shared/libs/webLocale';
 import React, { useState, type JSX } from 'react';
 
@@ -232,10 +233,10 @@ const AppLaunch = ({ app }: AppLaunchProps) => {
         disabled
         width="123px"
         size="small"
-        title="Cloud apps cannot be launched by the browser"
+        title={uiLabel('Cloud apps cannot be launched by the browser')}
         textTransform="none"
       >
-        Launch
+        {uiLabel('Launch')}
       </ButtonBorder>
     );
   }
@@ -305,7 +306,7 @@ const AppLaunch = ({ app }: AppLaunchProps) => {
       rel="noreferrer"
       textTransform="none"
     >
-      Launch
+      {uiLabel('Launch')}
     </ButtonBorder>
   );
 };
@@ -538,10 +539,10 @@ function makeSamlAppLoginWithMenuButton(
           getLoginItems={() => makeSamlAppLoginOptions(launchUrls)}
           menuWidth="100px"
           onSelect={() => {}} // login item rendered as <a> link for saml apps.
-          buttonText="Log In"
+          buttonText={uiLabel('Log In')}
           size="small"
           inputType={MenuInputType.NONE}
-          placeholder="Select URL to log in"
+          placeholder={uiLabel('Select URL to log in')}
         >
           {SamlActionMenu}
         </MenuLoginWithActionMenu>
@@ -560,7 +561,7 @@ function makeSamlAppLoginWithMenuButton(
       rel="noreferrer"
       textTransform="none"
       forwardedAs="a"
-      title="Log in to SAML application"
+      title={uiLabel('Log in to SAML application')}
     >
       {SamlActionMenu}
     </ButtonWithMenu>
@@ -602,8 +603,8 @@ function makeSamlAppLoginButton(
             vertical: 'bottom',
             horizontal: 'right',
           }}
-          buttonText="Log In"
-          placeholder="Select URL to log in"
+          buttonText={uiLabel('Log In')}
+          placeholder={uiLabel('Select URL to log in')}
         />
       );
     }
@@ -619,9 +620,9 @@ function makeSamlAppLoginButton(
       href={ssoUrl}
       rel="noreferrer"
       textTransform="none"
-      title="Log in to SAML application"
+      title={uiLabel('Log in to SAML application')}
     >
-      Log In
+      {uiLabel('Log In')}
     </ButtonBorder>
   );
 }

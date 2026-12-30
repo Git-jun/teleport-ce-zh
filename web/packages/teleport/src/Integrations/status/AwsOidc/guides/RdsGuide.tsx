@@ -16,19 +16,21 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Box } from 'design';
 import { InfoParagraph } from 'shared/components/SlidingSidePanel/InfoGuide';
 
 export const RdsGuide = () => (
   <Box>
     <InfoParagraph>
-      Teleport scans and adds RDS databases that match specified region and
-      filtering labels.
+      {uiLabel(
+        'Teleport scans and adds RDS databases that match specified region and filtering labels.'
+      )}
     </InfoParagraph>
     <InfoParagraph>
-      In order to provide access to those databases, a Teleport Database
-      Service/Agent with access to the RDS database is required. Those agents
-      can be seen in the Agents tab.
+      {uiLabel(
+        'In order to provide access to those databases, a Teleport Database Service/Agent with access to the RDS database is required. Those agents can be seen in the Agents tab.'
+      )}
     </InfoParagraph>
   </Box>
 );

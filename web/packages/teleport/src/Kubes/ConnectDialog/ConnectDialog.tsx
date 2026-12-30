@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Box, ButtonPrimary, ButtonSecondary, Flex, H3, Text } from 'design';
 import Dialog, {
   DialogContent,
@@ -61,7 +62,7 @@ function ConnectDialog(props: Props) {
       <DialogHeader mb={4}>
         <DialogTitle>
           <Flex gap={2}>
-            Connect to:
+            {uiLabel('Connect to:')}{' '}
             <Flex gap={1}>
               <ResourceIcon name="kube" width="24px" height="24px" />
               {kubeConnectName}
@@ -72,21 +73,20 @@ function ConnectDialog(props: Props) {
       <DialogContent minHeight="240px" flex="0 0 auto">
         <Box borderBottom={1} mb={4} pb={4}>
           <Text mb={3} bold>
-            Open Teleport-authenticated session in the browser:
+            {uiLabel('Open Teleport-authenticated session in the browser:')}
           </Text>
           <ButtonPrimary size="large" gap={2} onClick={startKubeExecSession}>
-            Exec in the browser
-            <NewTabIcon />
+            {uiLabel('Exec in the browser')} <NewTabIcon />
           </ButtonPrimary>
         </Box>
         <Box mb={4}>
           <H3 mt={1} mb={2}>
-            Or connect in the CLI using tsh and kubectl:
+            {uiLabel('Or connect in the CLI using tsh and kubectl:')}
           </H3>
           <Text bold as="span">
-            Step 1
+            {uiLabel('Step 1')}
           </Text>
-          {' - Log in to your Teleport cluster'}
+          {uiLabel('- Log in to your Teleport cluster')}
           {scope && ' with a pinned scope'}
           <TextSelectCopy
             mt="2"
@@ -101,10 +101,11 @@ function ConnectDialog(props: Props) {
         </Box>
         <Box mb={4}>
           <Text bold as="span">
-            Optional
+            {uiLabel('Optional')}
           </Text>{' '}
-          - To write kubectl configuration to a separate file instead of having
-          your global kubectl configuration modified, run the following command:
+          {uiLabel(
+            '- To write kubectl configuration to a separate file instead of having your global kubectl configuration modified, run the following command:'
+          )}{' '}
           <TextSelectCopy
             mt="2"
             text="export KUBECONFIG=${HOME?}/teleport-kubeconfig.yaml"
@@ -112,30 +113,30 @@ function ConnectDialog(props: Props) {
         </Box>
         <Box mb={4}>
           <Text bold as="span">
-            Step 2
+            {uiLabel('Step 2')}
           </Text>
-          {' - Select the Kubernetes cluster'}
+          {uiLabel('- Select the Kubernetes cluster')}
           <TextSelectCopy mt="2" text={`tsh kube login ${kubeConnectName}`} />
         </Box>
         <Box mb={1}>
           <Text bold as="span">
-            Step 3
+            {uiLabel('Step 3')}
           </Text>
-          {' - Connect to the Kubernetes cluster'}
+          {uiLabel('- Connect to the Kubernetes cluster')}
           <TextSelectCopy mt="2" text={`kubectl get pods`} />
         </Box>
         {accessRequestId && (
           <Box mb={1} mt={3}>
             <Text bold as="span">
-              Step 4 (Optional)
+              {uiLabel('Step 4 (Optional)')}
             </Text>
-            {' - When finished, drop the assumed role'}
+            {uiLabel('- When finished, drop the assumed role')}
             <TextSelectCopy mt="2" text={`tsh request drop`} />
           </Box>
         )}
       </DialogContent>
       <DialogFooter>
-        <ButtonSecondary onClick={onClose}>Close</ButtonSecondary>
+        <ButtonSecondary onClick={onClose}>{uiLabel('Close')}</ButtonSecondary>
       </DialogFooter>
     </Dialog>
   );

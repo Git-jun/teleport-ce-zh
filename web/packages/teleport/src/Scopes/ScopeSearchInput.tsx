@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { SearchInput } from '@gravitational/design-system';
 import { type ChangeEvent, Ref, useMemo, useRef, useState } from 'react';
 
@@ -59,7 +60,7 @@ export function ScopeSearchInput({
 
   return (
     <SearchInput
-      placeholder="Search for scopes..."
+      placeholder={uiLabel('Search for scopes...')}
       ref={mergedInputRef}
       value={inputValue}
       onChange={onInputValueChanged}

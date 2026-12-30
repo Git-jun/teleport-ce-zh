@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Dispatch, SetStateAction } from 'react';
 
 import { ButtonPrimary } from 'design/Button';
@@ -58,10 +59,11 @@ export function Profiles({
       <CardTile backgroundColor="levels.elevated">
         <Flex justifyContent="space-between">
           <Flex flexDirection="column">
-            <H3>Sync IAM Profiles with Teleport as Resources</H3>
+            <H3>{uiLabel('Sync IAM Profiles with Teleport as Resources')}</H3>
             <P2>
-              You will be able to see the imported profiles on the Resources
-              Page
+              {uiLabel(
+                'You will be able to see the imported profiles on the Resources Page'
+              )}
             </P2>
           </Flex>
           <Flex alignItems="center" gap={3}>
@@ -75,7 +77,7 @@ export function Profiles({
               minWidth="100px"
             >
               <Icons.Refresh size="small" />
-              {isRefetching ? 'Refreshing' : 'Refresh'}
+              {isRefetching ? uiLabel('Refreshing') : uiLabel('Refresh')}
             </ButtonPrimary>
             <ButtonPrimary
               gap={2}
@@ -85,8 +87,7 @@ export function Profiles({
               target="blank"
               href={rolesAnywhereCreateProfile}
             >
-              Create AWS Profiles
-              <Icons.NewTab size="small" />
+              {uiLabel('Create AWS Profiles')} <Icons.NewTab size="small" />
             </ButtonPrimary>
             <Flex gap={1}>
               <Toggle
@@ -96,7 +97,7 @@ export function Profiles({
                 }}
                 size="large"
               />
-              <P1>Import All</P1>
+              <P1>{uiLabel('Import All')}</P1>
             </Flex>
           </Flex>
         </Flex>

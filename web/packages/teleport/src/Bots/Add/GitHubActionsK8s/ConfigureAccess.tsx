@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { MultiValue } from 'react-select';
 import styled from 'styled-components';
 
@@ -82,13 +83,17 @@ export function ConfigureAccess(props: FlowStepProps) {
       <FormContainer>
         <Box>
           <H2 mb={3} mt={3}>
-            Configure Access
+            {uiLabel('Configure Access')}
           </H2>
 
           <Text mb={3}>
-            Choose a cluster to access. Then fine tune the access your workflow
-            needs. Restrict <em>which</em> clusters can be accessed using labels
-            and <em>what</em> level of access using groups and users.
+            {uiLabel(
+              'Choose a cluster to access. Then fine tune the access your workflow needs. Restrict'
+            )}{' '}
+            <em>{uiLabel('which')}</em>{' '}
+            {uiLabel('clusters can be accessed using labels and')}{' '}
+            <em>{uiLabel('what')}</em>{' '}
+            {uiLabel('level of access using groups and users.')}
           </Text>
         </Box>
 
@@ -111,8 +116,9 @@ export function ConfigureAccess(props: FlowStepProps) {
                   }}
                 />
                 <Text mt={3} mb={3}>
-                  Your workflow will have access to Kubernetes clusters which
-                  satisfy the labels you specify. Visit the{' '}
+                  {uiLabel(
+                    'Your workflow will have access to Kubernetes clusters which satisfy the labels you specify. Visit the'
+                  )}{' '}
                   <Link
                     target="_blank"
                     href={K8S_RBAC_LINK}
@@ -123,13 +129,13 @@ export function ConfigureAccess(props: FlowStepProps) {
                       );
                     }}
                   >
-                    Teleport Kubernetes Access Controls
+                    {uiLabel('Teleport Kubernetes Access Controls')}
                   </Link>{' '}
-                  docs for information about using labels.
+                  {uiLabel('docs for information about using labels.')}
                 </Text>
 
                 <FieldSelectCreatable
-                  label="Kubernetes Groups"
+                  label={uiLabel('Kubernetes Groups')}
                   mt={2}
                   placeholder="e.g. system:masters"
                   isMulti
@@ -154,12 +160,13 @@ export function ConfigureAccess(props: FlowStepProps) {
                     DropdownIndicator: () => null,
                     IndicatorSeparator: () => null,
                   }}
-                  noOptionsMessage={() => 'Type to add a value'}
+                  noOptionsMessage={() => uiLabel('Type to add a value')}
                   formatCreateLabel={input => `Add group "${input}"`}
                 />
                 <Text mb={3}>
-                  Add Kubernetes groups created using RoleBinding or
-                  ClusterRoleBinding resources. See the{' '}
+                  {uiLabel(
+                    'Add Kubernetes groups created using RoleBinding or ClusterRoleBinding resources. See the'
+                  )}{' '}
                   <Link
                     target="_blank"
                     href={K8S_RBAC_LINK}
@@ -170,9 +177,11 @@ export function ConfigureAccess(props: FlowStepProps) {
                       );
                     }}
                   >
-                    Teleport Kubernetes Access Controls
+                    {uiLabel('Teleport Kubernetes Access Controls')}
                   </Link>{' '}
-                  docs for information about mapping groups to roles.
+                  {uiLabel(
+                    'docs for information about mapping groups to roles.'
+                  )}
                 </Text>
               </div>
 
@@ -191,7 +200,7 @@ export function ConfigureAccess(props: FlowStepProps) {
                 }}
               >
                 <FieldSelectCreatable
-                  label="Kubernetes Users"
+                  label={uiLabel('Kubernetes Users')}
                   mt={2}
                   isMulti
                   placeholder={'e.g. user@example.com'}
@@ -216,27 +225,30 @@ export function ConfigureAccess(props: FlowStepProps) {
                     DropdownIndicator: () => null,
                     IndicatorSeparator: () => null,
                   }}
-                  noOptionsMessage={() => 'Type to add a value'}
+                  noOptionsMessage={() => uiLabel('Type to add a value')}
                   formatCreateLabel={input => `Add user "${input}"`}
                 />
                 <Text mb={3}>
-                  See the{' '}
+                  {uiLabel('See the')}{' '}
                   <Link
                     target="_blank"
                     href="https://goteleport.com/docs/enroll-resources/kubernetes-access/controls/"
                   >
-                    Teleport Kubernetes Access Controls
+                    {uiLabel('Teleport Kubernetes Access Controls')}
                   </Link>{' '}
-                  docs for more information about using users and service
-                  accounts.
+                  {uiLabel(
+                    'docs for more information about using users and service accounts.'
+                  )}
                 </Text>
               </SectionBox>
 
               <Flex gap={2} pt={5}>
                 <ButtonPrimary onClick={() => handleNext(validator)}>
-                  Next
+                  {uiLabel('Next')}
                 </ButtonPrimary>
-                <ButtonSecondary onClick={prevStep}>Back</ButtonSecondary>
+                <ButtonSecondary onClick={prevStep}>
+                  {uiLabel('Back')}
+                </ButtonSecondary>
               </Flex>
             </>
           )}

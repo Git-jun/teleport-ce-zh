@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useCallback } from 'react';
 
 import { PageIndicatorText } from 'design/DataTable/Pager/PageIndicatorText';
@@ -87,7 +88,7 @@ export function RecordingsPagination({
         {fetchMoreError && (
           <Flex alignItems="center" ml={2}>
             <Warning mr={2} color="error.main" size="small" />
-            <Text color="error.main">An error occurred</Text>
+            <Text color="error.main">{uiLabel('An error occurred')}</Text>
           </Flex>
         )}
 
@@ -96,14 +97,14 @@ export function RecordingsPagination({
             disabled={fetchMoreDisabled}
             onClick={onFetchMore}
           >
-            {fetchMoreError ? 'Retry' : 'Fetch More'}
+            {fetchMoreError ? uiLabel('Retry') : uiLabel('Fetch More')}
           </StyledFetchMoreBtn>
         )}
       </Flex>
       <Flex>
         <StyledArrowBtn
           onClick={handlePrevious}
-          title="Previous page"
+          title={uiLabel('Previous page')}
           disabled={isPrevDisabled}
           mx={0}
         >
@@ -112,7 +113,7 @@ export function RecordingsPagination({
         <StyledArrowBtn
           ml={0}
           onClick={handleNext}
-          title="Next page"
+          title={uiLabel('Next page')}
           disabled={isNextDisabled}
         >
           <CircleArrowRight />

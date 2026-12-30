@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -165,10 +166,13 @@ export function AwsAccount() {
         <Heading />
         <Box>
           <Text mt={4}>
-            You don’t have the permissions required to set up this integration.
+            {uiLabel(
+              'You don’t have the permissions required to set up this integration.'
+            )}{' '}
             <br />
-            Ask your Teleport administrator to update your role with the
-            following:
+            {uiLabel(
+              'Ask your Teleport administrator to update your role with the following:'
+            )}
           </Text>
           <Flex minHeight="215px" mt={3}>
             <TextEditor
@@ -200,7 +204,7 @@ export function AwsAccount() {
         <Heading />
         <Alert kind="danger">{attempt.statusText}</Alert>
         <ButtonPrimary mt={2} onClick={fetch}>
-          Retry
+          {uiLabel('Retry')}
         </ButtonPrimary>
       </>
     );
@@ -282,13 +286,13 @@ export function AwsAccount() {
               {hasAwsIntegrations ? (
                 <>
                   <Text mb={2}>
-                    Select the name of the AWS integration to use:
+                    {uiLabel('Select the name of the AWS integration to use:')}
                   </Text>
                   <Box width="300px" mb={6}>
                     <FieldSelect
-                      label="AWS Integrations"
+                      label={uiLabel('AWS Integrations')}
                       rule={requiredField<Option>('Region is required')}
-                      placeholder="Select the AWS Integration to Use"
+                      placeholder={uiLabel('Select the AWS Integration to Use')}
                       isSearchable
                       value={selectedAwsIntegration}
                       onChange={i => setSelectedAwsIntegration(i as Option)}
@@ -296,7 +300,7 @@ export function AwsAccount() {
                     />
                   </Box>
                   <ButtonText as={Link} to={locationState} compact>
-                    Or click here to set up a different AWS account
+                    {uiLabel('Or click here to set up a different AWS account')}
                   </ButtonText>
                 </>
               ) : (
@@ -307,7 +311,7 @@ export function AwsAccount() {
                   as={Link}
                   to={locationState}
                 >
-                  Set up AWS Account
+                  {uiLabel('Set up AWS Account')}
                 </ButtonPrimary>
               )}
 
@@ -373,10 +377,11 @@ async function fetchAwsIntegrationsWithApps(
 
 const Heading = () => (
   <>
-    <Header>Connect to your AWS Account</Header>
+    <Header>{uiLabel('Connect to your AWS Account')}</Header>
     <HeaderSubtitle>
-      Instead of storing long-lived static credentials, Teleport will request
-      short-lived credentials from AWS to perform operations automatically.
+      {uiLabel(
+        'Instead of storing long-lived static credentials, Teleport will request short-lived credentials from AWS to perform operations automatically.'
+      )}
     </HeaderSubtitle>
   </>
 );

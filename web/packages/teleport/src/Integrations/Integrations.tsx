@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect, useState } from 'react';
 
 import { Alert, Box, Indicator } from 'design';
@@ -89,7 +90,7 @@ export function Integrations() {
     <>
       <FeatureBox>
         <FeatureHeader justifyContent="space-between">
-          <FeatureHeaderTitle>Integrations</FeatureHeaderTitle>
+          <FeatureHeaderTitle>{uiLabel('Integrations')}</FeatureHeaderTitle>
           <IntegrationsAddButton
             requiredPermissions={[
               {

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Box, Mark } from 'design';
 import {
   InfoExternalTextLink,
@@ -33,15 +34,18 @@ const EksGuideReferenceLinks = {
 export const EksGuide = () => (
   <Box>
     <InfoParagraph>
-      Teleport scans AWS for EKS clusters that match specified region and
-      filtering labels. For each discovered cluster, Teleport will install the
-      <Mark>teleport-kube-agent</Mark> which joins your cluster. See how the
-      Teleport Kubernetes Agent works{' '}
+      {uiLabel(
+        'Teleport scans AWS for EKS clusters that match specified region and filtering labels. For each discovered cluster, Teleport will install the'
+      )}{' '}
+      <Mark>teleport-kube-agent</Mark>{' '}
+      {uiLabel(
+        'which joins your cluster. See how the Teleport Kubernetes Agent works'
+      )}{' '}
       <InfoExternalTextLink
         target="_blank"
         href={EksGuideReferenceLinks.KubeAgent.href}
       >
-        here
+        {uiLabel('here')}
       </InfoExternalTextLink>
     </InfoParagraph>
     <ReferenceLinks links={Object.values(EksGuideReferenceLinks)} />

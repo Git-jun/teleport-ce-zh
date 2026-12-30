@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel, isChineseUI } from 'design/uiLabel';
 import { useState } from 'react';
 
 import { Alert, OutlineDanger } from 'design/Alert/Alert';
@@ -137,14 +138,17 @@ export function DeleteDeviceStep({
     });
   };
 
-  const message =
-    deviceToDelete.usage === 'passwordless'
+  const message = isChineseUI()
+    ? deviceToDelete.usage === 'passwordless'
+      ? `确定删除通行密钥“${deviceToDelete.name}”吗？`
+      : `确定删除多因素认证方式“${deviceToDelete.name}”吗？`
+    : deviceToDelete.usage === 'passwordless'
       ? `Are you sure you want to delete your "${deviceToDelete.name}" passkey?`
       : `Are you sure you want to delete your "${deviceToDelete.name}" MFA method?`;
   const title =
     deviceToDelete.usage === 'passwordless'
-      ? 'Delete Passkey'
-      : 'Delete MFA Method';
+      ? uiLabel('Delete Passkey')
+      : uiLabel('Delete MFA Method');
 
   return (
     <div ref={refCallback} data-testid="delete-step">
@@ -161,10 +165,10 @@ export function DeleteDeviceStep({
       <Box mb={4}>{message}</Box>
       <Flex gap={2}>
         <ButtonWarning block={true} size="large" onClick={onDelete}>
-          Delete
+          {uiLabel('Delete')}
         </ButtonWarning>
         <ButtonSecondary block={true} size="large" onClick={onClose}>
-          Cancel
+          {uiLabel('Cancel')}
         </ButtonSecondary>
       </Flex>
     </div>

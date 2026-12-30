@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ButtonIcon, ButtonText, Flex, Text } from 'design';
 import { Plus, Trash } from 'design/Icon';
 import FieldInput from 'shared/components/FieldInput';
@@ -86,7 +87,7 @@ export const JoinTokenIAMForm = ({
         >
           <Flex alignItems="center" justifyContent="space-between">
             <Text fontWeight={700} mb={2}>
-              AWS Rule
+              {uiLabel('AWS Rule')}
             </Text>
 
             {rules.length > 1 && ( // at least one rule is required, so lets not allow the user to remove it
@@ -99,9 +100,9 @@ export const JoinTokenIAMForm = ({
             )}
           </Flex>
           <FieldInput
-            label="Account ID"
+            label={uiLabel('Account ID')}
             rule={requiredField('Account ID is required')}
-            placeholder="AWS Account ID"
+            placeholder={uiLabel('AWS Account ID')}
             value={rule.aws_account}
             onChange={e =>
               setTokenRulesField(index, 'aws_account', e.target.value)
@@ -120,7 +121,7 @@ export const JoinTokenIAMForm = ({
       ))}
       <ButtonText onClick={addNewRule} compact>
         <Plus size={16} mr={2} />
-        Add another AWS Rule
+        {uiLabel('Add another AWS Rule')}
       </ButtonText>
     </>
   );
@@ -181,7 +182,7 @@ export const JoinTokenGCPForm = ({
         >
           <Flex alignItems="center" justifyContent="space-between">
             <Text fontWeight={700} mb={2}>
-              GCP Rule
+              {uiLabel('GCP Rule')}
             </Text>
 
             {rules.length > 1 && ( // at least one rule is required, so lets not allow the user to remove it
@@ -194,7 +195,7 @@ export const JoinTokenGCPForm = ({
             )}
           </Flex>
           <FieldSelectCreatable
-            placeholder="Type a Project ID"
+            placeholder={uiLabel('Type a Project ID')}
             isMulti
             isClearable
             isSearchable
@@ -202,7 +203,7 @@ export const JoinTokenGCPForm = ({
               updateRuleField(index, 'project_ids', opts as AllowOption[])
             }
             value={rule.project_ids}
-            label="Add Project ID(s)"
+            label={uiLabel('Add Project ID(s)')}
             rule={requiredField('At least 1 Project ID required')}
             isDisabled={readonly}
           />
@@ -215,8 +216,8 @@ export const JoinTokenGCPForm = ({
               updateRuleField(index, 'locations', opts as AllowOption[])
             }
             value={rule.locations}
-            label="Add Locations"
-            helperText="Allows regions and/or zones."
+            label={uiLabel('Add Locations')}
+            helperText={uiLabel('Allows regions and/or zones.')}
             isDisabled={readonly}
           />
           <FieldSelectCreatable
@@ -228,14 +229,14 @@ export const JoinTokenGCPForm = ({
               updateRuleField(index, 'service_accounts', opts as AllowOption[])
             }
             value={rule.service_accounts}
-            label="Add Service Account Emails"
+            label={uiLabel('Add Service Account Emails')}
             isDisabled={readonly}
           />
         </RuleBox>
       ))}
       <ButtonText onClick={addNewRule} compact>
         <Plus size={16} mr={2} />
-        Add another GCP Rule
+        {uiLabel('Add another GCP Rule')}
       </ButtonText>
     </>
   );
@@ -294,7 +295,7 @@ export const JoinTokenOracleForm = ({
         <RuleBox key={index}>
           <Flex alignItems="center" justifyContent="space-between">
             <Text fontWeight={700} mb={2}>
-              Oracle Rule
+              {uiLabel('Oracle Rule')}
             </Text>
 
             {rules.length > 1 && ( // at least one rule is required, so lets not allow the user to remove it
@@ -307,7 +308,7 @@ export const JoinTokenOracleForm = ({
             )}
           </Flex>
           <FieldInput
-            label="Tenancy"
+            label={uiLabel('Tenancy')}
             rule={requiredField('tenancy OCID is required')}
             placeholder="ocid1.tenancy.oc1..<unique ID>"
             value={rule.tenancy}
@@ -327,8 +328,10 @@ export const JoinTokenOracleForm = ({
               )
             }
             value={rule.parent_compartments}
-            label="Add Compartments"
-            helperText="Direct parent compartments only, no nested compartments."
+            label={uiLabel('Add Compartments')}
+            helperText={uiLabel(
+              'Direct parent compartments only, no nested compartments.'
+            )}
             isDisabled={readonly}
           />
           <FieldSelectCreatable
@@ -340,14 +343,14 @@ export const JoinTokenOracleForm = ({
               updateRuleField(index, 'regions', opts as AllowOption[])
             }
             value={rule.regions}
-            label="Add Regions"
+            label={uiLabel('Add Regions')}
             isDisabled={readonly}
           />
         </RuleBox>
       ))}
       <ButtonText onClick={addNewRule} compact>
         <Plus size={16} mr={2} />
-        Add another Oracle Rule
+        {uiLabel('Add another Oracle Rule')}
       </ButtonText>
     </>
   );

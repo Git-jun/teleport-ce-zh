@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { PropsWithChildren } from 'react';
 import styled from 'styled-components';
 
@@ -54,7 +55,7 @@ const InfoGuideHeader = ({
   onClose(): void;
   title?: React.ReactNode;
 }) => {
-  let title: React.ReactNode = <Text bold>Page Info</Text>;
+  let title: React.ReactNode = <Text bold>{uiLabel('Page Info')}</Text>;
   if (customTitle) {
     if (typeof customTitle === 'string') {
       title = <Text bold>{customTitle}</Text>;
@@ -151,7 +152,7 @@ export type ReferenceLink = { title: string; href: string };
 
 export const ReferenceLinks = ({ links }: { links: ReferenceLink[] }) => (
   <>
-    <InfoTitle>Reference Links</InfoTitle>
+    <InfoTitle>{uiLabel('Reference Links')}</InfoTitle>
     <InfoUl>
       {links.map(link => (
         <InfoLinkLi key={link.href}>

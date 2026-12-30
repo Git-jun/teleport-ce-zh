@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { forwardRef, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { TransitionStatus } from 'react-transition-group';
@@ -209,9 +210,9 @@ export const LockCheckout = forwardRef<HTMLDivElement, Props>(
           {attempt.status === 'success' ? (
             <Box>
               <Box mt={2} mb={7} textAlign="center">
-                <H2 mb={1}>Resources Locked Successfully</H2>
+                <H2 mb={1}>{uiLabel('Resources Locked Successfully')}</H2>
                 <Subtitle2 color="text.secondary">
-                  You've successfully locked {createdLocks.length}{' '}
+                  {uiLabel("You've successfully locked")} {createdLocks.length}{' '}
                   {pluralize(createdLocks.length, 'resource')}
                 </Subtitle2>
               </Box>
@@ -229,7 +230,8 @@ export const LockCheckout = forwardRef<HTMLDivElement, Props>(
               />
               <Box>
                 <H2>
-                  {locks.length} {pluralize(locks.length, 'Target')} Added
+                  {locks.length} {pluralize(locks.length, 'Target')}{' '}
+                  {uiLabel('Added')}
                 </H2>
               </Box>
             </Flex>
@@ -250,11 +252,11 @@ export const LockCheckout = forwardRef<HTMLDivElement, Props>(
                 columns={[
                   {
                     key: 'kind',
-                    headerText: 'Resource Kind',
+                    headerText: uiLabel('Resource Kind'),
                   },
                   {
                     key: 'friendlyName',
-                    headerText: 'Resource Name',
+                    headerText: uiLabel('Resource Name'),
                   },
                   {
                     altKey: 'delete-btn',
@@ -269,12 +271,12 @@ export const LockCheckout = forwardRef<HTMLDivElement, Props>(
                     ),
                   },
                 ]}
-                emptyText="No lock targets are selected"
+                emptyText={uiLabel('No lock targets are selected')}
               />
               <Box mt={3}>
-                <Text mr={2}>Message</Text>
+                <Text mr={2}>{uiLabel('Message')}</Text>
                 <Input
-                  placeholder={`Going down for maintenance`}
+                  placeholder={uiLabel('Going down for maintenance')}
                   value={message}
                   onChange={e => setMessage(e.currentTarget.value)}
                 />
@@ -282,7 +284,7 @@ export const LockCheckout = forwardRef<HTMLDivElement, Props>(
               <Box mt={3}>
                 <Text mr={2}>TTL</Text>
                 <Input
-                  placeholder={`2h45m, 5h, empty=never`}
+                  placeholder={uiLabel('2h45m, 5h, empty=never')}
                   value={ttl}
                   onChange={e => setTtl(e.currentTarget.value)}
                 />
@@ -302,7 +304,7 @@ export const LockCheckout = forwardRef<HTMLDivElement, Props>(
                   onClick={createLocks}
                   disabled={submitBtnDisabled}
                 >
-                  Create Locks
+                  {uiLabel('Create Locks')}
                 </ButtonPrimary>
               </Box>
             </>
@@ -331,7 +333,7 @@ function SuccessActionComponent({ reset, onClose, locks }) {
             : cfg.getLocksRoute()
         }
       >
-        Back to Locks
+        {uiLabel('Back to Locks')}
       </ButtonPrimary>
       <ButtonText
         onClick={() => {
@@ -339,7 +341,7 @@ function SuccessActionComponent({ reset, onClose, locks }) {
           onClose();
         }}
       >
-        Make Another Request
+        {uiLabel('Make Another Request')}
       </ButtonText>
     </Box>
   );

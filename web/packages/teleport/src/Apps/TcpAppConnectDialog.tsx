@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useMemo, useState } from 'react';
 import styled from 'styled-components';
 
@@ -65,7 +66,7 @@ export function TcpAppConnectDialog(props: { app: App; onClose: () => void }) {
           ? 'Using VNet'
           : 'Using VNet (Windows & macOS only)',
       },
-      { key: tshId, controls: tshId, title: 'Using tsh' },
+      { key: tshId, controls: tshId, title: uiLabel('Using tsh') },
     ];
     if (!doesPlatformSupportVnet) {
       tabs.reverse();
@@ -83,16 +84,16 @@ export function TcpAppConnectDialog(props: { app: App; onClose: () => void }) {
             href="https://goteleport.com/docs/connect-your-client/vnet/"
             target="_blank"
           >
-            VNet
+            {uiLabel('VNet')}
           </Link>
         ) : (
           // If the platform does not support VNet, we already show a "Learn More" button that links
           // to the docs, so let's not link to them twice.
-          'VNet'
+          uiLabel('VNet')
         )}{' '}
-        automatically proxies connections from your computer to TCP apps
-        available through Teleport. Any program on your device can connect to an
-        application behind Teleport.
+        {uiLabel(
+          'automatically proxies connections from your computer to TCP apps available through Teleport. Any program on your device can connect to an application behind Teleport.'
+        )}
       </Text>
 
       {doesPlatformSupportVnet ? (
@@ -100,9 +101,9 @@ export function TcpAppConnectDialog(props: { app: App; onClose: () => void }) {
           <Stack>
             <Text>
               <Text bold as="span">
-                Step 1
+                {uiLabel('Step 1')}
               </Text>
-              {' - Download Teleport Connect'}
+              {uiLabel('- Download Teleport Connect')}
             </Text>
             <DownloadConnect downloadLinks={downloadLinks} />
           </Stack>
@@ -110,9 +111,9 @@ export function TcpAppConnectDialog(props: { app: App; onClose: () => void }) {
           <Stack>
             <Text>
               <Text bold as="span">
-                Step 2
+                {uiLabel('Step 2')}
               </Text>
-              {' - Start VNet in Teleport Connect'}
+              {uiLabel('- Start VNet in Teleport Connect')}
             </Text>
 
             <ButtonSecondary
@@ -124,17 +125,16 @@ export function TcpAppConnectDialog(props: { app: App; onClose: () => void }) {
                 searchParams: {},
               })}
             >
-              Sign In & Start VNet
-              <NewTab size="small" ml={1} />
+              {uiLabel('Sign In & Start VNet')} <NewTab size="small" ml={1} />
             </ButtonSecondary>
           </Stack>
 
           <Stack fullWidth>
             <Text>
               <Text bold as="span">
-                Step 3
+                {uiLabel('Step 3')}
               </Text>
-              {' - Connect directly to the app'}
+              {uiLabel('- Connect directly to the app')}
             </Text>
 
             <TextSelectCopy text={app.publicAddr} bash={false} />
@@ -149,7 +149,7 @@ export function TcpAppConnectDialog(props: { app: App; onClose: () => void }) {
           href="https://goteleport.com/docs/connect-your-client/vnet/"
           target="_blank"
         >
-          Learn More
+          {uiLabel('Learn More')}
         </ButtonSecondary>
       )}
     </Stack>
@@ -160,9 +160,9 @@ export function TcpAppConnectDialog(props: { app: App; onClose: () => void }) {
       <Stack fullWidth>
         <Text>
           <Text bold as="span">
-            Step 1
+            {uiLabel('Step 1')}
           </Text>
-          {' - Log in to Teleport'}
+          {uiLabel('- Log in to Teleport')}
         </Text>
 
         <TextSelectCopy
@@ -178,9 +178,9 @@ export function TcpAppConnectDialog(props: { app: App; onClose: () => void }) {
       <Stack fullWidth>
         <Text>
           <Text bold as="span">
-            Step 2
+            {uiLabel('Step 2')}
           </Text>
-          {' - Start a local proxy and connect to the app'}
+          {uiLabel('- Start a local proxy and connect to the app')}
         </Text>
 
         <TextSelectCopy text={`tsh proxy app ${app.name}`} />
@@ -189,11 +189,11 @@ export function TcpAppConnectDialog(props: { app: App; onClose: () => void }) {
       <Stack>
         <Text>
           <Text bold as="span">
-            Step 3
+            {uiLabel('Step 3')}
           </Text>
-          {
-            ' - Connect to the app through the localhost port used by the local proxy'
-          }
+          {uiLabel(
+            '- Connect to the app through the localhost port used by the local proxy'
+          )}
         </Text>
       </Stack>
     </Stack>
@@ -210,7 +210,9 @@ export function TcpAppConnectDialog(props: { app: App; onClose: () => void }) {
       open={true}
     >
       <DialogHeader mb={4}>
-        <DialogTitle>Connect to: {app.name}</DialogTitle>
+        <DialogTitle>
+          {uiLabel('Connect to:')} {app.name}
+        </DialogTitle>
       </DialogHeader>
 
       <DialogContent>
@@ -236,7 +238,9 @@ export function TcpAppConnectDialog(props: { app: App; onClose: () => void }) {
       </DialogContent>
 
       <DialogFooter>
-        <ButtonSecondary onClick={props.onClose}>Close</ButtonSecondary>
+        <ButtonSecondary onClick={props.onClose}>
+          {uiLabel('Close')}
+        </ButtonSecondary>
       </DialogFooter>
     </Dialog>
   );

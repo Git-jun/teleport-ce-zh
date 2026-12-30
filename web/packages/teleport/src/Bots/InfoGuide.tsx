@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import Box from 'design/Box';
 import { Mark } from 'design/Mark';
 import {
@@ -26,15 +27,17 @@ import {
 
 const InfoGuideReferenceLinks = {
   Bots: {
-    title: 'What are Bots',
+    title: uiLabel('What are Bots'),
     href: 'https://goteleport.com/docs/enroll-resources/machine-id/introduction/#bots',
   },
   TBot: {
-    title: 'What is tbot',
+    title: uiLabel('What is tbot'),
     href: 'https://goteleport.com/docs/reference/architecture/machine-id-architecture/#tbot',
   },
   AccessResources: {
-    title: 'Access your Infrastructure with Machine & Workload Identity',
+    title: uiLabel(
+      'Access your Infrastructure with Machine & Workload Identity'
+    ),
     href: 'https://goteleport.com/docs/enroll-resources/machine-id/access-guides/',
   },
 };
@@ -46,31 +49,32 @@ export const InfoGuide = () => (
         target="_blank"
         href={InfoGuideReferenceLinks.Bots.href}
       >
-        Bots
+        {uiLabel('Bots')}
       </InfoExternalTextLink>{' '}
-      are identities a machine can use to authenticate to the Teleport cluster.
-      This allows processes like automated tests,
-      Infrastructure-as-Code/provisioning tools like Terraform or Ansible and
-      scripts to{' '}
+      {uiLabel(
+        'are identities a machine can use to authenticate to the Teleport cluster. This allows processes like automated tests, Infrastructure-as-Code/provisioning tools like Terraform or Ansible and scripts to'
+      )}{' '}
       <InfoExternalTextLink
         target="_blank"
         href={InfoGuideReferenceLinks.AccessResources.href}
       >
-        access resources
+        {uiLabel('access resources')}
       </InfoExternalTextLink>{' '}
-      protected by the Teleport proxy.
+      {uiLabel('protected by the Teleport proxy.')}
     </InfoParagraph>
     <InfoParagraph>
-      Bots use the{' '}
+      {uiLabel('Bots use the')}{' '}
       <InfoExternalTextLink
         target="_blank"
         href={InfoGuideReferenceLinks.TBot.href}
       >
         tbot
       </InfoExternalTextLink>{' '}
-      binary rather than the <Mark>teleport</Mark> binary used for other agents.{' '}
-      <Mark>tbot</Mark> outputs identity files such as certificates and
-      Kubernetes configuration files for processes to use for authentication.
+      {uiLabel('binary rather than the')} <Mark>teleport</Mark>{' '}
+      {uiLabel('binary used for other agents.')} <Mark>tbot</Mark>{' '}
+      {uiLabel(
+        'outputs identity files such as certificates and Kubernetes configuration files for processes to use for authentication.'
+      )}
     </InfoParagraph>
     <ReferenceLinks links={Object.values(InfoGuideReferenceLinks)} />
   </Box>

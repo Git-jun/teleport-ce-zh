@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Box, Text } from 'design';
 
 import { ResourceKind } from '../Shared';
@@ -60,16 +61,21 @@ export function PermissionsErrorMessage({
   return (
     <Box>
       <Text>
-        You are not able to {action}. There are two possible reasons for this:
+        {uiLabel('You are not able to')} {action}
+        {uiLabel('. There are two possible reasons for this:')}
       </Text>
       <ul style={{ paddingLeft: 16, marginBottom: 2, marginTop: 2 }}>
         <li>
-          Your Teleport Enterprise license does not include {productName}. Reach
-          out to your Teleport administrator to enable {productName}.
+          {uiLabel('Your Teleport Enterprise license does not include')}{' '}
+          {productName}
+          {uiLabel('. Reach out to your Teleport administrator to enable')}{' '}
+          {productName}.
         </li>
         <li>
-          You don’t have sufficient permissions to {action}. Reach out to your
-          Teleport administrator to request additional permissions.
+          {uiLabel('You don’t have sufficient permissions to')} {action}
+          {uiLabel(
+            '. Reach out to your Teleport administrator to request additional permissions.'
+          )}
         </li>
       </ul>
     </Box>

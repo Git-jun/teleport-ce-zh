@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useState } from 'react';
 
 import { Box, ButtonPrimary, Flex, Image, Text } from 'design';
@@ -142,7 +143,7 @@ export function NewMfaDeviceForm({
             {prev && (
               <ArrowBack
                 role="button"
-                aria-label="Back"
+                aria-label={uiLabel('Back')}
                 size="large"
                 mr={3}
                 onClick={() => {
@@ -162,7 +163,7 @@ export function NewMfaDeviceForm({
             <Danger children={submitAttempt.statusText} />
           )}
           <Text typography="body2" color="text.main" mb={1}>
-            Multi-factor type
+            {uiLabel('Multi-factor type')}
           </Text>
           <Box mb={3}>
             <RadioGroup
@@ -191,8 +192,9 @@ export function NewMfaDeviceForm({
               >
                 <PasskeyIcons />
                 <Text mt={2}>
-                  You can use Touch ID, Face ID, Windows Hello, a hardware
-                  device, or an authenticator app as an MFA method.
+                  {uiLabel(
+                    'You can use Touch ID, Face ID, Windows Hello, a hardware device, or an authenticator app as an MFA method.'
+                  )}
                 </Text>
               </Box>
             )}
@@ -200,8 +202,8 @@ export function NewMfaDeviceForm({
               (mfaType?.value === 'webauthn' && !!credential)) && (
               <FieldInput
                 rule={requiredField('MFA method name is required')}
-                label="MFA method name"
-                placeholder="Name"
+                label={uiLabel('MFA method name')}
+                placeholder={uiLabel('Name')}
                 ref={deviceNameInputRef}
                 value={deviceName}
                 type="text"
@@ -232,12 +234,13 @@ export function NewMfaDeviceForm({
                 <Flex flexDirection="column">
                   <Box flex="1">
                     <Text>
-                      Scan the QR Code with any authenticator app and enter the
-                      generated code.
+                      {uiLabel(
+                        'Scan the QR Code with any authenticator app and enter the generated code.'
+                      )}
                     </Text>
                   </Box>
                   <FieldInput
-                    label="Authenticator Code"
+                    label={uiLabel('Authenticator Code')}
                     rule={requiredField('Authenticator code is required')}
                     inputMode="numeric"
                     autoComplete="one-time-code"
@@ -252,8 +255,9 @@ export function NewMfaDeviceForm({
             )}
             {mfaType?.value === 'optional' && (
               <Text textAlign="center" p={5}>
-                We strongly recommend enrolling a multi-factor authentication
-                method to protect both yourself and your organization.
+                {uiLabel(
+                  'We strongly recommend enrolling a multi-factor authentication method to protect both yourself and your organization.'
+                )}
               </Text>
             )}
           </Flex>
@@ -264,7 +268,7 @@ export function NewMfaDeviceForm({
             onClick={e => onBtnClick(e, validator)}
           >
             {mfaType.value === 'webauthn' && !credential
-              ? 'Create an MFA Method'
+              ? uiLabel('Create an MFA Method')
               : submitButtonText}
           </ButtonPrimary>
         </OnboardCard>

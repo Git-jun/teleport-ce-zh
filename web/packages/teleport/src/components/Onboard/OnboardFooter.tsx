@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Flex, Link, Text } from 'design';
@@ -24,15 +25,15 @@ export const OnboardFooter = () => {
   return (
     <StyledFooter>
       <StyledContent>
-        <Text>&copy; Gravitational, Inc. All Rights Reserved</Text>
+        <Text>{uiLabel('&copy; Gravitational, Inc. All Rights Reserved')}</Text>
         <StyledLink href={'https://goteleport.com/legal/tos/'} target="_blank">
-          Terms of Service
+          {uiLabel('Terms of Service')}
         </StyledLink>
         <StyledLink
           href={'https://goteleport.com/legal/privacy/'}
           target="_blank"
         >
-          Privacy Policy
+          {uiLabel('Privacy Policy')}
         </StyledLink>
       </StyledContent>
     </StyledFooter>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useEffect, useState } from 'react';
 
 import {
@@ -114,10 +115,11 @@ export function ReAuthenticate({
         >
           <form>
             <DialogHeader style={{ flexDirection: 'column' }}>
-              <DialogTitle>Verify your identity</DialogTitle>
+              <DialogTitle>{uiLabel('Verify your identity')}</DialogTitle>
               <Text textAlign="center" color="text.slightlyMuted">
-                You must verify your identity with one of your existing
-                two-factor devices before performing this action.
+                {uiLabel(
+                  'You must verify your identity with one of your existing two-factor devices before performing this action.'
+                )}
               </Text>
             </DialogHeader>
             {submitAttempt.status === 'error' && (
@@ -129,7 +131,7 @@ export function ReAuthenticate({
               <Flex mt={2} alignItems="flex-start">
                 <FieldSelect
                   width="60%"
-                  label="Two-factor Type"
+                  label={uiLabel('Two-factor Type')}
                   value={mfaOption}
                   options={mfaOptions}
                   onChange={(o: MfaOption) => {
@@ -145,7 +147,7 @@ export function ReAuthenticate({
                 <Box width="40%">
                   {mfaOption?.value === 'totp' && (
                     <FieldInput
-                      label="Authenticator Code"
+                      label={uiLabel('Authenticator Code')}
                       rule={requiredToken}
                       inputMode="numeric"
                       autoComplete="one-time-code"
@@ -168,9 +170,11 @@ export function ReAuthenticate({
                 type="submit"
                 autoFocus
               >
-                Continue
+                {uiLabel('Continue')}
               </ButtonPrimary>
-              <ButtonSecondary onClick={onClose}>Cancel</ButtonSecondary>
+              <ButtonSecondary onClick={onClose}>
+                {uiLabel('Cancel')}
+              </ButtonSecondary>
             </DialogFooter>
           </form>
         </Dialog>

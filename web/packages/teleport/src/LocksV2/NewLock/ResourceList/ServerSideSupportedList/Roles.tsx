@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import Table from 'design/DataTable';
 
 import { RoleResource } from 'teleport/services/resources';
@@ -36,7 +37,7 @@ export function Roles(props: ServerSideListProps & { roles: RoleResource[] }) {
       columns={[
         {
           key: 'name',
-          headerText: 'Name',
+          headerText: uiLabel('Name'),
         },
         {
           altKey: 'action-btn',
@@ -46,7 +47,7 @@ export function Roles(props: ServerSideListProps & { roles: RoleResource[] }) {
             ),
         },
       ]}
-      emptyText="No Roles Found"
+      emptyText={uiLabel('No Roles Found')}
       disableFilter
       fetching={{
         fetchStatus,

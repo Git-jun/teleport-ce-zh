@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React from 'react';
 
 import Table, { Cell, ClickableLabelCell } from 'design/DataTable';
@@ -65,17 +66,17 @@ export function NodeList(props: {
       columns={[
         {
           key: 'hostname',
-          headerText: 'Hostname',
+          headerText: uiLabel('Hostname'),
           isSortable: true,
         },
         {
           key: 'addr',
-          headerText: 'Address',
+          headerText: uiLabel('Address'),
           render: renderAddressCell,
         },
         {
           key: 'labels',
-          headerText: 'Labels',
+          headerText: uiLabel('Labels'),
           render: ({ labels }) => (
             <ClickableLabelCell labels={labels} onClick={onLabelClick} />
           ),
@@ -86,7 +87,7 @@ export function NodeList(props: {
             renderLoginCell(id, onLoginSelect, onLoginMenuOpen),
         },
       ]}
-      emptyText="No Nodes Found"
+      emptyText={uiLabel('No Nodes Found')}
       data={nodes}
       pagination={{
         pageSize,
@@ -156,9 +157,11 @@ function renderTunnel() {
   return (
     <span
       style={{ cursor: 'default', whiteSpace: 'nowrap' }}
-      title="This node is connected to cluster through reverse tunnel"
+      title={uiLabel(
+        'This node is connected to cluster through reverse tunnel'
+      )}
     >
-      ← tunnel
+      {uiLabel('← tunnel')}
     </span>
   );
 }

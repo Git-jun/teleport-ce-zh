@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { ComponentPropsWithRef } from 'react';
 import styled from 'styled-components';
 
@@ -61,7 +62,7 @@ export class AwsLaunchButton extends React.Component<Props> {
           }}
           onClick={this.onOpen}
         >
-          Launch
+          {uiLabel('Launch')}{' '}
           <ChevronDown ml={1} mr={-2} size="small" color="text.slightlyMuted" />
         </ButtonBorder>
         <Menu
@@ -183,7 +184,7 @@ function RoleItemList({
           awsRoleItems
         ) : (
           <Text px={2} m={2} color="text.disabled">
-            No roles found
+            {uiLabel('No roles found')}
           </Text>
         )}
       </Box>

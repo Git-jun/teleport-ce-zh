@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   Alert,
   Box,
@@ -57,7 +58,7 @@ export default function DeleteConnectorDialog(props: Props) {
       open={true}
     >
       <DialogHeader>
-        <DialogTitle>Remove Connector?</DialogTitle>
+        <DialogTitle>{uiLabel('Remove Connector?')}</DialogTitle>
       </DialogHeader>
       <DialogContent mb={4}>
         {attempt.status === 'failed' && <Alert children={attempt.statusText} />}
@@ -66,7 +67,7 @@ export default function DeleteConnectorDialog(props: Props) {
             <Icon />
           </Box>
           <P1>
-            Are you sure you want to delete the connector{' '}
+            {uiLabel('Are you sure you want to delete the connector')}{' '}
             <Text as="span" bold color="text.main">
               {name}
             </Text>
@@ -76,22 +77,23 @@ export default function DeleteConnectorDialog(props: Props) {
         {isDefault && (
           <Alert kind="outline-warn" m={0} mt={3}>
             <P1>
-              This is currently the default auth connector. Deleting this will
-              cause{' '}
+              {uiLabel(
+                'This is currently the default auth connector. Deleting this will cause'
+              )}{' '}
               <Text as="span" bold color="text.main">
                 {nextDefault}
               </Text>{' '}
-              to become the new default.
+              {uiLabel('to become the new default.')}
             </P1>
           </Alert>
         )}
       </DialogContent>
       <DialogFooter>
         <ButtonWarning mr="3" disabled={isDisabled} onClick={onOk}>
-          Delete Connector
+          {uiLabel('Delete Connector')}
         </ButtonWarning>
         <ButtonSecondary disabled={isDisabled} onClick={onClose}>
-          Cancel
+          {uiLabel('Cancel')}
         </ButtonSecondary>
       </DialogFooter>
     </Dialog>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   useCallback,
   useMemo,
@@ -122,7 +123,9 @@ export function ListSessionRecordings({
         mb={1}
         justifyContent="space-between"
       >
-        <FeatureHeaderTitle mr="8">Session Recordings</FeatureHeaderTitle>
+        <FeatureHeaderTitle mr="8">
+          {uiLabel('Session Recordings')}
+        </FeatureHeaderTitle>
 
         <Flex alignItems="center" gap={3}>
           {headerElement}

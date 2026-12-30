@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Box } from 'design';
 import {
   InfoExternalTextLink,
@@ -25,7 +26,7 @@ import {
 
 const Ec2GuideReferenceLinks = {
   AwsIam: {
-    title: 'Joining Services via AWS IAM Role',
+    title: uiLabel('Joining Services via AWS IAM Role'),
     href: 'https://goteleport.com/docs/enroll-resources/agents/join-services-to-your-cluster/aws-iam/',
   },
 };
@@ -33,26 +34,27 @@ const Ec2GuideReferenceLinks = {
 export const Ec2Guide = () => (
   <Box>
     <InfoParagraph>
-      Teleport can connect to Amazon EC2 and automatically discover and enroll
-      EC2 instances matching the region and configured labels.
+      {uiLabel(
+        'Teleport can connect to Amazon EC2 and automatically discover and enroll EC2 instances matching the region and configured labels.'
+      )}
     </InfoParagraph>
     <InfoParagraph>
-      It will then execute an install script on these discovered instances using
-      AWS Systems Manager that will install Teleport, start it and join the
-      cluster.
+      {uiLabel(
+        'It will then execute an install script on these discovered instances using AWS Systems Manager that will install Teleport, start it and join the cluster.'
+      )}
     </InfoParagraph>
     <InfoParagraph>
-      In order to join the cluster, instances use an IAM invite token which
-      allows only instances from this particular AWS Account to join your
-      cluster.
+      {uiLabel(
+        'In order to join the cluster, instances use an IAM invite token which allows only instances from this particular AWS Account to join your cluster.'
+      )}
     </InfoParagraph>
     <InfoParagraph>
-      You can read more about how the IAM invite token works{' '}
+      {uiLabel('You can read more about how the IAM invite token works')}{' '}
       <InfoExternalTextLink
         target="_blank"
         href={Ec2GuideReferenceLinks.AwsIam.href}
       >
-        here
+        {uiLabel('here')}
       </InfoExternalTextLink>
     </InfoParagraph>
     <ReferenceLinks links={Object.values(Ec2GuideReferenceLinks)} />

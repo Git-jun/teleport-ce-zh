@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import { Alert, ButtonPrimary, ButtonSecondary, P2, Text } from 'design';
@@ -67,12 +68,13 @@ export function UserReset({
         open={true}
       >
         <DialogHeader>
-          <DialogTitle>Authentication Reset</DialogTitle>
+          <DialogTitle>{uiLabel('Authentication Reset')}</DialogTitle>
         </DialogHeader>
         <DialogContent>
           <P2>
-            Removed {removed} MFA {removed === 1 ? 'device' : 'devices'} for
-            user{' '}
+            {uiLabel('Removed')} {removed} MFA{' '}
+            {removed === 1 ? uiLabel('device') : uiLabel('devices')}{' '}
+            {uiLabel('for user')}{' '}
             <Text bold as="strong">
               {user.name}
             </Text>
@@ -80,7 +82,7 @@ export function UserReset({
           </P2>
         </DialogContent>
         <DialogFooter>
-          <ButtonPrimary onClick={onClose}>Close</ButtonPrimary>
+          <ButtonPrimary onClick={onClose}>{uiLabel('Close')}</ButtonPrimary>
         </DialogFooter>
       </Dialog>
     );
@@ -94,7 +96,7 @@ export function UserReset({
       open={true}
     >
       <DialogHeader>
-        <DialogTitle>Reset User Authentication?</DialogTitle>
+        <DialogTitle>{uiLabel('Reset User Authentication?')}</DialogTitle>
       </DialogHeader>
       <DialogContent>
         {attempt.status === 'failed' && (
@@ -103,36 +105,41 @@ export function UserReset({
         {user.isLocal ? (
           <>
             <P2>
-              You are about to reset authentication for user{' '}
+              {uiLabel('You are about to reset authentication for user')}{' '}
               <Text bold as="strong">
                 {user.name}
               </Text>
-              . This will generate a&nbsp;temporary URL which can be used to set
-              up new authentication.
+              {uiLabel(
+                '. This will generate a temporary URL which can be used to set up new authentication.'
+              )}
             </P2>
             {cfg.isMfaUserConfigurable() && (
               <P2>
-                All{' '}
+                {uiLabel('All')}{' '}
                 {cfg.isPasswordlessEnabled()
-                  ? 'passkeys and MFA methods'
-                  : 'MFA methods'}{' '}
-                of this user will be removed. The user will be able to set up{' '}
-                {cfg.isPasswordlessEnabled() ? (
-                  <>a&nbsp;new passkey or an MFA method</>
-                ) : (
-                  <>a&nbsp;new method</>
+                  ? uiLabel('passkeys and MFA methods')
+                  : uiLabel('MFA methods')}{' '}
+                {uiLabel(
+                  'of this user will be removed. The user will be able to set up'
                 )}{' '}
-                after following the URL.
+                {cfg.isPasswordlessEnabled() ? (
+                  <>{uiLabel('a new passkey or an MFA method')}</>
+                ) : (
+                  <>{uiLabel('a new method')}</>
+                )}{' '}
+                {uiLabel('after following the URL.')}
               </P2>
             )}
           </>
         ) : (
           <P2>
-            You are about to remove all MFA devices for SSO user{' '}
+            {uiLabel('You are about to remove all MFA devices for SSO user')}{' '}
             <Text bold as="strong">
               {user.name}
             </Text>
-            . They can register new devices the next time they sign in.
+            {uiLabel(
+              '. They can register new devices the next time they sign in.'
+            )}
           </P2>
         )}
       </DialogContent>
@@ -142,9 +149,11 @@ export function UserReset({
           disabled={attempt.status === 'processing'}
           onClick={onReset}
         >
-          {user.isLocal ? 'Generate Reset URL' : 'Reset MFA Devices'}
+          {user.isLocal
+            ? uiLabel('Generate Reset URL')
+            : uiLabel('Reset MFA Devices')}
         </ButtonPrimary>
-        <ButtonSecondary onClick={onClose}>Cancel</ButtonSecondary>
+        <ButtonSecondary onClick={onClose}>{uiLabel('Cancel')}</ButtonSecondary>
       </DialogFooter>
     </Dialog>
   );

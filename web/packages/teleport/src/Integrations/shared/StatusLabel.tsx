@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React from 'react';
 import styled from 'styled-components';
 
@@ -50,7 +51,7 @@ export const StatusLabel = ({
     <HoverTooltip
       tipContent={
         <Box>
-          <Text fontWeight={600}>Status</Text>
+          <Text fontWeight={600}>{uiLabel('Status')}</Text>
           <Text>{tooltip}</Text>
         </Box>
       }
@@ -78,7 +79,9 @@ export const SummaryStatusLabel = ({
     <DefaultFlex alignItems="center" gap={2} flexWrap="wrap">
       {statusLabel(status, label)}
       {isSyncing && (
-        <StatusNote typography="body3">(scanning in progress)</StatusNote>
+        <StatusNote typography="body3">
+          {uiLabel('(scanning in progress)')}
+        </StatusNote>
       )}
     </DefaultFlex>
   );
@@ -99,37 +102,37 @@ const StatusNote = styled(Text)`
 
 const HEALTHY = {
   status: Status.Healthy,
-  label: 'Healthy',
-  tooltip: 'Integration is connected and active.',
+  label: uiLabel('Healthy'),
+  tooltip: uiLabel('Integration is connected and active.'),
 };
 
 const DRAFT = {
   status: Status.Draft,
-  label: 'Draft',
-  tooltip: 'Integration setup has not been completed.',
+  label: uiLabel('Draft'),
+  tooltip: uiLabel('Integration setup has not been completed.'),
 };
 
 const FAILED = (tooltip: string) => ({
   status: Status.Failed,
-  label: 'Failed',
+  label: uiLabel('Failed'),
   tooltip,
 });
 
 const UNKNOWN = (tooltip: string) => ({
   status: Status.Unknown,
-  label: 'Unknown',
+  label: uiLabel('Unknown'),
   tooltip,
 });
 
 const ISSUES = (tooltip?: string) => ({
   status: Status.Issues,
-  label: 'Issues',
+  label: uiLabel('Issues'),
   tooltip,
 });
 
 const SCANNING = (tooltip?: string) => ({
   status: Status.Scanning,
-  label: 'Scanning',
+  label: uiLabel('Scanning'),
   tooltip,
 });
 
@@ -224,7 +227,12 @@ const statusLabel = (status: Status, label: string) => {
   const { kind, variant, icon } = StatusUI[status];
 
   return (
-    <StatusBadge kind={kind} variant={variant} icon={icon} aria-label="status">
+    <StatusBadge
+      kind={kind}
+      variant={variant}
+      icon={icon}
+      aria-label={uiLabel('status')}
+    >
       {label}
     </StatusBadge>
   );

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Box, Flex, H3, Link } from 'design';
@@ -140,23 +141,27 @@ export function ConfigureIamPerms({
       header={
         <>
           <Flex alignItems="center">
-            <H3 mr={1}>Configure your AWS IAM permissions</H3>
+            <H3 mr={1}>{uiLabel('Configure your AWS IAM permissions')}</H3>
             <IconTooltip sticky={true} maxWidth={450}>
-              The following IAM permissions will be added as an inline policy
-              named <b>{iamPolicyName}</b> to IAM role <b>{iamRoleName}</b>
+              {uiLabel(
+                'The following IAM permissions will be added as an inline policy named'
+              )}{' '}
+              <b>{iamPolicyName}</b> {uiLabel('to IAM role')}{' '}
+              <b>{iamRoleName}</b>
               <Box mb={2}>{editor}</Box>
             </IconTooltip>
           </Flex>
           <P mb={3}>
-            {msg} Run the command below on your{' '}
+            {msg} {uiLabel('Run the command below on your')}{' '}
             <Link
               href="https://console.aws.amazon.com/cloudshell/home"
               target="_blank"
             >
-              AWS CloudShell
+              {uiLabel('AWS CloudShell')}
             </Link>{' '}
-            to configure your IAM permissions. Then press the refresh button
-            above.
+            {uiLabel(
+              'to configure your IAM permissions. Then press the refresh button above.'
+            )}
           </P>
         </>
       }

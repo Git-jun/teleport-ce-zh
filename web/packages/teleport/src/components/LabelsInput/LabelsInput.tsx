@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { ButtonIcon, ButtonSecondary, Flex } from 'design';
@@ -111,8 +112,11 @@ export function LabelsInput({
   autoFocus = false,
   required = false,
   adjective = 'Label',
-  labelKey = { fieldName: 'Key', placeholder: 'label key' },
-  labelVal = { fieldName: 'Value', placeholder: 'label value' },
+  labelKey = { fieldName: uiLabel('Key'), placeholder: uiLabel('label key') },
+  labelVal = {
+    fieldName: uiLabel('Value'),
+    placeholder: uiLabel('label value'),
+  },
   rule = defaultRule,
   atLeastOneRow = false,
   readOnly = false,
@@ -283,7 +287,7 @@ export function LabelsInput({
                     >
                       <ButtonIcon
                         size={buttonIconSize}
-                        title={`Remove ${adjective}`}
+                        title={uiLabel(`Remove ${adjective}`)}
                         onClick={() => removeLabel(index)}
                         css={`
                           &:disabled {
@@ -305,9 +309,9 @@ export function LabelsInput({
       {!readOnly && (
         <ButtonWithAddIcon
           Button={ButtonSecondary}
-          label={
+          label={uiLabel(
             labels.length > 0 ? `Add another ${adjective}` : `Add ${adjective}`
-          }
+          )}
           onClick={e => {
             e.preventDefault();
             addLabel();

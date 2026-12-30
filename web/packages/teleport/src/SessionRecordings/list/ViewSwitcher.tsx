@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   GridFour,
   GridNine,
@@ -56,28 +57,28 @@ export function ViewSwitcher({
   return (
     <>
       <ViewModeSwitchContainer
-        aria-label="View Mode Switch"
+        aria-label={uiLabel('View Mode Switch')}
         aria-orientation="horizontal"
         role="radiogroup"
       >
-        <HoverTooltip tipContent="Card View">
+        <HoverTooltip tipContent={uiLabel('Card View')}>
           <ViewModeSwitchButton
             className={viewMode === ViewMode.Card ? 'selected' : ''}
             onClick={() => setViewMode(ViewMode.Card)}
             role="radio"
-            aria-label="Card View"
+            aria-label={uiLabel('Card View')}
             aria-checked={viewMode === ViewMode.Card}
             first
           >
             <SquaresFour size="small" color="text.main" />
           </ViewModeSwitchButton>
         </HoverTooltip>
-        <HoverTooltip tipContent="List View">
+        <HoverTooltip tipContent={uiLabel('List View')}>
           <ViewModeSwitchButton
             className={viewMode === ViewMode.List ? 'selected' : ''}
             onClick={() => setViewMode(ViewMode.List)}
             role="radio"
-            aria-label="List View"
+            aria-label={uiLabel('List View')}
             aria-checked={viewMode === ViewMode.List}
             last
           >
@@ -87,16 +88,16 @@ export function ViewSwitcher({
       </ViewModeSwitchContainer>
 
       <ViewModeSwitchContainer
-        aria-label="Density Switch"
+        aria-label={uiLabel('Density Switch')}
         aria-orientation="horizontal"
         role="radiogroup"
       >
-        <HoverTooltip tipContent="Compact View">
+        <HoverTooltip tipContent={uiLabel('Compact View')}>
           <ViewModeSwitchButton
             className={density === Density.Compact ? 'selected' : ''}
             onClick={() => setDensity(Density.Compact)}
             role="radio"
-            aria-label="Compact View"
+            aria-label={uiLabel('Compact View')}
             aria-checked={density === Density.Compact}
             first
           >
@@ -107,12 +108,12 @@ export function ViewSwitcher({
             )}
           </ViewModeSwitchButton>
         </HoverTooltip>
-        <HoverTooltip tipContent="Comfortable View">
+        <HoverTooltip tipContent={uiLabel('Comfortable View')}>
           <ViewModeSwitchButton
             className={density === Density.Comfortable ? 'selected' : ''}
             onClick={() => setDensity(Density.Comfortable)}
             role="radio"
-            aria-label="Comfortable View"
+            aria-label={uiLabel('Comfortable View')}
             aria-checked={density === Density.Comfortable}
             last
           >

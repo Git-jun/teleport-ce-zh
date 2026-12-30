@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Flex, Text } from 'design';
@@ -36,19 +37,23 @@ export default function Pager({
     <Flex m={2} justifyContent="flex-end">
       <Flex alignItems="center" ml={2}>
         <Text typography="body3">
-          Showing <strong>{initialStartFrom}</strong> - <strong>{endAt}</strong>{' '}
-          of <strong>{totalRows}</strong>
+          {uiLabel('Showing')} <strong>{initialStartFrom}</strong> -{' '}
+          <strong>{endAt}</strong> {uiLabel('of')} <strong>{totalRows}</strong>
         </Text>
       </Flex>
       <StyledButtons>
         <button
           onClick={onPrev}
-          title="Previous Page"
+          title={uiLabel('Previous Page')}
           disabled={isPrevDisabled}
         >
           <CircleArrowLeft />
         </button>
-        <button onClick={onNext} title="Next Page" disabled={isNextDisabled}>
+        <button
+          onClick={onNext}
+          title={uiLabel('Next Page')}
+          disabled={isNextDisabled}
+        >
           <CircleArrowRight />
         </button>
       </StyledButtons>

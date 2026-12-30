@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Platform } from 'design/platform';
 
 import { ResourceKind } from 'teleport/Discover/Shared';
@@ -42,10 +43,10 @@ export function filterBySupportedPlatformsAndAuthTypes(
 }
 
 export const resourceTypeOptions = [
-  { value: 'app', label: 'Applications' },
-  { value: 'db', label: 'Database' },
-  { value: 'desktops', label: 'Desktops' },
-  { value: 'mcp', label: 'MCP Servers' },
+  { value: 'app', label: uiLabel('Applications') },
+  { value: 'db', label: uiLabel('Database') },
+  { value: 'desktops', label: uiLabel('Desktops') },
+  { value: 'mcp', label: uiLabel('MCP Servers') },
   { value: 'kube', label: 'Kubernetes' },
   { value: 'server', label: 'SSH' },
 ] as const satisfies { value: string; label: string }[];
@@ -59,7 +60,7 @@ export const hostingPlatformOptions = [
   { value: 'aws', label: 'Amazon Web Services (AWS)' },
   { value: 'azure', label: 'Microsoft Azure' },
   { value: 'gcp', label: 'Google Cloud Services (GCP)' },
-  { value: 'self-hosted', label: 'Self-Hosted' },
+  { value: 'self-hosted', label: uiLabel('Self-Hosted') },
 ] as const satisfies { value: string; label: string }[];
 
 type HostingPlatform = Extract<

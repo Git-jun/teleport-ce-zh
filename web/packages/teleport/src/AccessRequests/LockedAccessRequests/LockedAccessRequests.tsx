@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React from 'react';
 import styled from 'styled-components';
 
@@ -36,14 +37,16 @@ import step3 from './assets/step3.png';
 export function LockedAccessRequests() {
   const CTAButton = (
     <ButtonLockedFeature height="36px" event={CtaEvent.CTA_ACCESS_REQUESTS}>
-      Unlock Access Requests With Teleport Enterprise
+      {uiLabel('Unlock Access Requests With Teleport Enterprise')}
     </ButtonLockedFeature>
   );
 
   return (
     <FeatureBox>
       <FeatureHeader alignItems="center" justifyContent="space-between">
-        <FeatureHeaderTitle>Just In Time Access Requests</FeatureHeaderTitle>
+        <FeatureHeaderTitle>
+          {uiLabel('Just In Time Access Requests')}
+        </FeatureHeaderTitle>
         <Box>{CTAButton}</Box>
       </FeatureHeader>
       <Card
@@ -56,15 +59,15 @@ export function LockedAccessRequests() {
         width="auto"
       >
         <Box as="header" width="100%" textAlign="left">
-          <H2 mb={1}>Access Requests Flow</H2>
+          <H2 mb={1}>{uiLabel('Access Requests Flow')}</H2>
           <Subtitle2 mb={5}>
-            To learn more about access requests, take a look at&nbsp;
+            {uiLabel('To learn more about access requests, take a look at')}{' '}
             <Link
               color="text.secondary"
               href="https://goteleport.com/features/access-requests/"
               target="_blank"
             >
-              Teleport Documentation.
+              {uiLabel('Teleport Documentation.')}
             </Link>
           </Subtitle2>
         </Box>
@@ -75,15 +78,19 @@ export function LockedAccessRequests() {
           style={{ position: 'relative' }}
         >
           <StepCard src={step1} step="1">
-            Bob can select the resources he needs to access or request the role
+            {uiLabel(
+              'Bob can select the resources he needs to access or request the role'
+            )}{' '}
             <span style={{ fontWeight: 'bold' }}> dbadmin </span>
-            in the Web UI or CLI
+            {uiLabel('in the Web UI or CLI')}
           </StepCard>
           <StepCard src={step2} step="2">
-            Chatbot will notify both Alice and Ivan
+            {uiLabel('Chatbot will notify both Alice and Ivan')}
           </StepCard>
           <StepCard src={step3} step="3">
-            Alice and Ivan can review and approve request using Web UI or CLI
+            {uiLabel(
+              'Alice and Ivan can review and approve request using Web UI or CLI'
+            )}
           </StepCard>
           <Box
             css={`
@@ -124,7 +131,7 @@ function StepCard({ src, step, children }: StepCardProps) {
       </ImageContainer>
       <Box mt={4} width="100%">
         <Text fontSize="3" bold>
-          Step {step}
+          {uiLabel('Step')} {step}
         </Text>
       </Box>
       <Box width="100%">

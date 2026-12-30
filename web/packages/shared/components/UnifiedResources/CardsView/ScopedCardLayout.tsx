@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled, { css } from 'styled-components';
 
 import Box from 'design/Box';
@@ -166,7 +167,10 @@ export function ScopedCardLayout({
             </CardInnerContainer>
           </Box>
           {shouldDisplayStatusWarning && (
-            <HoverTooltip tipContent={'Show Connection Issue'} placement="left">
+            <HoverTooltip
+              tipContent={uiLabel('Show Connection Issue')}
+              placement="left"
+            >
               <Flex
                 alignSelf="stretch"
                 ml="4px"

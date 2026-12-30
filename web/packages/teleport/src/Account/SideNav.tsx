@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useHistory } from 'react-router';
 import { useLocation } from 'react-router-dom';
 import styled from 'styled-components';
@@ -82,7 +83,7 @@ export function SideNav({
               className={isSectionActive ? 'active' : ''}
               onClick={() => navigateTo(group.page.link)}
             >
-              {group.page.name}
+              {uiLabel(group.page.name)}
             </SectionTitle>
             <LinkList>
               {group.headings.map(heading => (
@@ -94,7 +95,7 @@ export function SideNav({
                       navigateTo(`${group.page.link}#${heading.id}`);
                     }}
                   >
-                    {heading.name}
+                    {uiLabel(heading.name)}
                   </HeadingItem>
                 </li>
               ))}

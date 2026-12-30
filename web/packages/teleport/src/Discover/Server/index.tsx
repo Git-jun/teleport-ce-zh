@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React from 'react';
 
 import cfg from 'teleport/config';
@@ -60,7 +61,7 @@ export const ServerResource: ResourceViewConfig<ResourceSpec> = {
     ) {
       configureResourceViews = [
         {
-          title: 'Connect AWS Account',
+          title: uiLabel('Connect AWS Account'),
           component: AwsAccount,
           eventName: DiscoverEvent.IntegrationAWSOIDCConnectEvent,
         },
@@ -69,7 +70,7 @@ export const ServerResource: ResourceViewConfig<ResourceSpec> = {
         ...(!cfg.isCloud
           ? [
               {
-                title: 'Configure Discovery Service',
+                title: uiLabel('Configure Discovery Service'),
                 component: ConfigureDiscoveryService,
                 eventName: DiscoverEvent.DeployService,
               },
@@ -77,8 +78,8 @@ export const ServerResource: ResourceViewConfig<ResourceSpec> = {
           : []),
         {
           title: cfg.isCloud
-            ? 'Configure Auto Discovery Service'
-            : 'Create Discovery Config',
+            ? uiLabel('Configure Auto Discovery Service')
+            : uiLabel('Create Discovery Config'),
           component: DiscoveryConfigSsm,
           eventName: DiscoverEvent.CreateDiscoveryConfig,
         },
@@ -86,7 +87,7 @@ export const ServerResource: ResourceViewConfig<ResourceSpec> = {
     } else {
       configureResourceViews = [
         {
-          title: 'Configure Resource',
+          title: uiLabel('Configure Resource'),
           component: DownloadScript,
           eventName: DiscoverEvent.DeployService,
         },
@@ -95,22 +96,22 @@ export const ServerResource: ResourceViewConfig<ResourceSpec> = {
 
     return [
       {
-        title: 'Configure Resource',
+        title: uiLabel('Configure Resource'),
         views: configureResourceViews,
       },
       {
-        title: 'Set Up Access',
+        title: uiLabel('Set Up Access'),
         component: SetupAccess,
         eventName: DiscoverEvent.PrincipalsConfigure,
       },
       {
-        title: 'Test Connection',
+        title: uiLabel('Test Connection'),
         component: TestConnection,
         eventName: DiscoverEvent.TestConnection,
         manuallyEmitSuccessEvent: true,
       },
       {
-        title: 'Finished',
+        title: uiLabel('Finished'),
         component: Finished,
         hide: true,
         eventName: DiscoverEvent.Completed,

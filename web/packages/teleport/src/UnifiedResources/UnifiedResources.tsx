@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { UiText } from 'shared/libs/webLocale';
 import { useCallback, useMemo, useState, type JSX } from 'react';
 import styled from 'styled-components';
@@ -387,9 +388,9 @@ export function ClusterResources({
 }
 
 const emptyStateInfo: EmptyStateInfo = {
-  title: 'Add Your First Resource',
+  title: uiLabel('Add Your First Resource'),
   readOnly: {
-    title: 'No Resources Found',
+    title: uiLabel('No Resources Found'),
     resource: 'resources',
   },
 };

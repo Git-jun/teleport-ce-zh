@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Alert, Box, ButtonIcon, Flex, Text } from 'design';
 import { Info, Refresh } from 'design/Icon';
 import { HoverTooltip } from 'design/Tooltip';
@@ -56,11 +57,12 @@ export function ClientToolsCard({
 
   return (
     <Card flex={fullWidth ? 1 : '1 1 50%'}>
-      <CardTitle>Client Tools Automatic Updates</CardTitle>
+      <CardTitle>{uiLabel('Client Tools Automatic Updates')}</CardTitle>
       <Flex alignItems="flex-start" gap={1} mb={3} flexDirection="column">
         <Text color="text.slightlyMuted">
-          Keep client tools like <strong>tsh</strong> and <strong>tctl</strong>{' '}
-          up to date with automatic or managed updates.
+          {uiLabel('Keep client tools like')} <strong>tsh</strong>{' '}
+          {uiLabel('and')} <strong>tctl</strong>{' '}
+          {uiLabel('up to date with automatic or managed updates.')}
         </Text>
         <DocsLink docsUrl={TOOLS_DOCS_URL} />
       </Flex>
@@ -70,11 +72,11 @@ export function ClientToolsCard({
         ) : isToolsConfigured ? (
           <>
             <InfoItem
-              label="Status"
+              label={uiLabel('Status')}
               value={capitalizeFirstLetter(tools?.mode)}
             />
             <InfoItem
-              label="Target version"
+              label={uiLabel('Target version')}
               value={tools?.targetVersion || '-'}
             />
           </>
@@ -128,10 +130,14 @@ export function RolloutCard({
 
   return (
     <Card>
-      <CardTitle>Rollout Configuration for Agent Instances</CardTitle>
+      <CardTitle>
+        {uiLabel('Rollout Configuration for Agent Instances')}
+      </CardTitle>
       <Flex alignItems="flex-start" gap={1} mb={3} flexDirection="column">
         <Text color="text.slightlyMuted">
-          Editors can set and manage rollout configuration in the CLI.
+          {uiLabel(
+            'Editors can set and manage rollout configuration in the CLI.'
+          )}
         </Text>
         <DocsLink docsUrl={DOCS_URL} />
       </Flex>
@@ -150,22 +156,32 @@ export function RolloutCard({
         <>
           <Box mb={3}>
             <InfoItem
-              label="Status"
+              label={uiLabel('Status')}
               value={capitalizeFirstLetter(rollout?.mode)}
             />
-            <InfoItem label="Start" value={rollout?.startVersion || '-'} />
-            <InfoItem label="Target" value={rollout?.targetVersion || '-'} />
+            <InfoItem
+              label={uiLabel('Start')}
+              value={rollout?.startVersion || '-'}
+            />
+            <InfoItem
+              label={uiLabel('Target')}
+              value={rollout?.targetVersion || '-'}
+            />
             {!isImmediateSchedule && (
               <InfoItem
-                label="Strategy"
+                label={uiLabel('Strategy')}
                 value={
                   <Flex alignItems="center" gap={1}>
                     {capitalizeFirstLetter(rollout?.strategy)}
                     <HoverTooltip
                       tipContent={
                         rollout?.strategy === 'halt-on-error'
-                          ? 'Groups are updated sequentially. If a group fails, the rollout halts until manually resolved.'
-                          : 'Groups are updated based on their configured maintenance window schedules.'
+                          ? uiLabel(
+                              'Groups are updated sequentially. If a group fails, the rollout halts until manually resolved.'
+                            )
+                          : uiLabel(
+                              'Groups are updated based on their configured maintenance window schedules.'
+                            )
                       }
                       placement="right"
                     >
@@ -179,35 +195,44 @@ export function RolloutCard({
 
           {isImmediateSchedule ? (
             <Alert kind="info" mb={0}>
-              The rollout schedule has been set to <strong>immediate</strong>.
-              Every group immediately updates to the target version.
+              {uiLabel('The rollout schedule has been set to')}{' '}
+              <strong>{uiLabel('immediate')}</strong>
+              {uiLabel(
+                '. Every group immediately updates to the target version.'
+              )}
             </Alert>
           ) : (
             <>
               {hasOrphanedAgents && lastGroup && (
                 <Alert kind="warning" mb={3} dismissible>
-                  Agent instances not assigned to a rollout group have been
-                  detected.
+                  {uiLabel(
+                    'Agent instances not assigned to a rollout group have been detected.'
+                  )}{' '}
                   <Text typography="body2" mt={1}>
-                    Ungrouped agent instances can be reviewed in the progress
-                    details of the last group <strong>{lastGroup.name}</strong>.
-                    Ungrouped instances are listed separately and do not affect
-                    the last group&apos;s rollout progress.
+                    {uiLabel(
+                      'Ungrouped agent instances can be reviewed in the progress details of the last group'
+                    )}{' '}
+                    <strong>{lastGroup.name}</strong>
+                    {uiLabel(
+                      ". Ungrouped instances are listed separately and do not affect the last group's rollout progress."
+                    )}
                   </Text>
                 </Alert>
               )}
 
               <Flex justifyContent="space-between" alignItems="center" mb={3}>
                 <Text typography="body2">
-                  {groupCount} rollout group{groupCount !== 1 ? 's' : ''}
+                  {groupCount} {uiLabel('rollout group')}
+                  {groupCount !== 1 ? 's' : ''}
                 </Text>
                 <Flex alignItems="center" gap={2}>
                   {lastSyncedTime && (
                     <Text color="text.muted" typography="body3">
-                      Last synced: {lastSyncedTime.toLocaleTimeString()}
+                      {uiLabel('Last synced:')}{' '}
+                      {lastSyncedTime.toLocaleTimeString()}
                     </Text>
                   )}
-                  <HoverTooltip tipContent="Refresh data">
+                  <HoverTooltip tipContent={uiLabel('Refresh data')}>
                     <ButtonIcon
                       size={0}
                       onClick={onRefresh}

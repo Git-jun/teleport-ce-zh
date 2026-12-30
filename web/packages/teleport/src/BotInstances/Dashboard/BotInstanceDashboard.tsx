@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useQuery } from '@tanstack/react-query';
 import { format, formatDistanceToNowStrict, parseISO } from 'date-fns';
 import { useEffect, useState } from 'react';
@@ -68,11 +69,11 @@ export function BotInstancesDashboard(props: {
   return (
     <Container>
       <TitleContainer>
-        <H2>Insights</H2>
-        <HoverTooltip placement="top" tipContent={'Refresh metrics'}>
+        <H2>{uiLabel('Insights')}</H2>
+        <HoverTooltip placement="top" tipContent={uiLabel('Refresh metrics')}>
           <ButtonIcon
             onClick={() => refetch()}
-            aria-label="refresh"
+            aria-label={uiLabel('refresh')}
             disabled={isLoading}
           >
             <Refresh size="medium" />
@@ -104,7 +105,7 @@ export function BotInstancesDashboard(props: {
 
           {data?.upgrade_statuses ? (
             <Alert kind="info" ml={5} mr={5} mt={3}>
-              Select a category above to filter bot instances.
+              {uiLabel('Select a category above to filter bot instances.')}
             </Alert>
           ) : undefined}
         </>
@@ -226,15 +227,16 @@ function UpgradeStatusChart(props: {
   return (
     <UpgradeStatusContainer>
       <Flex alignItems={'center'} justifyContent={'space-between'}>
-        <H3>Version Compatibility</H3>
+        <H3>{uiLabel('Version Compatibility')}</H3>
         {data?.updated_at ? (
           <HoverTooltip
             placement="top"
             tipContent={format(parseISO(data.updated_at), 'PP, p z')}
           >
             <ChartUpdatedAtText>
-              Last updated{' '}
-              {formatDistanceToNowStrict(parseISO(data.updated_at))} ago
+              {uiLabel('Last updated')}{' '}
+              {formatDistanceToNowStrict(parseISO(data.updated_at))}{' '}
+              {uiLabel('ago')}
             </ChartUpdatedAtText>
           </HoverTooltip>
         ) : undefined}
@@ -264,7 +266,9 @@ function UpgradeStatusChart(props: {
             </SeriesContainer>
           ))
         ) : (
-          <ChartNoDataContainer>No data available</ChartNoDataContainer>
+          <ChartNoDataContainer>
+            {uiLabel('No data available')}
+          </ChartNoDataContainer>
         )}
       </BarsContainer>
     </UpgradeStatusContainer>

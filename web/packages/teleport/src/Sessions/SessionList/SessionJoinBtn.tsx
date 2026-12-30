@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useState } from 'react';
 
 import { Box, ButtonBorder, Flex, H3, Menu, MenuItem, Text } from 'design';
@@ -67,12 +68,12 @@ export const SessionJoinBtn = ({
             height="40px"
             event={CtaEvent.CTA_ACTIVE_SESSIONS}
           >
-            Join Active Sessions with Teleport Enterprise
+            {uiLabel('Join Active Sessions with Teleport Enterprise')}
           </ButtonLockedFeature>
         </Box>
       )}
       <JoinMenuItem
-        title="As an Observer"
+        title={uiLabel('As an Observer')}
         description={modeDescription.observer}
         url={joinSession('observer')}
         hasAccess={participantModes.includes('observer')}
@@ -82,7 +83,7 @@ export const SessionJoinBtn = ({
         closeMenu={closeMenu}
       />
       <JoinMenuItem
-        title="As a Moderator"
+        title={uiLabel('As a Moderator')}
         description={modeDescription.moderator}
         url={joinSession('moderator')}
         hasAccess={participantModes.includes('moderator')}
@@ -92,7 +93,7 @@ export const SessionJoinBtn = ({
         closeMenu={closeMenu}
       />
       <JoinMenuItem
-        title="As a Peer"
+        title={uiLabel('As a Peer')}
         description={modeDescription.peer}
         url={joinSession('peer')}
         hasAccess={participantModes.includes('peer')}
@@ -109,7 +110,7 @@ export const SessionJoinBtn = ({
           m={3}
           width="90%"
         >
-          Join as a moderator with Teleport Enterprise
+          {uiLabel('Join as a moderator with Teleport Enterprise')}
         </ButtonLockedFeature>
       )}
     </JoinMenu>
@@ -136,7 +137,7 @@ function JoinMenu({
   return (
     <Box textAlign="center" width="80px">
       <ButtonBorder size="small" onClick={handleClickListItem}>
-        Join
+        {uiLabel('Join')}{' '}
         <ChevronDown ml={1} size="small" color="text.slightlyMuted" />
       </ButtonBorder>
       <Menu

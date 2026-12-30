@@ -22,7 +22,40 @@ import { Attempt } from 'shared/hooks/useAttemptNext';
 import cfg from 'teleport/config';
 import { User } from 'teleport/services/user';
 
+import { setUiLanguage } from 'design/uiLabel';
+
 import { UserReset } from './UserReset';
+
+test('Chinese reset dialog distinguishes local account and SSO actions', () => {
+  setUiLanguage('zh-CN');
+  try {
+    const onReset = jest.fn();
+    const props = {
+      response: null,
+      onReset,
+      onClose: jest.fn(),
+      attempt: { status: '' } as Attempt,
+    };
+    const view = render(
+      <UserReset {...props} user={{ name: 'alice', isLocal: true } as User} />
+    );
+    expect(screen.getByText('确认重置用户认证？')).toBeInTheDocument();
+    expect(screen.getByText('alice')).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: '生成重置链接' })
+    ).toBeInTheDocument();
+    view.rerender(
+      <UserReset {...props} user={{ name: 'bob', isLocal: false } as User} />
+    );
+    expect(screen.getByText('bob')).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: '重置多因素认证设备' })
+    ).toBeInTheDocument();
+    expect(onReset).not.toHaveBeenCalled();
+  } finally {
+    setUiLanguage('en');
+  }
+});
 
 test('local user reset dialog shows option to get a reset url', () => {
   render(

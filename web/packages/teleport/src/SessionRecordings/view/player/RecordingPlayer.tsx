@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   useCallback,
   useEffect,
@@ -196,7 +197,7 @@ export function RecordingPlayer<
         <Alert kind="danger">{errorText}</Alert>
 
         <ButtonSecondary as={Link} to={cfg.getRecordingsRoute(clusterId)}>
-          Go back to Session Recordings
+          {uiLabel('Go back to Session Recordings')}
         </ButtonSecondary>
       </Flex>
     );

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   useMemo,
@@ -215,7 +216,7 @@ export function ActivityTab({
         toastNotification.add({
           severity: 'error',
           content: {
-            title: 'Failed to mark issues as resolved',
+            title: uiLabel('Failed to mark issues as resolved'),
             description: errorMessage,
             isAutoRemovable: true,
           },
@@ -239,7 +240,7 @@ export function ActivityTab({
             <InputSearch
               searchValue={search}
               setSearchValue={setSearch}
-              placeholder="Search..."
+              placeholder={uiLabel('Search...')}
             />
           </Box>
         </Flex>
@@ -263,10 +264,10 @@ export function ActivityTab({
           </MenuButton>
           <MenuButton buttonText={`Date: ${dateOrder}`}>
             <MenuItem onClick={() => setDateOrder(DateOrder.NewestFirst)}>
-              Newest first
+              {uiLabel('Newest first')}
             </MenuItem>
             <MenuItem onClick={() => setDateOrder(DateOrder.OldestFirst)}>
-              Oldest first
+              {uiLabel('Oldest first')}
             </MenuItem>
           </MenuButton>
         </Flex>
@@ -298,7 +299,7 @@ export function ActivityTab({
                   return next;
                 });
               }}
-              aria-label="Select all visible issues"
+              aria-label={uiLabel('Select all visible issues')}
             />
           </Box>
           <ButtonPrimaryBorder
@@ -310,12 +311,12 @@ export function ActivityTab({
             {bulkProcessing ? (
               <Indicator size={14} color="text.muted" delay="none" />
             ) : (
-              'Mark as Resolved'
+              uiLabel('Mark as Resolved')
             )}
           </ButtonPrimaryBorder>
           {selectedNames.length > 0 && (
             <Text typography="body3" color="text.slightlyMuted">
-              {selectedNames.length} selected
+              {selectedNames.length} {uiLabel('selected')}
             </Text>
           )}
         </Flex>
@@ -368,7 +369,7 @@ export function ActivityTab({
             },
             {
               altKey: 'eventType',
-              headerText: 'Event Type',
+              headerText: uiLabel('Event Type'),
               render: task => {
                 const type = getTaskEventType(task);
                 return (
@@ -387,7 +388,7 @@ export function ActivityTab({
             },
             {
               key: 'title',
-              headerText: 'Description',
+              headerText: uiLabel('Description'),
               render: task => (
                 <Cell>
                   <Text typography="body3">{task.title}</Text>
@@ -396,7 +397,7 @@ export function ActivityTab({
             },
             {
               key: 'lastStateChange',
-              headerText: 'Date',
+              headerText: uiLabel('Date'),
               render: task => (
                 <Cell>{formatRelativeDate(task.lastStateChange)}</Cell>
               ),
@@ -413,7 +414,7 @@ export function ActivityTab({
                       setDrawerTaskName(task.name);
                     }}
                   >
-                    Details
+                    {uiLabel('Details')}
                   </ButtonBorder>
                 </Cell>
               ),

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ReactNode, useMemo } from 'react';
 import styled from 'styled-components';
 
@@ -101,9 +102,10 @@ export function IntegrationPicker<T extends BaseIntegration>({
       return (
         <Alert kind="info" mt={4}>
           <Flex gap={2}>
-            You do not have permission to create Integrations. You must have at
-            least one of these role permissions: <code>plugin.create</code>{' '}
-            <code>integration.create</code>
+            {uiLabel(
+              'You do not have permission to create Integrations. You must have at least one of these role permissions:'
+            )}{' '}
+            <code>plugin.create</code> <code>integration.create</code>
           </Flex>
         </Alert>
       );
@@ -127,7 +129,7 @@ export function IntegrationPicker<T extends BaseIntegration>({
           />
           {!filteredIntegrations.length && (
             <TextIcon>
-              <Icons.Magnifier size="small" /> No results found
+              <Icons.Magnifier size="small" /> {uiLabel('No results found')}
             </TextIcon>
           )}
           <Container role="grid">
@@ -144,7 +146,9 @@ export function IntegrationPicker<T extends BaseIntegration>({
     <>
       <Box>
         <FeatureHeader mb={0}>
-          <FeatureHeaderTitle>Enroll a New Integration</FeatureHeaderTitle>
+          <FeatureHeaderTitle>
+            {uiLabel('Enroll a New Integration')}
+          </FeatureHeaderTitle>
         </FeatureHeader>
       </Box>
       {renderPermissionsNotice()}

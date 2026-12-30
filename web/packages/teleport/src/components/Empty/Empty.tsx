@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { UiText } from 'shared/libs/webLocale';
 import { Link } from 'react-router-dom';
 
@@ -51,11 +52,12 @@ export default function Empty(props: Props) {
       >
         <H1 mb="3">{readOnly.title}</H1>
         <Text>
-          Either there are no {readOnly.resource} in the "
+          {uiLabel('Either there are no')} {readOnly.resource}{' '}
+          {uiLabel('in the "')}{' '}
           <Text as="span" bold>
             {clusterId}
           </Text>
-          " cluster, or your roles don't grant you access.
+          {uiLabel('" cluster, or your roles don\'t grant you access.')}
         </Text>
       </Box>
     );
@@ -78,7 +80,7 @@ export default function Empty(props: Props) {
         <Flex>
           {showCloud && (
             <Pane
-              title="Automatically Discover"
+              title={uiLabel('Automatically Discover')}
               text="Use Terraform to connect your AWS, Azure, or GCP accounts to Teleport and automatically discover your resources."
               button={
                 <ButtonPrimary
@@ -86,7 +88,7 @@ export default function Empty(props: Props) {
                   to={cfg.getIntegrationsEnrollRoute({ tags: ['terraform'] })}
                   width="100%"
                 >
-                  Connect Cloud Account
+                  {uiLabel('Connect Cloud Account')}
                 </ButtonPrimary>
               }
             />
@@ -95,7 +97,7 @@ export default function Empty(props: Props) {
           {showCloud && <Divider />}
 
           <Pane
-            title={showCloud ? 'Manually Enter' : undefined}
+            title={showCloud ? uiLabel('Manually Enter') : undefined}
             text="Browse and add individual servers, databases, or apps one at a time."
             button={
               <ButtonPrimaryBorder
@@ -138,7 +140,7 @@ function Divider() {
     >
       <Box width="1px" height={height} bg="text.muted" />
       <Text my={2} color="text.muted">
-        or
+        {uiLabel('or')}
       </Text>
       <Box width="1px" height={height} bg="text.muted" />
     </Flex>

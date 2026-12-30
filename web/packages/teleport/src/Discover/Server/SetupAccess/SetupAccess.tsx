@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useEffect, useState } from 'react';
 
 import { Box, Text } from 'design';
@@ -82,8 +83,9 @@ export function SetupAccess(props: State) {
 
   const hasTraits = selectedLogins.length > 0;
   const canAddTraits = !props.isSsoUser && props.canEditUser;
-  const headerSubtitle =
-    'Select or create the OS users you will use to connect to server.';
+  const headerSubtitle = uiLabel(
+    'Select or create the OS users you will use to connect to server.'
+  );
 
   return (
     <SetupAccessWrapper
@@ -97,18 +99,19 @@ export function SetupAccess(props: State) {
     >
       {wantAutoDiscover && (
         <Text mb={3}>
-          Since auto-discovery is enabled, make sure to include all OS users
-          that will be used to connect to the discovered EC2 instances.
+          {uiLabel(
+            'Since auto-discovery is enabled, make sure to include all OS users that will be used to connect to the discovered EC2 instances.'
+          )}
         </Text>
       )}
       <Box mb={2}>
-        OS Users
+        {uiLabel('OS Users')}{' '}
         <SelectCreatable
           inputValue={loginInputValue}
           isClearable={selectedLogins.some(v => !v.isFixed)}
           onInputChange={setLoginInputValue}
           onKeyDown={handleLoginKeyDown}
-          placeholder="Start typing OS users and press enter"
+          placeholder={uiLabel('Start typing OS users and press enter')}
           value={selectedLogins}
           isDisabled={!canAddTraits}
           onChange={(value, action) => {

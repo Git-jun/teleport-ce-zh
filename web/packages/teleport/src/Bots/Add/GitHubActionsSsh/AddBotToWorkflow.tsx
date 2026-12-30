@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { H2, Text } from 'design';
 import Box from 'design/Box';
 import Flex from 'design/Flex';
@@ -41,11 +42,13 @@ export function AddBotToWorkflow({ prevStep, nextStep }: FlowStepProps) {
 
   return (
     <Box mb="0">
-      <H2 mb="3">Step 3: Connect Your Bot in a GitHub Actions Workflow</H2>
+      <H2 mb="3">
+        {uiLabel('Step 3: Connect Your Bot in a GitHub Actions Workflow')}
+      </H2>
       <Text fontSize={3} mb="3">
-        Teleport has created a role, a bot, and a join token. Below is an
-        example GitHub Actions workflow to help you get started. You can find
-        this again from the bot’s options dropdown.
+        {uiLabel(
+          'Teleport has created a role, a bot, and a join token. Below is an example GitHub Actions workflow to help you get started. You can find this again from the bot’s options dropdown.'
+        )}
       </Text>
       <Flex
         flex="1"

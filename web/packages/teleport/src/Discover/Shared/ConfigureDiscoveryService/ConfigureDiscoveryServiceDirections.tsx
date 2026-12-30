@@ -15,6 +15,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Box, Flex, H3, Input, Mark, Subtitle3, Text } from 'design';
@@ -65,8 +66,8 @@ discovery_service:
         <>
           <Flex alignItems="center">
             <Text>
-              Auto-enrolling requires you to configure a{' '}
-              <Mark>Discovery Service</Mark>
+              {uiLabel('Auto-enrolling requires you to configure a')}{' '}
+              <Mark>{uiLabel('Discovery Service')}</Mark>
             </Text>
             <IconTooltip children={discoveryServiceToolTip} />
           </Flex>
@@ -75,13 +76,15 @@ discovery_service:
       )}
       <StyledBox mb={5}>
         <header>
-          <H3>Step 1</H3>
-          <Subtitle3 mb={2}> Create a Join Token</Subtitle3>
+          <H3>{uiLabel('Step 1')}</H3>
+          <Subtitle3 mb={2}> {uiLabel('Create a Join Token')}</Subtitle3>
         </header>
         <P mb={2}>
-          Run the following command against your Teleport Auth Service and save
-          it in <Mark>/tmp/token</Mark> on the host that will run the Discovery
-          Service.
+          {uiLabel(
+            'Run the following command against your Teleport Auth Service and save it in'
+          )}{' '}
+          <Mark>/tmp/token</Mark>{' '}
+          {uiLabel('on the host that will run the Discovery Service.')}
         </P>
         <TextSelectCopyMulti
           lines={[
@@ -94,9 +97,9 @@ discovery_service:
       <StyledBox mb={5}>
         <Flex alignItems="center">
           <header>
-            <H3>Step 2</H3>
+            <H3>{uiLabel('Step 2')}</H3>
             <Subtitle3>
-              Define a Discovery Group name{' '}
+              {uiLabel('Define a Discovery Group name')}{' '}
               <IconTooltip children={discoveryGroupToolTip} />
             </Subtitle3>
           </header>
@@ -111,34 +114,35 @@ discovery_service:
       </StyledBox>
       <StyledBox mb={5}>
         <header>
-          <H3>Step 3</H3>
-          <Subtitle3 mb={2}>Create a teleport.yaml file</Subtitle3>
+          <H3>{uiLabel('Step 3')}</H3>
+          <Subtitle3 mb={2}>{uiLabel('Create a teleport.yaml file')}</Subtitle3>
         </header>
         <P mb={2}>
-          Use this template to create a <Mark>teleport.yaml</Mark> on the host
-          that will run the Discovery Service.
+          {uiLabel('Use this template to create a')} <Mark>teleport.yaml</Mark>{' '}
+          {uiLabel('on the host that will run the Discovery Service.')}
         </P>
         <TextSelectCopyMulti lines={[{ text: yamlContent }]} bash={false} />
       </StyledBox>
       <StyledBox mb={5}>
         <header>
-          <H3>Step 4</H3>
-          <Subtitle3 mb={2}>Start Discovery Service</Subtitle3>
+          <H3>{uiLabel('Step 4')}</H3>
+          <Subtitle3 mb={2}>{uiLabel('Start Discovery Service')}</Subtitle3>
         </header>
         <P mb={2}>
-          Configure the Discovery Service to start automatically when the host
-          boots up by creating a systemd service for it. The instructions depend
-          on how you installed the Discovery Service.
+          {uiLabel(
+            'Configure the Discovery Service to start automatically when the host boots up by creating a systemd service for it. The instructions depend on how you installed the Discovery Service.'
+          )}
         </P>
         <Tabs
           tabs={[
             {
-              title: 'Package Manager',
+              title: uiLabel('Package Manager'),
               content: (
                 <Box px={2} pb={2}>
                   <Text mb={2}>
-                    On the host where you will run the Discovery Service, enable
-                    and start Teleport:
+                    {uiLabel(
+                      'On the host where you will run the Discovery Service, enable and start Teleport:'
+                    )}
                   </Text>
                   <TextSelectCopyMulti
                     lines={[
@@ -154,13 +158,13 @@ discovery_service:
               ),
             },
             {
-              title: `TAR Archive`,
+              title: uiLabel('TAR Archive'),
               content: (
                 <Box px={2} pb={2}>
                   <Text mb={2}>
-                    On the host where you will run the Discovery Service, create
-                    a systemd service configuration for Teleport, enable the
-                    Teleport service, and start Teleport:
+                    {uiLabel(
+                      'On the host where you will run the Discovery Service, create a systemd service configuration for Teleport, enable the Teleport service, and start Teleport:'
+                    )}
                   </Text>
                   <TextSelectCopyMulti
                     lines={[
@@ -181,8 +185,9 @@ discovery_service:
           ]}
         />
         <P mt={2}>
-          You can check the status of the Discovery Service with{' '}
-          <Mark>systemctl status teleport</Mark> and view its logs with{' '}
+          {uiLabel('You can check the status of the Discovery Service with')}{' '}
+          <Mark>systemctl status teleport</Mark>{' '}
+          {uiLabel('and view its logs with')}{' '}
           <Mark>journalctl -fu teleport</Mark>.
         </P>
       </StyledBox>

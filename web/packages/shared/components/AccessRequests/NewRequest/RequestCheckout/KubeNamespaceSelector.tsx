@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 import { ActionMeta } from 'react-select';
 import styled from 'styled-components';
@@ -124,10 +125,10 @@ export function KubeNamespaceSelector({
   return (
     <Box width="100%" mb={-3} mt={2}>
       <StyledSelect
-        label={`Namespaces`}
+        label={uiLabel('Namespaces')}
         inputId={`${kubeClusterItem.id}-${kubeClusterItem.clusterName}`}
         width="100%"
-        placeholder="Start typing a namespace and press enter"
+        placeholder={uiLabel('Start typing a namespace and press enter')}
         isMulti
         isClearable={false}
         isSearchable

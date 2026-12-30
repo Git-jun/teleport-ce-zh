@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { VStack } from '@gravitational/design-system';
 import { useState } from 'react';
 import styled from 'styled-components';
@@ -85,9 +86,11 @@ export function LoginScopePicker() {
   return (
     <Box px="5" width="100%" overflow="auto">
       <Card my="5" mx="auto" width="100%" maxWidth={600} p={4}>
-        <H1 mb={1}>Welcome back, {storeUser.getUsername()}</H1>
+        <H1 mb={1}>
+          {uiLabel('Welcome back,')} {storeUser.getUsername()}
+        </H1>
         <VStack gap={3} align="stretch">
-          <H2 mt={5}>Choose a scope for your session:</H2>
+          <H2 mt={5}>{uiLabel('Choose a scope for your session:')}</H2>
           <ScopeSearchInput onChange={setPrefix} autoFocus />
           <Stack gap={2} as={Ul}>
             {prefix === '' && (
@@ -99,10 +102,10 @@ export function LoginScopePicker() {
                 >
                   <Icon.Home />
                   <Flex justifyContent="start" flex={1}>
-                    Teleport Home
+                    {uiLabel('Teleport Home')}
                   </Flex>
                   <SignInAffordance gap={2}>
-                    Sign in <Icon.ArrowForward />
+                    {uiLabel('Sign in')} <Icon.ArrowForward />
                   </SignInAffordance>
                 </ScopeButton>
               </Li>
@@ -121,7 +124,7 @@ export function LoginScopePicker() {
                         {scope}
                       </Flex>
                       <SignInAffordance gap={2}>
-                        Sign in <Icon.ArrowForward />
+                        {uiLabel('Sign in')} <Icon.ArrowForward />
                       </SignInAffordance>
                     </ScopeButton>
                   </Li>
@@ -130,7 +133,7 @@ export function LoginScopePicker() {
           </Stack>
           {isSuccess && data?.pages[0]?.scopes.length === 0 && (
             <Box textAlign="center" my={1}>
-              No scopes found
+              {uiLabel('No scopes found')}
             </Box>
           )}
           <div ref={setTrigger} />

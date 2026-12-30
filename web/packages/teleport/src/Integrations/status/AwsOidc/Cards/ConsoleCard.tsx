@@ -15,6 +15,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+import { uiLabel } from 'design/uiLabel';
 import { Link as InternalLink } from 'react-router-dom';
 import styled, { useTheme } from 'styled-components';
 
@@ -45,7 +46,7 @@ export function ConsoleCardEnrolled({
       <Flex flexDirection="column" justifyContent="space-between" height="100%">
         <Box>
           <Flex alignItems="center" justifyContent="space-between">
-            <H2>AWS Console and CLI Access</H2>
+            <H2>{uiLabel('AWS Console and CLI Access')}</H2>
             <Chip
               backgroundColor="interactive.tonal.success.0"
               pr={3}
@@ -60,12 +61,12 @@ export function ConsoleCardEnrolled({
                 color="interactive.solid.success.default"
                 typography="body3"
               >
-                Enabled
+                {uiLabel('Enabled')}
               </Text>
             </Chip>
           </Flex>
           <P2 mb={2} color="text.slightlyMuted">
-            Sync AWS IAM Roles Anywhere Profiles with Teleport
+            {uiLabel('Sync AWS IAM Roles Anywhere Profiles with Teleport')}
           </P2>
         </Box>
         <Flex gap={3} my={3}>
@@ -73,21 +74,23 @@ export function ConsoleCardEnrolled({
             <Text fontWeight="500" fontSize={9} mb={2} css={{ lineHeight: 1 }}>
               {syncedProfiles || 0}
             </Text>
-            <H3>Profiles</H3>
+            <H3>{uiLabel('Profiles')}</H3>
             {syncedProfiles > 0 ? (
               <P3 color="text.muted" mb={1}>
                 {' '}
-                AWS Roles Anywhere Profiles are available on the{' '}
+                {uiLabel(
+                  'AWS Roles Anywhere Profiles are available on the'
+                )}{' '}
                 <InternalLink
                   to={cfg.getUnifiedResourcesRoute(cfg.proxyCluster)}
                   style={{ color: theme.colors.text.muted }}
                 >
-                  Resources Page.
+                  {uiLabel('Resources Page.')}
                 </InternalLink>
               </P3>
             ) : (
               <P3 color="text.muted" mb={1}>
-                Edit the integration to sync profiles.
+                {uiLabel('Edit the integration to sync profiles.')}
               </P3>
             )}
           </Box>
@@ -109,14 +112,14 @@ export function ConsoleCardEnroll() {
       <Flex flexDirection="column" justifyContent="space-between" height="100%">
         <Box>
           <Flex alignItems="center">
-            <H2>AWS Console and CLI Access</H2>
+            <H2>{uiLabel('AWS Console and CLI Access')}</H2>
           </Flex>
           <P2 mb={2} color="text.slightlyMuted">
-            Configure access to your AWS account.
+            {uiLabel('Configure access to your AWS account.')}
           </P2>
         </Box>
         <Flex alignItems="center" gap={2}>
-          <H3>Enable Access</H3>
+          <H3>{uiLabel('Enable Access')}</H3>
           <Icons.ArrowForward />
         </Flex>
       </Flex>

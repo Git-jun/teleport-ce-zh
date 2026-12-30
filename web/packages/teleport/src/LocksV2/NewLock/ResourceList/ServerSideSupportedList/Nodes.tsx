@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Cell, ClickableLabelCell } from 'design/DataTable';
 
 import { Node } from 'teleport/services/nodes';
@@ -37,17 +38,17 @@ export function Nodes(props: ServerSideListProps & { nodes: Node[] }) {
       columns={[
         {
           key: 'hostname',
-          headerText: 'Hostname',
+          headerText: uiLabel('Hostname'),
           isSortable: true,
         },
         {
           key: 'addr',
-          headerText: 'Address',
+          headerText: uiLabel('Address'),
           render: renderAddressCell,
         },
         {
           key: 'labels',
-          headerText: 'Labels',
+          headerText: uiLabel('Labels'),
           render: ({ labels }) => (
             <ClickableLabelCell labels={labels} onClick={onLabelClick} />
           ),
@@ -66,7 +67,7 @@ export function Nodes(props: ServerSideListProps & { nodes: Node[] }) {
             ),
         },
       ]}
-      emptyText="No Nodes Found"
+      emptyText={uiLabel('No Nodes Found')}
       customSort={customSort}
       disableFilter
       fetching={{
@@ -84,7 +85,11 @@ function renderTunnel() {
   return (
     <span
       style={{ cursor: 'default' }}
-      title="This node is connected to cluster through reverse tunnel"
-    >{`⟵ tunnel`}</span>
+      title={uiLabel(
+        'This node is connected to cluster through reverse tunnel'
+      )}
+    >
+      {uiLabel('⟵ tunnel')}
+    </span>
   );
 }

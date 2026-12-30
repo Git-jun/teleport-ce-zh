@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import type { JSX } from 'react';
 import styled, { useTheme } from 'styled-components';
 
@@ -108,7 +109,7 @@ export function AuthConnectorTile({
       >
         {isPlaceholder && !!onSetup && (
           <ButtonSecondary onClick={onSetup} px={3}>
-            Set Up <ArrowRight size="small" ml={2} />
+            {uiLabel('Set Up')} <ArrowRight size="small" ml={2} />
           </ButtonSecondary>
         )}
         {!isPlaceholder &&
@@ -121,13 +122,13 @@ export function AuthConnectorTile({
               {!!onEdit && (
                 <MenuItem onClick={onClickEdit}>
                   <Pencil size="small" mr={2} />
-                  Edit
+                  {uiLabel('Edit')}
                 </MenuItem>
               )}
               {!!onSetAsDefault && !isDefault && (
                 <MenuItem onClick={onSetAsDefault}>
                   <CircleCheck size="small" mr={2} />
-                  Set as default
+                  {uiLabel('Set as default')}
                 </MenuItem>
               )}
               {!!onDelete && (
@@ -142,7 +143,7 @@ export function AuthConnectorTile({
                   `}
                 >
                   <Trash size="small" mr={2} />
-                  Delete
+                  {uiLabel('Delete')}
                 </MenuItem>
               )}
             </MenuIcon>
@@ -240,7 +241,7 @@ function DefaultIndicator() {
     >
       <CircleCheck color="interactive.solid.success.default" size="small" />
       <P3 color="interactive.solid.success.default" mr="2px">
-        Default
+        {uiLabel('Default')}
       </P3>
     </Flex>
   );

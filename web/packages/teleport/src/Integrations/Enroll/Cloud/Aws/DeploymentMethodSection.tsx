@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import {
@@ -70,19 +71,23 @@ export function DeploymentMethodSection({
     <>
       <Flex alignItems="center" fontSize={4} fontWeight="medium" mb={2}>
         <CircleNumber>4</CircleNumber>
-        Apply Terraform
+        {uiLabel('Apply Terraform')}
       </Flex>
 
       <Box ml={4}>
         <Flex flexDirection="column" mb={3}>
           <Box mt={1} mb={4}>
             <H3>
-              1. Add the configuration generated on the right to your Terraform
-              project.
+              {uiLabel(
+                '1. Add the configuration generated on the right to your Terraform project.'
+              )}
             </H3>
             <P3 color="text.slightlyMuted">
-              If your project already configures the AWS or Teleport providers,
-              skip the <Mark>terraform</Mark> and <Mark>provider</Mark> blocks.
+              {uiLabel(
+                'If your project already configures the AWS or Teleport providers, skip the'
+              )}{' '}
+              <Mark>terraform</Mark> {uiLabel('and')} <Mark>provider</Mark>{' '}
+              {uiLabel('blocks.')}
             </P3>
             <Box mt={2}>
               <TerraformCopyButton
@@ -97,39 +102,41 @@ export function DeploymentMethodSection({
               />
               {validator.state.validating && !validator.state.valid && (
                 <Text color="error.main" mt={2} typography="body3">
-                  Please complete the required fields
+                  {uiLabel('Please complete the required fields')}
                 </Text>
               )}
             </Box>
           </Box>
           <Box mb={4}>
-            <H3>2. Set up AWS and Teleport credentials</H3>
+            <H3>{uiLabel('2. Set up AWS and Teleport credentials')}</H3>
             <Text typography="body3" color="text.slightlyMuted">
-              If you need help configuring providers for your environment,
-              please reference{' '}
+              {uiLabel(
+                'If you need help configuring providers for your environment, please reference'
+              )}{' '}
               <ExternalLink
                 href="https://goteleport.com/docs/zero-trust-access/infrastructure-as-code/terraform-provider/"
                 target="_blank"
               >
                 <Flex inline alignItems="center">
-                  Teleport Terraform provider
+                  {uiLabel('Teleport Terraform provider')}{' '}
                   <ArrowSquareOut size={12} ml={1} />
                 </Flex>
               </ExternalLink>
-              {' and '}
+              {uiLabel('and')}
               <ExternalLink
                 href="https://registry.terraform.io/providers/hashicorp/aws/latest/docs"
                 target="_blank"
               >
                 <Flex inline alignItems="center">
-                  AWS Terraform provider
+                  {uiLabel('AWS Terraform provider')}{' '}
                   <ArrowSquareOut size={12} ml={1} />
                 </Flex>
               </ExternalLink>
             </Text>
             <P2 mt={1}>
-              Terraform uses your default AWS credentials. Generate temporary
-              bot Teleport credentials for Terraform.
+              {uiLabel(
+                'Terraform uses your default AWS credentials. Generate temporary bot Teleport credentials for Terraform.'
+              )}
             </P2>
             <TextSelectCopyMulti
               lines={[
@@ -141,19 +148,22 @@ export function DeploymentMethodSection({
             />
           </Box>
           <Box>
-            <H3 mb={2}>3. Initialize and apply the configuration</H3>
+            <H3 mb={2}>
+              {uiLabel('3. Initialize and apply the configuration')}
+            </H3>
             <TextSelectCopyMulti
               lines={[{ text: `terraform init` }, { text: `terraform apply` }]}
             />
           </Box>
           {isOrganization && (
             <Box mt={4}>
-              <H3 mb={2}>4. Create IAM role in each target account</H3>
+              <H3 mb={2}>
+                {uiLabel('4. Create IAM role in each target account')}
+              </H3>
               <P3 color="text.slightlyMuted" mb={2}>
-                Create an IAM role in each target account using the role name,
-                trust policy, and permissions from the module output. This role
-                allows the Discovery Service to assume credentials in child
-                accounts to discover resources.
+                {uiLabel(
+                  'Create an IAM role in each target account using the role name, trust policy, and permissions from the module output. This role allows the Discovery Service to assume credentials in child accounts to discover resources.'
+                )}
               </P3>
               <TextSelectCopyMulti
                 lines={[
@@ -172,7 +182,7 @@ export function DeploymentMethodSection({
           <Divider />
           <Flex alignItems="center" fontSize={4} fontWeight="medium" mb={2}>
             <CircleNumber>5</CircleNumber>
-            Verify the Integration
+            {uiLabel('Verify the Integration')}
           </Flex>
 
           <Box ml={4} mt={1}>
@@ -188,9 +198,9 @@ export function DeploymentMethodSection({
                   ),
                 }}
               >
-                Integration Detected
+                {uiLabel('Integration Detected')}{' '}
                 <Text fontWeight="regular">
-                  Amazon Web Services successfully added
+                  {uiLabel('Amazon Web Services successfully added')}
                 </Text>
               </Alert>
             ) : (
@@ -206,7 +216,7 @@ export function DeploymentMethodSection({
                     mb={0}
                   >
                     <Text fontWeight="regular" color="text.slightlyMuted">
-                      Checking for integration{' '}
+                      {uiLabel('Checking for integration')}{' '}
                       <Text as="span" fontWeight="bold">
                         {integrationName}
                       </Text>
@@ -222,10 +232,13 @@ export function DeploymentMethodSection({
                       onClick: handleCheckIntegration,
                     }}
                   >
-                    Failed to detect integration
+                    {uiLabel('Failed to detect integration')}{' '}
                     <Text fontWeight="regular" color="text.slightlyMuted">
-                      Unable to detect the AWS integration "{integrationName}".
-                      Please check your Terraform configuration and try again.
+                      {uiLabel('Unable to detect the AWS integration "')}
+                      {integrationName}
+                      {uiLabel(
+                        '". Please check your Terraform configuration and try again.'
+                      )}
                     </Text>
                   </Alert>
                 ) : (
@@ -239,8 +252,9 @@ export function DeploymentMethodSection({
                     }}
                   >
                     <Text fontWeight="regular" color="text.slightlyMuted">
-                      After applying your Terraform configuration, verify your
-                      integration was created successfully.
+                      {uiLabel(
+                        'After applying your Terraform configuration, verify your integration was created successfully.'
+                      )}
                     </Text>
                   </Alert>
                 )}

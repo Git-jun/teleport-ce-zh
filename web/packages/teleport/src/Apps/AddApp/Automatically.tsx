@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { KeyboardEvent, useEffect, useState } from 'react';
 
 import {
@@ -79,7 +80,7 @@ export function Automatically(props: Props) {
             <Flex alignItems="top" flexDirection="row">
               <FieldInput
                 rule={requiredAppName}
-                label="App Name"
+                label={uiLabel('App Name')}
                 autoFocus
                 value={name}
                 placeholder="jenkins"
@@ -91,7 +92,7 @@ export function Automatically(props: Props) {
               />
               <FieldInput
                 rule={requiredAppUri}
-                label="Internal Application URL"
+                label={uiLabel('Internal Application URL')}
                 width="100%"
                 value={uri}
                 placeholder="https://localhost:4000"
@@ -102,7 +103,7 @@ export function Automatically(props: Props) {
             </Flex>
             <Box mt={-3} mb={3}>
               <Flex alignItems="center" gap={1} mb={2} mt={4}>
-                <Text bold>Add Labels (Optional)</Text>
+                <Text bold>{uiLabel('Add Labels (Optional)')}</Text>
                 <ResourceLabelTooltip
                   toolTipPosition="top"
                   resourceKind="app"
@@ -118,12 +119,13 @@ export function Automatically(props: Props) {
             </Box>
             {!cmd && (
               <Text mb="3">
-                Teleport can automatically set up application access. Provide
-                the name and URL of your application to generate our
-                auto-installer script.
+                {uiLabel(
+                  'Teleport can automatically set up application access. Provide the name and URL of your application to generate our auto-installer script.'
+                )}{' '}
                 <Text mt="2">
-                  The script will install the Teleport agent to provide secure
-                  access to your application.
+                  {uiLabel(
+                    'The script will install the Teleport agent to provide secure access to your application.'
+                  )}
                 </Text>
               </Text>
             )}
@@ -133,8 +135,10 @@ export function Automatically(props: Props) {
             {cmd && (
               <>
                 <Text mb="3">
-                  Use the script below to add an application to your cluster.{' '}
-                  The script will be valid for
+                  {uiLabel(
+                    'Use the script below to add an application to your cluster.'
+                  )}{' '}
+                  {uiLabel('The script will be valid for')}{' '}
                   <Text bold as="span">
                     {` ${token.expiryText}`}.
                   </Text>
@@ -150,13 +154,13 @@ export function Automatically(props: Props) {
               disabled={attempt.status === 'processing'}
               onClick={() => onGenerateScript(validator)}
             >
-              {cmd ? 'Regenerate Script' : 'Generate Script'}
+              {cmd ? uiLabel('Regenerate Script') : uiLabel('Generate Script')}
             </ButtonPrimary>
             <ButtonSecondary
               disabled={attempt.status === 'processing'}
               onClick={onClose}
             >
-              Close
+              {uiLabel('Close')}
             </ButtonSecondary>
           </DialogFooter>
         </>
@@ -169,7 +173,7 @@ function renderUrl(name = '') {
   const url = `https://${name}.${window.location.host}`;
   return (
     <Text>
-      This app will be available on {`  `}
+      {uiLabel('This app will be available on')} {`  `}
       <Link target="_blank" href={url}>
         {`${url}`}
       </Link>
@@ -183,7 +187,7 @@ const requiredAppUri = value => () => {
   if (!value) {
     return {
       valid: false,
-      message: 'Required',
+      message: uiLabel('Required'),
     };
   }
 
@@ -192,7 +196,7 @@ const requiredAppUri = value => () => {
   } catch {
     return {
       valid: false,
-      message: 'URL is invalid',
+      message: uiLabel('URL is invalid'),
     };
   }
 
@@ -200,7 +204,7 @@ const requiredAppUri = value => () => {
   if (!appUriMatch) {
     return {
       valid: false,
-      message: 'Invalid app URI',
+      message: uiLabel('Invalid app URI'),
     };
   }
 
@@ -221,14 +225,14 @@ const requiredAppName = value => () => {
   if (!value || value.length === 0) {
     return {
       valid: false,
-      message: 'Required',
+      message: uiLabel('Required'),
     };
   }
 
   if (value.length > DNS1035LABEL_MAXLENGTH) {
     return {
       valid: false,
-      message: 'Must be 63 chars or less',
+      message: uiLabel('Must be 63 chars or less'),
     };
   }
 
@@ -236,7 +240,7 @@ const requiredAppName = value => () => {
   if (!match) {
     return {
       valid: false,
-      message: 'Invalid DNS sub-domain name',
+      message: uiLabel('Invalid DNS sub-domain name'),
     };
   }
 

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import type { JSX } from 'react';
 
 import {
@@ -61,10 +62,10 @@ export function CreatedDiscoveryConfigDialog({
         </Flex>
         <Flex gap={3} width="100%">
           <ButtonPrimary style={{ flex: 1 }} onClick={retry}>
-            Retry
+            {uiLabel('Retry')}
           </ButtonPrimary>
           <ButtonSecondary style={{ flex: 1 }} onClick={close}>
-            Close
+            {uiLabel('Close')}
           </ButtonSecondary>
         </Flex>
       </>
@@ -74,7 +75,7 @@ export function CreatedDiscoveryConfigDialog({
       <>
         <AnimatedProgressBar mb={5} />
         <ButtonPrimary width="100%" disabled>
-          Next
+          {uiLabel('Next')}
         </ButtonPrimary>
       </>
     );
@@ -85,18 +86,20 @@ export function CreatedDiscoveryConfigDialog({
         <Flex mb={5}>
           <Icons.Check size="small" ml={1} mr={2} color="success.main" />
           <Text>
-            Discovery config successfully created.
+            {uiLabel('Discovery config successfully created.')}{' '}
             {notifyAboutDelay && (
               <>
                 {' '}
-                The discovery service can take a few minutes to finish
-                auto-enrolling resources found in region <Mark>{region}</Mark>.
+                {uiLabel(
+                  'The discovery service can take a few minutes to finish auto-enrolling resources found in region'
+                )}{' '}
+                <Mark>{region}</Mark>.
               </>
             )}
           </Text>
         </Flex>
         <ButtonPrimary width="100%" onClick={next}>
-          Next
+          {uiLabel('Next')}
         </ButtonPrimary>
       </>
     );
@@ -111,7 +114,7 @@ export function CreatedDiscoveryConfigDialog({
         textAlign="center"
       >
         <Text bold caps mb={4}>
-          Creating Auto Discovery Config
+          {uiLabel('Creating Auto Discovery Config')}
         </Text>
         {content}
       </DialogContent>

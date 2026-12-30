@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import type { JSX } from 'react';
 import { Link as InternalLink } from 'react-router-dom';
 
@@ -61,15 +62,20 @@ export function getOverview({
     case DiscoverGuideId.Kubernetes:
       overview = (
         <InfoParagraph>
-          This guide uses Helm to install the Teleport agent into a cluster, and
-          by default turns on auto-discovery of all apps in the cluster.
+          {uiLabel(
+            'This guide uses Helm to install the Teleport agent into a cluster, and by default turns on auto-discovery of all apps in the cluster.'
+          )}
         </InfoParagraph>
       );
       prereqs = (
         <InfoUl>
-          <li>Network egress from your Kubernetes cluster to Teleport.</li>
-          <li>Helm installed on your local machine.</li>
-          <li>Kubernetes API access to install the Helm chart.</li>
+          <li>
+            {uiLabel(
+              'Network egress from your Kubernetes cluster to Teleport.'
+            )}
+          </li>
+          <li>{uiLabel('Helm installed on your local machine.')}</li>
+          <li>{uiLabel('Kubernetes API access to install the Helm chart.')}</li>
         </InfoUl>
       );
       break;
@@ -78,24 +84,26 @@ export function getOverview({
     case DiscoverGuideId.DatabaseMysql:
       overview = (
         <InfoParagraph>
-          This guide configures mTLS between your Teleport proxy and your target
-          database.
+          {uiLabel(
+            'This guide configures mTLS between your Teleport proxy and your target database.'
+          )}
         </InfoParagraph>
       );
       prereqs = (
         <InfoUl>
           <li>
-            Copy of the database CA certificate if it is signed by a third-party
-            or private CA.
+            {uiLabel(
+              'Copy of the database CA certificate if it is signed by a third-party or private CA.'
+            )}
           </li>
           <li>
-            Ability to modify the <Mark>pg_auth</Mark> file on the database
-            server.
+            {uiLabel('Ability to modify the')} <Mark>pg_auth</Mark>{' '}
+            {uiLabel('file on the database server.')}
           </li>
           <li>
-            SSH or tsh access to the server running the database, and ability to
-            either SCP files, or run a command to retrieve TLS certificates from
-            the Teleport cluster.
+            {uiLabel(
+              'SSH or tsh access to the server running the database, and ability to either SCP files, or run a command to retrieve TLS certificates from the Teleport cluster.'
+            )}
           </li>
         </InfoUl>
       );
@@ -108,20 +116,24 @@ export function getOverview({
     case DiscoverGuideId.ServerMac:
       overview = (
         <InfoParagraph>
-          This guide sets up a single server in your Teleport cluster for SSH
-          access. It uses a short-lived, randomly generated{' '}
+          {uiLabel(
+            'This guide sets up a single server in your Teleport cluster for SSH access. It uses a short-lived, randomly generated'
+          )}{' '}
           <InternalLink to={cfg.routes.joinTokens} target="_blank">
-            join token
+            {uiLabel('join token')}
           </InternalLink>{' '}
-          with Node permissions. It is good for getting quickly started with
-          server access.
+          {uiLabel(
+            'with Node permissions. It is good for getting quickly started with server access.'
+          )}
         </InfoParagraph>
       );
       prereqs = (
         <InfoUl>
-          <li>SSH access to the server.</li>
-          <li>Root or sudo privileges to run the script.</li>
-          <li>List of OS users you want to be able to connect as.</li>
+          <li>{uiLabel('SSH access to the server.')}</li>
+          <li>{uiLabel('Root or sudo privileges to run the script.')}</li>
+          <li>
+            {uiLabel('List of OS users you want to be able to connect as.')}
+          </li>
         </InfoUl>
       );
       break;
@@ -129,14 +141,15 @@ export function getOverview({
     case DiscoverGuideId.KubernetesAwsEks:
       links = {
         accessEntries: {
-          title: 'Using access entries',
+          title: uiLabel('Using access entries'),
           href: 'https://docs.aws.amazon.com/eks/latest/userguide/setting-up-access-entries.html',
         },
       };
       overview = (
         <InfoParagraph>
-          This guide is used to set up auto-enrollment of one or more EKS
-          clusters with a script that you will run in AWS CloudShell.
+          {uiLabel(
+            'This guide is used to set up auto-enrollment of one or more EKS clusters with a script that you will run in AWS CloudShell.'
+          )}
         </InfoParagraph>
       );
       prereqs = (
@@ -144,13 +157,16 @@ export function getOverview({
           <li>{requiredAwsAccount}</li>
           <li>
             <InfoExternalTextLink href={links.accessEntries.href}>
-              Access entries
+              {uiLabel('Access entries')}
             </InfoExternalTextLink>{' '}
-            authentication mode enabled in your target EKS clusters.
+            {uiLabel(
+              'authentication mode enabled in your target EKS clusters.'
+            )}
           </li>
           <li>
-            List of Kubernetes users and groups you want Teleport users to be
-            able to authenticate as.
+            {uiLabel(
+              'List of Kubernetes users and groups you want Teleport users to be able to authenticate as.'
+            )}
           </li>
         </InfoUl>
       );
@@ -159,14 +175,19 @@ export function getOverview({
     case DiscoverGuideId.ApplicationAwsCliConsole:
       overview = (
         <InfoParagraph>
-          This guide configures your AWS OIDC policy to allow console access
-          with a script that you will run in AWS CloudShell.
+          {uiLabel(
+            'This guide configures your AWS OIDC policy to allow console access with a script that you will run in AWS CloudShell.'
+          )}
         </InfoParagraph>
       );
       prereqs = (
         <InfoUl>
           <li>{requiredAwsAccount}</li>
-          <li>List of AWS roles you want to be able to authenticate as.</li>
+          <li>
+            {uiLabel(
+              'List of AWS roles you want to be able to authenticate as.'
+            )}
+          </li>
         </InfoUl>
       );
       break;
@@ -178,41 +199,43 @@ export function getOverview({
           href: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/fleet-manager.html',
         },
         ssmAgent: {
-          title: 'SSM Agent',
+          title: uiLabel('SSM Agent'),
           href: 'https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent-status-and-restart.html',
         },
         amazonSSMManagedInstanceCore: {
-          title: 'AmazonSSMManagedInstanceCore policy',
+          title: uiLabel('AmazonSSMManagedInstanceCore policy'),
           href: 'https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonSSMManagedInstanceCore.html',
         },
       };
       overview = (
         <InfoParagraph>
-          This guide is used to enroll <i>all</i> EC2 instances controlled by{' '}
+          {uiLabel('This guide is used to enroll')} <i>{uiLabel('all')}</i>{' '}
+          {uiLabel('EC2 instances controlled by')}{' '}
           <InfoExternalTextLink href={links.systemsFleetManager.href}>
             AWS Systems/Fleet Manager
           </InfoExternalTextLink>{' '}
-          in a region.
+          {uiLabel('in a region.')}
         </InfoParagraph>
       );
       prereqs = (
         <InfoUl>
           <li>{requiredAwsAccount}</li>
           <li>
-            List of OS users you want to be able to connect as (i.e. root,
-            ubuntu, etc).
+            {uiLabel(
+              'List of OS users you want to be able to connect as (i.e. root, ubuntu, etc).'
+            )}
           </li>
           <li>
             <InfoExternalTextLink href={links.ssmAgent.href}>
-              SSM Agent
+              {uiLabel('SSM Agent')}
             </InfoExternalTextLink>{' '}
-            running in target EC2 instances, and have the{' '}
+            {uiLabel('running in target EC2 instances, and have the')}{' '}
             <InfoExternalTextLink
               href={links.amazonSSMManagedInstanceCore.href}
             >
               AmazonSSMManagedInstanceCore
             </InfoExternalTextLink>{' '}
-            policy attached to their IAM profile.
+            {uiLabel('policy attached to their IAM profile.')}
           </li>
         </InfoUl>
       );
@@ -224,31 +247,32 @@ export function getOverview({
     case DiscoverGuideId.DatabaseAwsRdsMysqlMariaDb:
       links = {
         iamAuthn: {
-          title: 'Creating database IAM users',
+          title: uiLabel('Creating database IAM users'),
           href: getRdsIamAuthnHref(resourceSpec.id),
         },
         amazonEcs: {
-          title: 'What is Amazon ECS',
+          title: uiLabel('What is Amazon ECS'),
           href: 'https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html',
         },
         howEnrollmentWorks: {
-          title: 'How AWS OIDC RDS enrollment works',
+          title: uiLabel('How AWS OIDC RDS enrollment works'),
           href: 'https://goteleport.com/docs/admin-guides/management/guides/awsoidc-integration-rds/',
         },
       };
 
       overview = (
         <InfoParagraph>
-          This{' '}
+          {uiLabel('This')}{' '}
           <InfoExternalTextLink href={links.howEnrollmentWorks.href}>
-            guide
+            {uiLabel('guide')}
           </InfoExternalTextLink>{' '}
-          is used to set up enrollment of one or more RDS databases in a region.
-          A Database Service will be deployed in{' '}
+          {uiLabel(
+            'is used to set up enrollment of one or more RDS databases in a region. A Database Service will be deployed in'
+          )}{' '}
           <InfoExternalTextLink href={links.amazonEcs.href}>
-            Amazon ECS
+            {uiLabel('Amazon ECS')}
           </InfoExternalTextLink>{' '}
-          that proxies to the databases.
+          {uiLabel('that proxies to the databases.')}
         </InfoParagraph>
       );
 
@@ -256,23 +280,26 @@ export function getOverview({
         <InfoUl>
           <li>{requiredAwsAccount}</li>
           <li>
-            Ability to create database{' '}
+            {uiLabel('Ability to create database')}{' '}
             <Mark>
               <b>
                 <InfoExternalTextLink href={links.iamAuthn.href}>
-                  IAM users
+                  {uiLabel('IAM users')}
                 </InfoExternalTextLink>
               </b>
             </Mark>{' '}
-            and connect to target databases.
+            {uiLabel('and connect to target databases.')}
           </li>
-          <li>The VPC of the RDS databases you want to enroll.</li>
+          <li>{uiLabel('The VPC of the RDS databases you want to enroll.')}</li>
           <li>
-            At least one subnet in the VPC with a route to an internet gateway.
+            {uiLabel(
+              'At least one subnet in the VPC with a route to an internet gateway.'
+            )}
           </li>
           <li>
-            Security groups that permit access to your RDS databases and allow
-            unrestricted outbound internet traffic.
+            {uiLabel(
+              'Security groups that permit access to your RDS databases and allow unrestricted outbound internet traffic.'
+            )}
           </li>
         </InfoUl>
       );
@@ -284,7 +311,7 @@ export function getOverview({
   return (
     <>
       {overview && <>{overview}</>}
-      <InfoTitle>Prerequisites</InfoTitle>
+      <InfoTitle>{uiLabel('Prerequisites')}</InfoTitle>
       {prereqs}
       {links && <ReferenceLinks links={Object.values(links)} />}
     </>
@@ -320,6 +347,6 @@ export function getDiscoverInfoGuideConfig(
   }
   return {
     guide: guide,
-    title: 'Overview',
+    title: uiLabel('Overview'),
   };
 }

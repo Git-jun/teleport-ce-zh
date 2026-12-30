@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { format, formatDistanceToNowStrict } from 'date-fns';
 import { useState } from 'react';
 import { useTheme } from 'styled-components';
@@ -85,7 +86,7 @@ export function GroupsTable({
             ? [
                 {
                   key: 'position' as const,
-                  headerText: 'Order',
+                  headerText: uiLabel('Order'),
                   isSortable: true,
                   render: (group: RolloutGroupInfo) => (
                     <Cell
@@ -104,7 +105,7 @@ export function GroupsTable({
             : []),
           {
             key: 'name',
-            headerText: 'Rollout Group',
+            headerText: uiLabel('Rollout Group'),
             isSortable: true,
             render: group => {
               const isLastWithOrphans = group.isCatchAll && orphanedCount > 0;
@@ -114,14 +115,14 @@ export function GroupsTable({
                     {group.name}
                   </Text>
                   <Text typography="body2" color="text.muted">
-                    {group.presentCount} agent instances
+                    {group.presentCount} {uiLabel('agent instances')}
                   </Text>
                   {isLastWithOrphans && (
                     <Text
                       typography="body2"
                       color="interactive.solid.alert.default"
                     >
-                      + {orphanedCount} ungrouped instances
+                      + {orphanedCount} {uiLabel('ungrouped instances')}
                     </Text>
                   )}
                 </Cell>
@@ -130,7 +131,7 @@ export function GroupsTable({
           },
           {
             key: 'state',
-            headerText: 'Status',
+            headerText: uiLabel('Status'),
             isSortable: true,
             onSort: (a, b) => getStateOrder(a.state) - getStateOrder(b.state),
             render: group => (
@@ -145,7 +146,7 @@ export function GroupsTable({
           },
           {
             key: 'upToDateCount',
-            headerText: 'Progress',
+            headerText: uiLabel('Progress'),
             isSortable: true,
             onSort: (a, b) => getProgress(a) - getProgress(b),
             render: group => {
@@ -164,17 +165,19 @@ export function GroupsTable({
                 >
                   <Flex flexDirection="column" gap={1}>
                     <Text typography="body2">
-                      {percent}% complete{' '}
+                      {percent}
+                      {uiLabel('% complete')}{' '}
                       <Text as="span" color="text.muted" typography="body2">
-                        ({group.upToDateCount} of {group.presentCount})
+                        ({group.upToDateCount} {uiLabel('of')}{' '}
+                        {group.presentCount})
                       </Text>
                     </Text>
                     <ProgressBar percent={percent} />
                     {hasAgentsDropped && (
                       <HoverTooltip
-                        tipContent={
+                        tipContent={uiLabel(
                           'This group will not automatically complete because more than 10% of the initial agents in this group are no longer connected. For the rollout to proceed, the agents must be reconnected or you can manually mark this group as done.'
-                        }
+                        )}
                         placement="top"
                       >
                         <Flex alignItems="flex-start" gap={1}>
@@ -187,7 +190,7 @@ export function GroupsTable({
                             `}
                           />
                           <Text typography="body3" color="warning.main">
-                            Action required. Hover for details.
+                            {uiLabel('Action required. Hover for details.')}
                           </Text>
                         </Flex>
                       </HoverTooltip>
@@ -199,7 +202,7 @@ export function GroupsTable({
           },
           {
             key: 'stateReason',
-            headerText: 'Status Detail',
+            headerText: uiLabel('Status Detail'),
             isSortable: true,
             render: group => {
               const reason = getReadableStateReason(group.stateReason);
@@ -239,7 +242,7 @@ export function GroupsTable({
           },
           {
             key: 'startTime',
-            headerText: 'Start Time',
+            headerText: uiLabel('Start Time'),
             isSortable: true,
             render: group => (
               <Cell>
@@ -249,7 +252,7 @@ export function GroupsTable({
                         new Date(group.startTime),
                         "MMMM d, yyyy '·' h:mm a"
                       )
-                    : 'Not started'}
+                    : uiLabel('Not started')}
                 </Text>
               </Cell>
             ),
@@ -262,7 +265,7 @@ export function GroupsTable({
 
               const button = (
                 <MenuButton
-                  buttonText="Actions"
+                  buttonText={uiLabel('Actions')}
                   buttonProps={{
                     disabled: isDisabled,
                     style: isLoading ? { cursor: 'wait' } : undefined,
@@ -276,7 +279,7 @@ export function GroupsTable({
                       group.state === 'done'
                     }
                   >
-                    Start Update
+                    {uiLabel('Start Update')}
                   </MenuItem>
                   <MenuItem
                     onClick={() => handleAction('start', group.name, true)}
@@ -286,7 +289,7 @@ export function GroupsTable({
                       group.state === 'done'
                     }
                   >
-                    Force Update
+                    {uiLabel('Force Update')}
                   </MenuItem>
                   <MenuItem
                     onClick={() => handleAction('done', group.name)}
@@ -296,7 +299,7 @@ export function GroupsTable({
                       group.state === 'unstarted'
                     }
                   >
-                    Mark as done
+                    {uiLabel('Mark as done')}
                   </MenuItem>
                   <MenuItem
                     onClick={() => handleAction('rollback', group.name)}
@@ -306,7 +309,7 @@ export function GroupsTable({
                       group.state === 'unstarted'
                     }
                   >
-                    Roll back
+                    {uiLabel('Roll back')}
                   </MenuItem>
                 </MenuButton>
               );
@@ -317,9 +320,10 @@ export function GroupsTable({
                     <HoverTooltip
                       tipContent={
                         <>
-                          You need <code>update</code> permission for{' '}
-                          <code>autoupdate_agent_rollout</code> to perform
-                          actions on rollout groups.
+                          {uiLabel('You need')} <code>update</code>{' '}
+                          {uiLabel('permission for')}{' '}
+                          <code>autoupdate_agent_rollout</code>{' '}
+                          {uiLabel('to perform actions on rollout groups.')}
                         </>
                       }
                     >
@@ -333,7 +337,7 @@ export function GroupsTable({
             },
           },
         ]}
-        emptyText="No rollout groups configured"
+        emptyText={uiLabel('No rollout groups configured')}
         initialSort={{
           key: (strategy === 'halt-on-error'
             ? 'position'

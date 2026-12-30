@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ButtonPrimary, Flex, H2, Image, Text } from 'design';
 
 import shieldCheck from 'teleport/assets/shield-check.png';
@@ -46,18 +47,19 @@ export function RegisterSuccess({
   return (
     <OnboardCard center>
       <H2 mb={3} style={{ textTransform: 'capitalize' }}>
-        {actionTxt} successful
+        {actionTxt} {uiLabel('successful')}
       </H2>
       <Flex justifyContent="center" mb={3}>
         <Image src={shieldCheck} width="200px" height="143px" />
       </Flex>
       <Text fontSize={2} color="text.slightlyMuted" mb={4}>
-        Congratulations, your {actionTxt} is completed.
-        <br />
-        Proceed to access your account.
+        {uiLabel('Congratulations, your')} {actionTxt}{' '}
+        {uiLabel('is completed.')} <br />
+        {uiLabel('Proceed to access your account.')}
       </Text>
       <ButtonPrimary width="100%" size="large" onClick={handleRedirect}>
-        Go to {isDashboard ? 'Dashboard' : 'Cluster'}
+        {uiLabel('Go to')}{' '}
+        {isDashboard ? uiLabel('Dashboard') : uiLabel('Cluster')}
       </ButtonPrimary>
     </OnboardCard>
   );

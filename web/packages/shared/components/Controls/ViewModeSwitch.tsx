@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Rows, SquaresFour } from 'design/Icon';
@@ -31,28 +32,28 @@ export const ViewModeSwitch = ({
 }) => {
   return (
     <ViewModeSwitchContainer
-      aria-label="View Mode Switch"
+      aria-label={uiLabel('View Mode Switch')}
       aria-orientation="horizontal"
       role="radiogroup"
     >
-      <HoverTooltip tipContent="Card View">
+      <HoverTooltip tipContent={uiLabel('Card View')}>
         <ViewModeSwitchButton
           className={currentViewMode === ViewMode.CARD ? 'selected' : ''}
           onClick={() => setCurrentViewMode(ViewMode.CARD)}
           role="radio"
-          aria-label="Card View"
+          aria-label={uiLabel('Card View')}
           aria-checked={currentViewMode === ViewMode.CARD}
           first
         >
           <SquaresFour size="small" color="text.main" />
         </ViewModeSwitchButton>
       </HoverTooltip>
-      <HoverTooltip tipContent="List View">
+      <HoverTooltip tipContent={uiLabel('List View')}>
         <ViewModeSwitchButton
           className={currentViewMode === ViewMode.LIST ? 'selected' : ''}
           onClick={() => setCurrentViewMode(ViewMode.LIST)}
           role="radio"
-          aria-label="List View"
+          aria-label={uiLabel('List View')}
           aria-checked={currentViewMode === ViewMode.LIST}
           last
         >

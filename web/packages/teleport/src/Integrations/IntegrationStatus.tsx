@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useParams } from 'react-router';
 
 import { AwsOidcRoutes } from 'teleport/Integrations/status/AwsOidc/AwsOidcRoutes';
@@ -35,5 +36,10 @@ export function IntegrationStatus() {
     return <AwsRaRoutes />;
   }
 
-  return <>Status for integration type {integrationType} is not supported</>;
+  return (
+    <>
+      {uiLabel('Status for integration type')} {integrationType}{' '}
+      {uiLabel('is not supported')}
+    </>
+  );
 }

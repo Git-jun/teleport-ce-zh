@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import { useCallback, useMemo } from 'react';
 import { useHistory, useLocation } from 'react-router';
@@ -152,14 +153,14 @@ export function Instances() {
   const typeOptions = [
     {
       value: 'instance' as const,
-      label: 'Instances',
+      label: uiLabel('Instances'),
       disabled: !hasInstancePermissions,
       disabledTooltip:
         'Listing instances requires permissions instance.list and instance.read.',
     },
     {
       value: 'bot_instance' as const,
-      label: 'Bot Instances',
+      label: uiLabel('Bot Instances'),
       disabled: !hasBotInstancePermissions,
       disabledTooltip:
         'Listing bot instances requires permissions bot_instance.list and bot_instance.read.',
@@ -350,12 +351,17 @@ export function Instances() {
     return (
       <FeatureBox>
         <FeatureHeader mb="0">
-          <FeatureHeaderTitle>Instance Inventory</FeatureHeaderTitle>
+          <FeatureHeaderTitle>
+            {uiLabel('Instance Inventory')}
+          </FeatureHeaderTitle>
         </FeatureHeader>
         <Alert kind="info" mt={4}>
-          You do not have permission to view the instance inventory. Missing
-          permissions: <code>instance.list</code> or <code>instance.read</code>,
-          and <code>bot_instance.list</code> or <code>bot_instance.read</code>.
+          {uiLabel(
+            'You do not have permission to view the instance inventory. Missing permissions:'
+          )}{' '}
+          <code>instance.list</code> {uiLabel('or')} <code>instance.read</code>
+          {uiLabel(', and')} <code>bot_instance.list</code> {uiLabel('or')}{' '}
+          <code>bot_instance.read</code>.
         </Alert>
       </FeatureBox>
     );
@@ -365,11 +371,14 @@ export function Instances() {
     return (
       <FeatureBox>
         <FeatureHeader mb="0">
-          <FeatureHeaderTitle>Instance Inventory</FeatureHeaderTitle>
+          <FeatureHeaderTitle>
+            {uiLabel('Instance Inventory')}
+          </FeatureHeaderTitle>
         </FeatureHeader>
         <Alert kind="info" mt={3} mb={3}>
-          The instance inventory is not yet ready to be displayed, please check
-          back in a few minutes.
+          {uiLabel(
+            'The instance inventory is not yet ready to be displayed, please check back in a few minutes.'
+          )}
         </Alert>
       </FeatureBox>
     );
@@ -378,28 +387,30 @@ export function Instances() {
   return (
     <FeatureBox>
       <FeatureHeader mb="0">
-        <FeatureHeaderTitle>Instance Inventory</FeatureHeaderTitle>
+        <FeatureHeaderTitle>{uiLabel('Instance Inventory')}</FeatureHeaderTitle>
       </FeatureHeader>
 
       <Box>
         {!hasInstancePermissions && hasBotInstancePermissions && (
           <Alert kind="info" mt={3} mb={3}>
-            You do not have permission to view instances. This list will only
-            show bot instances.
+            {uiLabel(
+              'You do not have permission to view instances. This list will only show bot instances.'
+            )}{' '}
             <br />
-            Listing instances requires permissions <code>
-              instance.list
-            </code>{' '}
-            and <code>instance.read</code>.
+            {uiLabel('Listing instances requires permissions')}{' '}
+            <code>instance.list</code> {uiLabel('and')}{' '}
+            <code>instance.read</code>.
           </Alert>
         )}
         {hasInstancePermissions && !hasBotInstancePermissions && (
           <Alert kind="info" mt={3} mb={3}>
-            You do not have permission to view bot instances. This list will
-            only show instances.
+            {uiLabel(
+              'You do not have permission to view bot instances. This list will only show instances.'
+            )}{' '}
             <br />
-            Listing bot instances requires permissions{' '}
-            <code>bot_instance.list</code> and <code>bot_instance.read</code>.
+            {uiLabel('Listing bot instances requires permissions')}{' '}
+            <code>bot_instance.list</code> {uiLabel('and')}{' '}
+            <code>bot_instance.read</code>.
           </Alert>
         )}
         <SearchPanel
@@ -417,19 +428,19 @@ export function Instances() {
               options={typeOptions}
               selected={selectedTypes}
               onChange={handleTypesChange}
-              label="Type"
-              tooltip="Filter by instance type"
+              label={uiLabel('Type')}
+              tooltip={uiLabel('Filter by instance type')}
               buffered={true}
             />
             <MultiselectMenu
               options={serviceOptions}
               selected={selectedServices}
               onChange={handleServicesChange}
-              label="Services"
+              label={uiLabel('Services')}
               tooltip={
                 onlyBotInstancesSelected
-                  ? 'You cannot filter bot instances by services'
-                  : 'Filter by services'
+                  ? uiLabel('You cannot filter bot instances by services')
+                  : uiLabel('Filter by services')
               }
               buffered={true}
               disabled={onlyBotInstancesSelected}
@@ -438,14 +449,14 @@ export function Instances() {
               options={upgraderOptions}
               selected={selectedUpgraders}
               onChange={handleUpgradersChange}
-              label="Upgrader"
-              tooltip="Filter by upgrader"
+              label={uiLabel('Upgrader')}
+              tooltip={uiLabel('Filter by upgrader')}
               buffered={true}
             />
             <VersionsFilterPanel
               currentVersion={authVersion}
               onApply={handleVersionFilterChange}
-              tooltip="Filter by version"
+              tooltip={uiLabel('Filter by version')}
               filter={versionFilter as FilterOption}
               operator={versionOperator as CustomOperator}
               value1={versionValue1}
@@ -494,34 +505,31 @@ type ServiceType =
   | 'Proxy';
 
 type UpgraderType =
-  | ''
-  | 'kube-updater'
-  | 'unit-updater'
-  | 'systemd-unit-updater';
+  '' | 'kube-updater' | 'unit-updater' | 'systemd-unit-updater';
 
 const serviceOptions: { value: ServiceType; label: string }[] = [
-  { value: 'App', label: 'Applications' },
-  { value: 'Db', label: 'Databases' },
-  { value: 'LinuxDesktop', label: 'Linux Desktops' },
-  { value: 'WindowsDesktop', label: 'Windows Desktops' },
-  { value: 'Kube', label: 'Kubernetes Clusters' },
-  { value: 'Node', label: 'SSH Servers' },
-  { value: 'Auth', label: 'Auth' },
-  { value: 'Proxy', label: 'Proxy' },
+  { value: 'App', label: uiLabel('Applications') },
+  { value: 'Db', label: uiLabel('Databases') },
+  { value: 'LinuxDesktop', label: uiLabel('Linux Desktops') },
+  { value: 'WindowsDesktop', label: uiLabel('Windows Desktops') },
+  { value: 'Kube', label: uiLabel('Kubernetes Clusters') },
+  { value: 'Node', label: uiLabel('SSH Servers') },
+  { value: 'Auth', label: uiLabel('Auth') },
+  { value: 'Proxy', label: uiLabel('Proxy') },
 ];
 
 const upgraderOptions = [
-  { value: '', label: 'None' },
-  { value: 'unit-updater', label: 'Unit Updater (legacy)' },
+  { value: '', label: uiLabel('None') },
+  { value: 'unit-updater', label: uiLabel('Unit Updater (legacy)') },
   {
     value: 'systemd-unit-updater',
-    label: 'Systemd Unit Updater',
+    label: uiLabel('Systemd Unit Updater'),
   },
   { value: 'kube-updater', label: 'Kubernetes' },
 ];
 
 const sortFields = [
-  { key: 'name', label: 'Name' },
-  { key: 'version', label: 'Version' },
-  { key: 'type', label: 'Type' },
+  { key: 'name', label: uiLabel('Name') },
+  { key: 'version', label: uiLabel('Version') },
+  { key: 'type', label: uiLabel('Type') },
 ];

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect, useMemo, useState } from 'react';
 import { useHistory, useLocation } from 'react-router';
 import styled, { useTheme } from 'styled-components';
@@ -105,8 +106,9 @@ export function Tasks() {
 
       setNotification({
         content: {
-          description:
-            'The task has been marked as resolved; it will reappear in the table if the issue persists after the next sync.',
+          description: uiLabel(
+            'The task has been marked as resolved; it will reappear in the table if the issue persists after the next sync.'
+          ),
         },
         severity: 'success',
         id: selectedTask,
@@ -154,24 +156,24 @@ export function Tasks() {
             columns={[
               {
                 key: 'taskType',
-                headerText: 'Type',
+                headerText: uiLabel('Type'),
                 render: item => (
                   <Cell>{getResourceType(item.taskType).toUpperCase()}</Cell>
                 ),
               },
               {
                 key: 'title',
-                headerText: 'Issue Details',
+                headerText: uiLabel('Issue Details'),
               },
               {
                 key: 'lastStateChange',
-                headerText: 'Timestamp (UTC)',
+                headerText: uiLabel('Timestamp (UTC)'),
                 render: item => (
                   <Cell>{new Date(item.lastStateChange).toISOString()}</Cell>
                 ),
               },
             ]}
-            emptyText={`No pending tasks`}
+            emptyText={uiLabel('No pending tasks')}
             pagination={{
               pageSize: serverSidePagination.pageSize,
               pagerPosition: 'both',

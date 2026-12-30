@@ -15,6 +15,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+import { uiLabel } from 'design/uiLabel';
 import { useMemo } from 'react';
 import { useHistory } from 'react-router';
 
@@ -55,8 +56,10 @@ export const AwsRolesAnywhereSetup = () => {
     return (
       <FeatureBox>
         <Alert kind="info" mt={4}>
-          You do not have permission to enroll integrations. Missing role
-          permissions: <code>integrations.create</code>
+          {uiLabel(
+            'You do not have permission to enroll integrations. Missing role permissions:'
+          )}{' '}
+          <code>integrations.create</code>
         </Alert>
         <EmptyState />
       </FeatureBox>
@@ -70,7 +73,7 @@ export const AwsRolesAnywhereSetup = () => {
           currentStep={(integrationLevels[subPage]?.level ?? 0) - 1}
           views={navigationViews}
           startWithIcon={{
-            title: 'AWS CLI/Console Access',
+            title: uiLabel('AWS CLI/Console Access'),
             component: <IntegrationIcon size={16} name="aws" />,
           }}
         />
@@ -98,7 +101,9 @@ export const AwsRolesAnywhereSetup = () => {
             }) => {
               return (
                 <Finished
-                  title="AWS IAM Roles Anywhere Profiles Successfully Imported"
+                  title={uiLabel(
+                    'AWS IAM Roles Anywhere Profiles Successfully Imported'
+                  )}
                   resourceText="AWS IAM Roles Anywhere Profiles will be imported soon and available in the Resources page."
                   primaryButtonText="Go To Resources"
                   primaryButtonAction={() =>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Box, Link } from 'design';
 
 import getDownloadLink from 'teleport/services/links';
@@ -35,13 +36,13 @@ export default function DownloadLinks({ isEnterprise, version }: Props) {
         target="_blank"
         mr="2"
       >
-        Linux 64-bit
+        {uiLabel('Linux 64-bit')}
       </Link>
       <Link
         href={getDownloadLink('linux32', version, isEnterprise)}
         target="_blank"
       >
-        Linux 32-bit
+        {uiLabel('Linux 32-bit')}
       </Link>
     </Box>
   );

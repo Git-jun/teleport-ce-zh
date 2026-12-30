@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   Box,
   ButtonPrimary,
@@ -94,7 +95,7 @@ export default function ConnectDialog({
       <DialogHeader mb={4}>
         <DialogTitle>
           <Flex gap={2}>
-            Connect to:
+            {uiLabel('Connect to:')}{' '}
             <Flex gap={1}>
               <ResourceIcon
                 name={getDatabaseIconName(dbProtocol)}
@@ -111,24 +112,23 @@ export default function ConnectDialog({
         {supportsInteractive && (
           <Box borderBottom={1} mb={4} pb={4}>
             <Text mb={3} bold>
-              Open Teleport-authenticated session in the browser:
+              {uiLabel('Open Teleport-authenticated session in the browser:')}
             </Text>
             <ButtonPrimary size="large" gap={2} onClick={onConnect}>
-              Connect in the browser
-              <NewTabIcon />
+              {uiLabel('Connect in the browser')} <NewTabIcon />
             </ButtonPrimary>
           </Box>
         )}
         <Box mb={4}>
           {supportsInteractive && (
             <H3 mt={1} mb={2}>
-              Or connect in the CLI using tsh:
+              {uiLabel('Or connect in the CLI using tsh:')}
             </H3>
           )}
           <Text bold as="span">
-            Step 1
+            {uiLabel('Step 1')}
           </Text>
-          {' - Log in to Teleport'}
+          {uiLabel('- Log in to Teleport')}
           <TextSelectCopy
             mt="2"
             text={generateTshLoginCommand({
@@ -141,9 +141,9 @@ export default function ConnectDialog({
         </Box>
         <Box mb={4}>
           <Text bold as="span">
-            Step 2
+            {uiLabel('Step 2')}
           </Text>
-          {' - Connect to the database'}
+          {uiLabel('- Connect to the database')}
           <TextSelectCopy
             mt="2"
             text={`tsh ${connectCommand} ${dbName} --db-user=<user>${dbNameFlag}`}
@@ -152,27 +152,27 @@ export default function ConnectDialog({
         {accessRequestId && (
           <Box mb={4}>
             <Text bold as="span">
-              Step 3 (Optional)
+              {uiLabel('Step 3 (Optional)')}
             </Text>
-            {' - When finished, drop the assumed role'}
+            {uiLabel('- When finished, drop the assumed role')}
             <TextSelectCopy mt="2" text={`tsh request drop`} />
           </Box>
         )}
         <Box>
-          {`* Note: To connect with a GUI database client, see our `}
+          {uiLabel('* Note: To connect with a GUI database client, see our')}
           <Link
             href={
               'https://goteleport.com/docs/connect-your-client/gui-clients/'
             }
             target="_blank"
           >
-            documentation
+            {uiLabel('documentation')}
           </Link>
-          {` for instructions.`}
+          {uiLabel('for instructions.')}
         </Box>
       </DialogContent>
       <DialogFooter>
-        <ButtonSecondary onClick={onClose}>Close</ButtonSecondary>
+        <ButtonSecondary onClick={onClose}>{uiLabel('Close')}</ButtonSecondary>
       </DialogFooter>
     </Dialog>
   );

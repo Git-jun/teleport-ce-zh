@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Link, Text } from 'design';
 import FieldInput from 'shared/components/FieldInput';
 import { requiredMatchingRoleNameAndRoleArn } from 'shared/components/Validation/rules';
@@ -37,23 +38,27 @@ export function RoleArnInput({
     <>
       {description || (
         <Text>
-          Once Teleport completes setting up OIDC identity provider and creating
-          a role named "{roleName}" in AWS CloudShell (step 2), go to your{' '}
+          {uiLabel(
+            'Once Teleport completes setting up OIDC identity provider and creating a role named "'
+          )}
+          {roleName}
+          {uiLabel('" in AWS CloudShell (step 2), go to your')}{' '}
           <Link
             target="_blank"
             href={`https://console.aws.amazon.com/iamv2/home#/roles/details/${roleName}`}
           >
-            IAM Role dashboard
+            {uiLabel('IAM Role dashboard')}
           </Link>{' '}
-          and copy and paste the role ARN below. Teleport will use this role to
-          identify itself to AWS.
+          {uiLabel(
+            'and copy and paste the role ARN below. Teleport will use this role to identify itself to AWS.'
+          )}
         </Text>
       )}
       <FieldInput
         mt={3}
         rule={requiredMatchingRoleNameAndRoleArn(roleName)}
         value={roleArn}
-        label="Role ARN (Amazon Resource Name)"
+        label={uiLabel('Role ARN (Amazon Resource Name)')}
         placeholder={`arn:aws:iam::123456789012:role/${roleName}`}
         width="500px"
         onChange={e => setRoleArn(e.target.value)}

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   useCallback,
   useImperativeHandle,
@@ -112,9 +113,9 @@ export function CurrentEventInfo({
           }}
           px={2}
         >
-          Skip {formatSessionRecordingDuration(event.endTime - event.startTime)}{' '}
-          of inactivity
-          <FastForward size="small" ml={2} />
+          {uiLabel('Skip')}{' '}
+          {formatSessionRecordingDuration(event.endTime - event.startTime)}{' '}
+          {uiLabel('of inactivity')} <FastForward size="small" ml={2} />
         </ButtonPrimary>
       );
     }

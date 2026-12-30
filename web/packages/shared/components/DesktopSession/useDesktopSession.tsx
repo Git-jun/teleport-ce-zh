@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   Dispatch,
   SetStateAction,
@@ -205,7 +206,7 @@ export default function useDesktopSession(
       addAlert({
         severity: 'warn',
         content: {
-          title: 'Could not share a directory',
+          title: uiLabel('Could not share a directory'),
           description: getErrorMessage(e),
         },
       });
@@ -221,7 +222,7 @@ export default function useDesktopSession(
         addAlert({
           severity: 'warn',
           content: {
-            title: 'Failed to unmount the shared directory',
+            title: uiLabel('Failed to unmount the shared directory'),
             description: getErrorMessage(e),
           },
         });

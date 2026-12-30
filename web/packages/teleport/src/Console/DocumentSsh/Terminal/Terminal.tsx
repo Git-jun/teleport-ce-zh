@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   resolveColorTokens,
   useDesignSystemContext,
@@ -94,7 +95,7 @@ export const Terminal = forwardRef<TerminalRef, TerminalProps>((props, ref) => {
         copyBlockedToastIdRef.current = toastNotifications.add({
           severity: 'warn',
           content: {
-            title: 'Copy attempt blocked',
+            title: uiLabel('Copy attempt blocked'),
             description:
               "Your role doesn't permit you to copy content from the terminal.",
             isAutoRemovable: true,

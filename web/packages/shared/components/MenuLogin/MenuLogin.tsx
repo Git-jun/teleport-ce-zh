@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { UiText } from 'shared/libs/webLocale';
 import React, {
   ChangeEvent,
@@ -68,8 +69,8 @@ export const MenuLogin = React.forwardRef<MenuLoginHandle, MenuLoginProps>(
 
     const defaultPlaceholder =
       inputType === MenuInputType.INPUT
-        ? 'Enter login name…'
-        : 'Search logins…';
+        ? uiLabel('Enter login name…')
+        : uiLabel('Search logins…');
     const placeholder = props.placeholder || defaultPlaceholder;
 
     const onOpen = () => {

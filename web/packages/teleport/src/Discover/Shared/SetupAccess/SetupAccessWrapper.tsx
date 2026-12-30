@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React from 'react';
 
 import { Box, Flex, Indicator } from 'design';
@@ -77,10 +78,12 @@ export function SetupAccessWrapper({
         <>
           <Flex my={3}>
             <Icons.Warning ml={1} mr={2} color="error.main" size="medium" />
-            <P>Encountered Error: {attempt.statusText}</P>
+            <P>
+              {uiLabel('Encountered Error:')} {attempt.statusText}
+            </P>
           </Flex>
           <ButtonBlueText ml={1} onClick={fetchUserTraits}>
-            Retry
+            {uiLabel('Retry')}
           </ButtonBlueText>
         </>
       );
@@ -139,7 +142,7 @@ export function SetupAccessWrapper({
   const ssoUserWithAutoDiscover = wantAutoDiscover && isSsoUser;
   return (
     <>
-      <Header>Set Up Access</Header>
+      <Header>{uiLabel('Set Up Access')}</Header>
       <HeaderSubtitle>{headerSubtitle}</HeaderSubtitle>
       {preContent}
       <Box mb={3}>{$content}</Box>

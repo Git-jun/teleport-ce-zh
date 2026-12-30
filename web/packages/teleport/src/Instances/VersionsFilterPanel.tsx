@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useState } from 'react';
 import styled, { useTheme } from 'styled-components';
 
@@ -37,17 +38,10 @@ import Select from 'shared/components/Select';
 import { major, parse } from 'shared/utils/semVer';
 
 export type FilterOption =
-  | 'up-to-date'
-  | 'patch'
-  | 'upgrade'
-  | 'incompatible'
-  | 'custom';
+  'up-to-date' | 'patch' | 'upgrade' | 'incompatible' | 'custom';
 
 export type CustomOperator =
-  | 'equals'
-  | 'less-than'
-  | 'greater-than'
-  | 'between';
+  'equals' | 'less-than' | 'greater-than' | 'between';
 
 interface VersionsFilterPanelProps {
   currentVersion: string;
@@ -129,10 +123,10 @@ export function VersionsFilterPanel({
   };
 
   const operatorOptions: { value: CustomOperator; label: string }[] = [
-    { value: 'equals', label: 'Equals' },
-    { value: 'less-than', label: 'Older than' },
-    { value: 'greater-than', label: 'Newer than' },
-    { value: 'between', label: 'Between' },
+    { value: 'equals', label: uiLabel('Equals') },
+    { value: 'less-than', label: uiLabel('Older than') },
+    { value: 'greater-than', label: uiLabel('Newer than') },
+    { value: 'between', label: uiLabel('Between') },
   ];
 
   const minorVersion = getMinorVersion(currentVersion);
@@ -142,16 +136,16 @@ export function VersionsFilterPanel({
     label: string;
     disabled?: boolean;
   }> = [
-    { value: 'up-to-date', label: 'Up-to-date' },
+    { value: 'up-to-date', label: uiLabel('Up-to-date') },
     {
       value: 'patch',
-      label: 'Patch available',
+      label: uiLabel('Patch available'),
       // Disable if the minor version is the same as the current version, since that makes this option redundant.
       // This can happen on the first major release version, (eg. 19.0.0).
       disabled: minorVersion === currentVersion,
     },
-    { value: 'upgrade', label: 'Upgrade available' },
-    { value: 'incompatible', label: 'Incompatible' },
+    { value: 'upgrade', label: uiLabel('Upgrade available') },
+    { value: 'incompatible', label: uiLabel('Incompatible') },
   ];
 
   return (
@@ -164,8 +158,7 @@ export function VersionsFilterPanel({
           aria-expanded={!!anchorEl}
           disabled={disabled}
         >
-          Version
-          {filter && ' (1)'}
+          {uiLabel('Version')} {filter && ' (1)'}
           <ChevronDown
             ml={2}
             size="small"
@@ -233,7 +226,7 @@ export function VersionsFilterPanel({
             </CheckIconWrapper>
             <Box flex="1">
               <Text fontWeight={300} fontSize={2} mb={2}>
-                Custom condition
+                {uiLabel('Custom condition')}
               </Text>
               <Flex
                 alignItems="center"
@@ -350,7 +343,7 @@ export function VersionsFilterPanel({
 
         <ActionButtonsContainer justifyContent="flex-start" p={3} gap={2}>
           <ButtonPrimary size="small" onClick={handleApply}>
-            Apply Filters
+            {uiLabel('Apply Filters')}
           </ButtonPrimary>
           <ButtonSecondary
             size="small"
@@ -359,7 +352,7 @@ export function VersionsFilterPanel({
             `}
             onClick={handleClose}
           >
-            Cancel
+            {uiLabel('Cancel')}
           </ButtonSecondary>
         </ActionButtonsContainer>
       </Menu>

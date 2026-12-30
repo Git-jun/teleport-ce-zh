@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import { matchPath } from 'react-router';
 import { NavLink } from 'react-router-dom';
@@ -139,7 +140,7 @@ export function RecentHistory({
   return (
     <Flex flexDirection="column" mt={3} width="100%" paddingRight={'3px'}>
       <H4 px={3} mb={1} color="text.muted" style={{ textTransform: 'none' }}>
-        Recent Pages
+        {uiLabel('Recent Pages')}
       </H4>
       {!!animatedItems.length && (
         <Flex flexDirection="column">
@@ -230,9 +231,11 @@ function AnimatedHistoryItem({
                 width: hovered ? '115px' : '100%',
               }}
             >
-              {item.title}
+              {uiLabel(item.title)}
             </Text>
-            {item.category && <P3 color="text.muted">{item.category}</P3>}
+            {item.category && (
+              <P3 color="text.muted">{uiLabel(item.category)}</P3>
+            )}
           </Flex>
         </Flex>
         {hovered && (

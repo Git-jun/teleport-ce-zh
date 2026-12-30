@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { useHistory } from 'react-router';
@@ -161,11 +162,11 @@ export function Finish(props: FlowStepProps) {
         {({ validator }) => (
           <Box flex={4}>
             <H2 mb={3} mt={3}>
-              Set Up Workflow
+              {uiLabel('Set Up Workflow')}
             </H2>
 
             <FieldSelectCreatableAsync
-              label="Select a cluster to access"
+              label={uiLabel('Select a cluster to access')}
               mt={2}
               isClearable
               isSearchable
@@ -202,29 +203,35 @@ export function Finish(props: FlowStepProps) {
                 mt={4}
                 details={
                   <>
-                    Based on the labels configured, the workflow will not have
-                    access to the selected cluster. Amend the labels, or select
-                    another cluster.
+                    {uiLabel(
+                      'Based on the labels configured, the workflow will not have access to the selected cluster. Amend the labels, or select another cluster.'
+                    )}
                   </>
                 }
               >
-                Cluster is inaccessible
+                {uiLabel('Cluster is inaccessible')}
               </Warning>
             )}
 
             <P2>
-              <strong>To complete the setup:</strong>
+              <strong>{uiLabel('To complete the setup:')}</strong>
             </P2>
             <ol>
               <li>
-                Use the Infrastructure as Code templates to create resources
+                {uiLabel(
+                  'Use the Infrastructure as Code templates to create resources'
+                )}
               </li>
-              <li>Copy the workflow template and add it to your repository</li>
-              <li>Run the workflow</li>
+              <li>
+                {uiLabel(
+                  'Copy the workflow template and add it to your repository'
+                )}
+              </li>
+              <li>{uiLabel('Run the workflow')}</li>
             </ol>
 
             <P2>
-              See the{' '}
+              {uiLabel('See the')}{' '}
               <Link
                 target="_blank"
                 href={IAC_LINK}
@@ -235,13 +242,15 @@ export function Finish(props: FlowStepProps) {
                   );
                 }}
               >
-                Infrastructure as Code
+                {uiLabel('Infrastructure as Code')}
               </Link>{' '}
-              docs for information about setting up and using IaC with Teleport.
+              {uiLabel(
+                'docs for information about setting up and using IaC with Teleport.'
+              )}
             </P2>
 
             <P2>
-              See the{' '}
+              {uiLabel('See the')}{' '}
               <Link
                 target="_blank"
                 href={TBOT_GHA_LINK}
@@ -252,17 +261,20 @@ export function Finish(props: FlowStepProps) {
                   );
                 }}
               >
-                Deploying tbot on GitHub Actions
+                {uiLabel('Deploying tbot on GitHub Actions')}
               </Link>{' '}
-              docs for information about running tbot in a GitHub Actions
-              workflow.
+              {uiLabel(
+                'docs for information about running tbot in a GitHub Actions workflow.'
+              )}
             </P2>
 
             <Flex gap={2} pt={5}>
               <ButtonPrimary onClick={() => handleClose(validator)}>
-                Close
+                {uiLabel('Close')}
               </ButtonPrimary>
-              <ButtonSecondary onClick={prevStep}>Back</ButtonSecondary>
+              <ButtonSecondary onClick={prevStep}>
+                {uiLabel('Back')}
+              </ButtonSecondary>
             </Flex>
           </Box>
         )}
@@ -271,18 +283,19 @@ export function Finish(props: FlowStepProps) {
       <Dialog open={showCloseCheck} onClose={() => setShowCloseCheck(false)}>
         <DialogHeader mb={4}>
           <DialogTitle>
-            Are you sure you would like to complete the guide?
+            {uiLabel('Are you sure you would like to complete the guide?')}
           </DialogTitle>
         </DialogHeader>
         <DialogContent mb={3} maxWidth={480}>
           <P2>
-            Once the guide is completed, you will not longer have access to the
-            Infrastructure as Code and GitHub workflow templates.
+            {uiLabel(
+              'Once the guide is completed, you will not longer have access to the Infrastructure as Code and GitHub workflow templates.'
+            )}
           </P2>
         </DialogContent>
         <Flex gap={3}>
           <ButtonWarning block size="large" onClick={handleConfirmClose}>
-            Confirm
+            {uiLabel('Confirm')}
           </ButtonWarning>
           <ButtonSecondary
             block
@@ -290,7 +303,7 @@ export function Finish(props: FlowStepProps) {
             autoFocus
             onClick={() => setShowCloseCheck(false)}
           >
-            Cancel
+            {uiLabel('Cancel')}
           </ButtonSecondary>
         </Flex>
       </Dialog>

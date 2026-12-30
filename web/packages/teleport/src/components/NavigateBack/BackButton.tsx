@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import ButtonIcon from 'design/ButtonIcon';
 import { ArrowBack } from 'design/Icon';
 
@@ -28,7 +29,7 @@ export function BackButton({ fallbackRoute }: { fallbackRoute: string }) {
     <ButtonIcon
       data-testid="back-button"
       onClick={navigateBack}
-      aria-label="Back"
+      aria-label={uiLabel('Back')}
     >
       <ArrowBack size="large" color="text.muted" />
     </ButtonIcon>

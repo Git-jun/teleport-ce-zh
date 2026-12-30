@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useQuery } from '@tanstack/react-query';
 import { type ReactNode, useState } from 'react';
 
@@ -174,7 +175,7 @@ export function SettingsTab({
     return (
       <SettingsTabContainer>
         {header}
-        <Danger>Failed to load the integration settings.</Danger>
+        <Danger>{uiLabel('Failed to load the integration settings.')}</Danger>
       </SettingsTabContainer>
     );
   }
@@ -202,9 +203,9 @@ export function SettingsTab({
               {header}
               {hasTerraformOnlyConfiguration && (
                 <Info mb={3}>
-                  This integration has a configuration which is unsupported by
-                  this form. Please update your Terraform configuration
-                  directly.
+                  {uiLabel(
+                    'This integration has a configuration which is unsupported by this form. Please update your Terraform configuration directly.'
+                  )}
                 </Info>
               )}
               <Card p={4} mb={3}>

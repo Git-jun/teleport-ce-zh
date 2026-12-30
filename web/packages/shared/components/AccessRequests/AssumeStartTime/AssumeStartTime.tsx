@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { addMonths } from 'date-fns';
 import { useState } from 'react';
 import { DayPicker } from 'react-day-picker';
@@ -135,7 +136,7 @@ export function AssumeStartTime({
     <Validation>
       <Container threeColumns={!!showResetDateTime}>
         <Box css={{ position: 'relative' }} ref={dayPickerRef}>
-          <LabelInput>Start Date</LabelInput>
+          <LabelInput>{uiLabel('Start Date')}</LabelInput>
           <CalendarPicker
             $open={showDayPicker}
             onClick={() => {
@@ -184,7 +185,7 @@ export function AssumeStartTime({
                       onClick={startImmediately}
                       textTransform="none"
                     >
-                      Immediately
+                      {uiLabel('Immediately')}
                     </ButtonSecondary>
                   </Flex>
                 }
@@ -194,7 +195,7 @@ export function AssumeStartTime({
         </Box>
         {startTime && (
           <Box>
-            <LabelInput>Start Time</LabelInput>
+            <LabelInput>{uiLabel('Start Time')}</LabelInput>
             <FieldSelect
               mb={0}
               isSearchable={true}
@@ -208,7 +209,7 @@ export function AssumeStartTime({
           <ButtonIcon
             data-testid="reset-btn"
             onClick={() => updateStartTime(null)}
-            title="Reset to requested time"
+            title={uiLabel('Reset to requested time')}
             mb={1}
           >
             <RefreshIcon size="medium" />

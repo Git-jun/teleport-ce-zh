@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
 
@@ -79,7 +80,7 @@ export function UploadForm(props: UploadFormProps) {
   return (
     <Form>
       <PathInput
-        label="Upload Destination"
+        label={uiLabel('Upload Destination')}
         value={destinationPath}
         autoFocus
         onChange={e => setDestinationPath(e.target.value)}
@@ -113,10 +114,10 @@ export function UploadForm(props: UploadFormProps) {
       >
         <NoteAdded size="extra-large" mb={2} />
         <Text typography="body2" bold>
-          Drag your files here
+          {uiLabel('Drag your files here')}
         </Text>
         <Text typography="body3">
-          or Browse your computer to start uploading
+          {uiLabel('or Browse your computer to start uploading')}
         </Text>
       </Dropzone>
     </Form>

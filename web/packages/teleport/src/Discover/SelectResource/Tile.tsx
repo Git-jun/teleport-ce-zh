@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState, type ComponentPropsWithoutRef } from 'react';
 import { Link as InternalLink } from 'react-router-dom';
 import styled from 'styled-components';
@@ -123,13 +124,13 @@ export function Tile({
   return (
     <ResourceCard
       tabIndex={0}
-      title={title}
+      title={uiLabel(title)}
       data-testid={
         wantLargeTile
           ? `large-tile-${resourceSpec.kind}-${title}`
           : `regular-tile-${resourceSpec.kind}-${title}`
       }
-      aria-label={`${pretitle} ${title}`}
+      aria-label={`${uiLabel(pretitle)} ${uiLabel(title)}`}
       onMouseEnter={() => setPinHovered(true)}
       onMouseLeave={() => setPinHovered(false)}
       {...resourceCardProps}
@@ -139,7 +140,7 @@ export function Tile({
         wantLargeTile={wantLargeTile}
       >
         {!resourceSpec.unguidedLink && resourceSpec.hasAccess && (
-          <BadgeGuided>Guided</BadgeGuided>
+          <BadgeGuided>{uiLabel('Guided')}</BadgeGuided>
         )}
         {!resourceSpec.hasAccess && (
           <ToolTipNoPermBadge>
@@ -161,17 +162,21 @@ export function Tile({
             <Box mt={wantLargeTile ? 2 : 0}>
               {resourceSpec.unguidedLink ? (
                 <Flex alignItems="center" gap={2}>
-                  <StyledText wantLargeTile={wantLargeTile}>{title}</StyledText>
+                  <StyledText wantLargeTile={wantLargeTile}>
+                    {uiLabel(title)}
+                  </StyledText>
                   {resourceSpec.hasAccess && (
                     <NewTabIcon color="text.muted" size="small" />
                   )}
                 </Flex>
               ) : (
-                <StyledText wantLargeTile={wantLargeTile}>{title}</StyledText>
+                <StyledText wantLargeTile={wantLargeTile}>
+                  {uiLabel(title)}
+                </StyledText>
               )}
               {pretitle && (
                 <Text typography="body3" color="text.slightlyMuted">
-                  {pretitle}
+                  {uiLabel(pretitle)}
                 </Text>
               )}
             </Box>

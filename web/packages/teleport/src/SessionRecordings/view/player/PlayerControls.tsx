@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   useCallback,
   useImperativeHandle,
@@ -184,7 +185,7 @@ export function PlayerControls({
     >
       {onToggleSidebar && (
         <HoverTooltip
-          tipContent="Toggle Sidebar"
+          tipContent={uiLabel('Toggle Sidebar')}
           portalRoot={containerRef.current}
         >
           <PlayerButton onClick={onToggleSidebar}>
@@ -230,7 +231,7 @@ export function PlayerControls({
 
       {onToggleTimeline && (
         <HoverTooltip
-          tipContent="Toggle Timeline"
+          tipContent={uiLabel('Toggle Timeline')}
           portalRoot={containerRef.current}
         >
           <PlayerButton onClick={onToggleTimeline}>
@@ -241,7 +242,9 @@ export function PlayerControls({
 
       {onToggleFullscreen && (
         <HoverTooltip
-          tipContent={fullscreen ? 'Exit Full Screen' : 'Full Screen'}
+          tipContent={
+            fullscreen ? uiLabel('Exit Full Screen') : uiLabel('Full Screen')
+          }
           portalRoot={containerRef.current}
         >
           <PlayerButton onClick={onToggleFullscreen}>
@@ -289,11 +292,11 @@ const AdjustedIndicator = styled(Indicator)`
 function getIconAndText(state: PlayerState) {
   switch (state) {
     case PlayerState.Playing:
-      return { icon: CirclePause, text: 'Pause' };
+      return { icon: CirclePause, text: uiLabel('Pause') };
     case PlayerState.Paused:
-      return { icon: CirclePlay, text: 'Play' };
+      return { icon: CirclePlay, text: uiLabel('Play') };
     case PlayerState.Stopped:
-      return { icon: Refresh, text: 'Replay' };
+      return { icon: Refresh, text: uiLabel('Replay') };
     case PlayerState.Loading:
       return { icon: AdjustedIndicator };
   }

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import Table, { Cell, LabelCell } from 'design/DataTable';
@@ -55,20 +56,24 @@ export function ProfilesTable({
         },
         {
           key: 'name',
-          headerText: 'Profile Name',
+          headerText: uiLabel('Profile Name'),
         },
         {
           key: 'tags',
-          headerText: 'Tags',
+          headerText: uiLabel('Tags'),
           render: row => <LabelCell data={row.tags} />,
         },
         {
           key: 'roles',
-          headerText: 'IAM Roles',
+          headerText: uiLabel('IAM Roles'),
           render: row => <Cell>{row?.roles?.join(', ')}</Cell>,
         },
       ]}
-      emptyText={fetchStatus === 'loading' ? 'Refreshing' : 'No Profiles Found'}
+      emptyText={
+        fetchStatus === 'loading'
+          ? uiLabel('Refreshing')
+          : uiLabel('No Profiles Found')
+      }
       pagination={{ pageSize: 20, CustomTable }}
       fetching={{
         fetchStatus,
@@ -102,8 +107,9 @@ function CustomTable<T>({
         <Flex gap={1}>
           <Icons.Info color="text.muted" />
           <P2 color="text.muted">
-            New and matching AWS Roles Anywhere Profiles created in the AWS
-            Console will be automatically synced with Teleport.
+            {uiLabel(
+              'New and matching AWS Roles Anywhere Profiles created in the AWS Console will be automatically synced with Teleport.'
+            )}
           </P2>
         </Flex>
         <Flex>

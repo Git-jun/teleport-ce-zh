@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { isBefore } from 'date-fns';
 import { useCallback, useEffect, useState } from 'react';
 import styled from 'styled-components';
@@ -153,7 +154,7 @@ export function Notifications({ iconSize = 24 }: { iconSize?: number }) {
       data-testid="tb-notifications"
       className={IGNORE_CLICK_CLASSNAME}
     >
-      <HoverTooltip placement="bottom" tipContent="Notifications">
+      <HoverTooltip placement="bottom" tipContent={uiLabel('Notifications')}>
         <ButtonIconContainer
           onClick={onIconClick}
           onKeyUp={e => (e.key === 'Enter' || e.key === ' ') && onIconClick()}
@@ -161,7 +162,7 @@ export function Notifications({ iconSize = 24 }: { iconSize?: number }) {
           open={open}
           role="button"
           tabIndex={0}
-          aria-label="Notifications"
+          aria-label={uiLabel('Notifications')}
           aria-haspopup="menu"
           aria-controls={NOTIFICATION_DROPDOWN_ID}
           aria-expanded={open}
@@ -193,7 +194,9 @@ export function Notifications({ iconSize = 24 }: { iconSize?: number }) {
         <Header view={view} setView={setView} />
         {attempt.status === 'failed' && (
           <Box px={3}>
-            <Alert>Could not load notifications: {attempt.statusText}</Alert>
+            <Alert>
+              {uiLabel('Could not load notifications:')} {attempt.statusText}
+            </Alert>
           </Box>
         )}
         {attempt.status === 'success' && notifications.length === 0 && (
@@ -255,16 +258,16 @@ function Header({
           margin-bottom: ${p => p.theme.space[3]}px;
         `}
       >
-        <Text typography="dropdownTitle">Notifications</Text>
+        <Text typography="dropdownTitle">{uiLabel('Notifications')}</Text>
         <Flex gap={2}>
           <ViewButton selected={view === 'All'} onClick={() => setView('All')}>
-            All
+            {uiLabel('All')}
           </ViewButton>
           <ViewButton
             selected={view === 'Unread'}
             onClick={() => setView('Unread')}
           >
-            Unread
+            {uiLabel('Unread')}
           </ViewButton>
         </Flex>
       </Flex>
@@ -297,7 +300,7 @@ function EmptyState() {
         <BellRinging size={40} />
       </Flex>
       <Text mt={4} typography="h2" textAlign="center">
-        You currently have no notifications.
+        {uiLabel('You currently have no notifications.')}
       </Text>
     </Flex>
   );

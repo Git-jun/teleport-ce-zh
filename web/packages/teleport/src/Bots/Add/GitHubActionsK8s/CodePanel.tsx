@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import { ButtonSecondary } from 'design/Button';
@@ -92,17 +93,18 @@ export function CodePanel(props: {
         })}
       >
         <DialogHeader mb={4}>
-          <DialogTitle>Incomplete templates</DialogTitle>
+          <DialogTitle>{uiLabel('Incomplete templates')}</DialogTitle>
         </DialogHeader>
         <DialogContent mb={4}>
           <Text>
-            The code templates may not be complete yet. Continue to the end of
-            the guide to ensure you&apos;ve added all the required details.
+            {uiLabel(
+              "The code templates may not be complete yet. Continue to the end of the guide to ensure you've added all the required details."
+            )}
           </Text>
         </DialogContent>
         <DialogFooter>
           <ButtonSecondary onClick={() => setShowCopyDialog(false)}>
-            Ok
+            {uiLabel('Ok')}
           </ButtonSecondary>
         </DialogFooter>
       </Dialog>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useWebText } from 'shared/libs/webLocale';
 import React, {
   Children,
@@ -93,11 +94,11 @@ export const PINNING_NOT_SUPPORTED_MESSAGE =
 
 const tabs: { label: string; value: DefaultTab }[] = [
   {
-    label: 'All Resources',
+    label: uiLabel('All Resources'),
     value: DefaultTab.ALL,
   },
   {
-    label: 'Pinned Resources',
+    label: uiLabel('Pinned Resources'),
     value: DefaultTab.PINNED,
   },
 ];
@@ -579,7 +580,9 @@ export function UnifiedResources(props: UnifiedResourcesProps) {
 
   if (resourcesFetchAttempt.status === 'failed' && resources.length > 0) {
     footerElement = (
-      <ButtonSecondary onClick={onRetryClicked}>Load more</ButtonSecondary>
+      <ButtonSecondary onClick={onRetryClicked}>
+        {uiLabel('Load more')}
+      </ButtonSecondary>
     );
   }
 
@@ -600,7 +603,7 @@ export function UnifiedResources(props: UnifiedResourcesProps) {
             }
             details={resourcesFetchAttempt.statusText}
           >
-            Could not fetch resources
+            {uiLabel('Could not fetch resources')}
           </Danger>
         )}
         {getPinnedResourcesAttempt.status === 'error' && (
@@ -609,7 +612,7 @@ export function UnifiedResources(props: UnifiedResourcesProps) {
             bg="levels.sunken"
             details={getPinnedResourcesAttempt.statusText}
           >
-            Could not fetch pinned resources
+            {uiLabel('Could not fetch pinned resources')}
           </Danger>
         )}
         {updatePinnedResourcesAttempt.status === 'error' && (
@@ -618,7 +621,7 @@ export function UnifiedResources(props: UnifiedResourcesProps) {
             bg="levels.sunken"
             details={updatePinnedResourcesAttempt.statusText}
           >
-            Could not update pinned resources
+            {uiLabel('Could not update pinned resources')}
           </Danger>
         )}
         {unifiedResourcePreferencesAttempt?.status === 'error' && (
@@ -627,7 +630,7 @@ export function UnifiedResources(props: UnifiedResourcesProps) {
             bg="levels.sunken"
             details={unifiedResourcePreferencesAttempt.statusText}
           >
-            Could not fetch unified view preferences
+            {uiLabel('Could not fetch unified view preferences')}
           </Danger>
         )}
       </ErrorsContainer>
@@ -838,7 +841,9 @@ export function generateUnifiedResourceKey(
 function NoPinned() {
   return (
     <Box p={8} mt={3} mx="auto" textAlign="center">
-      <Text typography="h1">You have not pinned any resources</Text>
+      <Text typography="h1">
+        {uiLabel('You have not pinned any resources')}
+      </Text>
     </Box>
   );
 }
@@ -870,7 +875,8 @@ function NoResults({
           <>{customText}</>
         ) : (
           <>
-            No {isPinnedTab ? 'pinned ' : ''}resources were found for&nbsp;
+            {uiLabel('No')} {isPinnedTab ? uiLabel('pinned') : ''}
+            {uiLabel('resources were found for')}{' '}
             <Text
               as="span"
               bold

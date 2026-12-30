@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { components } from 'react-select';
 import styled from 'styled-components';
@@ -141,7 +142,7 @@ export default function SelectFilters({
           mb={2}
         >
           <Add size="small" mr={1} />
-          Add Filters
+          {uiLabel('Add Filters')}
         </AddButton>
         {showSelector && (
           <Box
@@ -155,7 +156,7 @@ export default function SelectFilters({
             <StyledSelect>
               <Select
                 autoFocus
-                placeholder="Search..."
+                placeholder={uiLabel('Search...')}
                 inputValue={search}
                 value={selectedOptions}
                 options={pagedState.data}
@@ -218,14 +219,15 @@ const ControlComponent = props => {
           disabled={appliedFilters.length === 0 && selectedOptions.length === 0}
           width="90px"
         >
-          Apply{numFilters}
+          {uiLabel('Apply')}
+          {numFilters}
         </ActionButton>
         <ActionButton
           px={2}
           onClick={clearOptions}
           disabled={selectedOptions.length === 0}
         >
-          Clear
+          {uiLabel('Clear')}
         </ActionButton>
       </Box>
     </Flex>

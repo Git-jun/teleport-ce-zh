@@ -15,6 +15,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+import { uiLabel } from 'design/uiLabel';
 import { JSX } from 'react';
 import { useHistory } from 'react-router';
 import { Link as InternalLink } from 'react-router-dom';
@@ -74,7 +75,11 @@ export function AwsOidcTitle({
     <Flex mt={3} justifyContent="space-between" alignItems="center">
       <Flex alignItems="center" data-testid="aws-oidc-title">
         <HoverTooltip placement="bottom" tipContent={content.helper}>
-          <ButtonIcon as={InternalLink} to={content.to} aria-label="back">
+          <ButtonIcon
+            as={InternalLink}
+            to={content.to}
+            aria-label={uiLabel('back')}
+          >
             <ArrowLeft size="medium" />
           </ButtonIcon>
         </HoverTooltip>
@@ -87,7 +92,7 @@ export function AwsOidcTitle({
           </Flex>
           {integration.spec && (
             <Flex gap={1}>
-              Role ARN:{' '}
+              {uiLabel('Role ARN:')}{' '}
               <Link
                 target="_blank"
                 href={`https://console.aws.amazon.com/iamv2/home#/roles/details/${roleArnResourceName}`}
@@ -108,10 +113,10 @@ export function AwsOidcTitle({
         {!resource && !tasks && (
           <MenuButton icon={<Icons.Cog size="small" />}>
             <MenuItem onClick={() => integrationOps.onEdit(integration)}>
-              Edit...
+              {uiLabel('Edit...')}
             </MenuItem>
             <MenuItem onClick={() => integrationOps.onRemove(integration)}>
-              Delete...
+              {uiLabel('Delete...')}
             </MenuItem>
           </MenuButton>
         )}

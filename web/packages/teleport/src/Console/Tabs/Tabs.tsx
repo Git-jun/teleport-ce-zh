@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Box, ButtonIcon } from 'design';
@@ -82,7 +83,7 @@ function Tabs(props: Props & { parties: stores.Parties }) {
           ml="2"
           size={0}
           disabled={disableNew}
-          title="New Tab"
+          title={uiLabel('New Tab')}
           onClick={onNew}
         >
           <Icons.Add size="small" />

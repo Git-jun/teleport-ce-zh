@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ReactNode } from 'react';
 import { Link as InternalLink } from 'react-router-dom';
 import styled from 'styled-components';
@@ -71,7 +72,7 @@ export function IntegrationTileWithSpec({
 
   const isComingSoon = spec.kind === IntegrationKind.GoogleCloud;
   if (isComingSoon) {
-    Badge = <BadgeGuided>Coming Soon</BadgeGuided>;
+    Badge = <BadgeGuided>{uiLabel('Coming Soon')}</BadgeGuided>;
     hasAccess = false;
   }
 
@@ -83,7 +84,7 @@ export function IntegrationTileWithSpec({
 
   return (
     <Tile
-      title={spec.name}
+      title={uiLabel(spec.name)}
       hasAccess={hasAccess}
       link={link}
       tags={spec.tags}
@@ -155,7 +156,7 @@ export function Tile({
     >
       {Badge ||
         (link && !link.external ? (
-          <BadgeGuided>Guided</BadgeGuided>
+          <BadgeGuided>{uiLabel('Guided')}</BadgeGuided>
         ) : (
           <BadgeSelfHosted>
             Self-Hosted

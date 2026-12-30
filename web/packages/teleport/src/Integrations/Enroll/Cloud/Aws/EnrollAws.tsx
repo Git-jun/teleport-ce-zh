@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useMemo, useState } from 'react';
 import { Link as InternalLink } from 'react-router-dom';
 
@@ -135,11 +136,12 @@ export function EnrollAws() {
                     alignItems="center"
                     mb={1}
                   >
-                    <Header>Connect Amazon Web Services</Header>
+                    <Header>{uiLabel('Connect Amazon Web Services')}</Header>
                   </Flex>
                   <Subtitle1 mb={3}>
-                    Connect your AWS account to automatically discover and
-                    enroll resources in your Teleport Cluster.
+                    {uiLabel(
+                      'Connect your AWS account to automatically discover and enroll resources in your Teleport Cluster.'
+                    )}
                   </Subtitle1>
                 </Box>
               </Flex>
@@ -194,7 +196,7 @@ export function EnrollAws() {
                   as={InternalLink}
                   to={cfg.getIntegrationEnrollRoute(null)}
                 >
-                  Back
+                  {uiLabel('Back')}
                 </ButtonSecondary>
               </Box>
             </Box>
@@ -229,10 +231,12 @@ export function IntegrationSection({
     <>
       <Flex alignItems="center" fontSize={4} fontWeight="medium" mb={1}>
         <CircleNumber>1</CircleNumber>
-        Integration Details
+        {uiLabel('Integration Details')}
       </Flex>
       <Text ml={4} mb={3}>
-        Provide a name to identify this AWS integration in Teleport.
+        {uiLabel(
+          'Provide a name to identify this AWS integration in Teleport.'
+        )}
       </Text>
       <FieldInput
         ml={4}
@@ -240,7 +244,7 @@ export function IntegrationSection({
         rule={requiredIntegrationName}
         value={integrationName}
         required={true}
-        label="Integration name"
+        label={uiLabel('Integration name')}
         placeholder="my-aws-integration"
         maxWidth={360}
         disabled={disabled}
@@ -280,18 +284,19 @@ export function ScopeSection({
     <>
       <Flex alignItems="center" fontSize={4} fontWeight="medium" mb={1}>
         <CircleNumber>2</CircleNumber>
-        Scope
+        {uiLabel('Scope')}
       </Flex>
       <Text ml={4} mb={3}>
-        Discover resources in a single AWS account or across multiple accounts
-        using AWS Organizations.
+        {uiLabel(
+          'Discover resources in a single AWS account or across multiple accounts using AWS Organizations.'
+        )}
       </Text>
       <Box ml={4} mb={3}>
         <RadioGroup
           name="awsScope"
           options={[
-            { value: 'account', label: 'Single Account' },
-            { value: 'organization', label: 'Organization' },
+            { value: 'account', label: uiLabel('Single Account') },
+            { value: 'organization', label: uiLabel('Organization') },
           ]}
           value={scope}
           size="small"
@@ -302,13 +307,14 @@ export function ScopeSection({
         <>
           <Box ml={4} mb={3} maxWidth={432}>
             <FieldMultiInput
-              label="Include Organizational Units"
+              label={uiLabel('Include Organizational Units')}
               required
               tooltipContent={
                 <>
-                  Use <MarkInverse>*</MarkInverse> or the root organizational
-                  unit <MarkInverse>r-&#60;ID&#62;</MarkInverse> to include
-                  every account in the organization.
+                  {uiLabel('Use')} <MarkInverse>*</MarkInverse>{' '}
+                  {uiLabel('or the root organizational unit')}{' '}
+                  <MarkInverse>r-&#60;ID&#62;</MarkInverse>{' '}
+                  {uiLabel('to include every account in the organization.')}
                 </>
               }
               value={orgUnits.include}
@@ -327,8 +333,10 @@ export function ScopeSection({
           </Box>
           <Box ml={4} mb={3} maxWidth={432}>
             <FieldMultiInput
-              label="Exclude Organizational Units"
-              tooltipContent="Accounts under an excluded organizational unit will be ignored."
+              label={uiLabel('Exclude Organizational Units')}
+              tooltipContent={uiLabel(
+                'Accounts under an excluded organizational unit will be ignored.'
+              )}
               value={orgUnits.exclude}
               placeholder="ou-abcd-xyz12345"
               onChange={exclude => onOrgUnitsChange({ ...orgUnits, exclude })}

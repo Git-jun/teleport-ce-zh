@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ReactNode } from 'react';
 import styled from 'styled-components';
 
@@ -40,31 +41,31 @@ export default function SessionList(props: Props) {
       columns={[
         {
           key: 'kind',
-          headerText: 'Type',
+          headerText: uiLabel('Type'),
           isSortable: true,
           render: ({ kind }) => renderIconCell(kind),
         },
         {
           key: 'resourceName',
-          headerText: 'Name',
+          headerText: uiLabel('Name'),
           isSortable: true,
         },
         {
           key: 'sid',
-          headerText: 'Session ID',
+          headerText: uiLabel('Session ID'),
         },
         {
           altKey: 'users',
-          headerText: 'Users',
+          headerText: uiLabel('Users'),
           render: renderUsersCell,
         },
         {
           key: 'command',
-          headerText: 'Command',
+          headerText: uiLabel('Command'),
         },
         {
           key: 'durationText',
-          headerText: 'Duration',
+          headerText: uiLabel('Duration'),
           isSortable: true,
           onSort: (a, b) => b.created.getTime() - a.created.getTime(),
         },
@@ -78,7 +79,7 @@ export default function SessionList(props: Props) {
             }),
         },
       ]}
-      emptyText="No Active Sessions Found"
+      emptyText={uiLabel('No Active Sessions Found')}
       pagination={{ pageSize }}
       customSearchMatchers={[participantMatcher]}
       isSearchable

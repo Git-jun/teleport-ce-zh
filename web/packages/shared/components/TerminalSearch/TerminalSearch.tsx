@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { resolveThemeToColors } from '@gravitational/design-system';
 import { SearchAddon } from '@xterm/addon-search';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -152,19 +153,19 @@ export const TerminalSearch = ({
       <Flex gap={1}>
         <SearchButtonIcon
           disabled={!hasResults}
-          title="Search previous"
+          title={uiLabel('Search previous')}
           onClick={searchPrevious}
         >
           <ChevronUp size="medium" />
         </SearchButtonIcon>
         <SearchButtonIcon
           disabled={!hasResults}
-          title="Search next"
+          title={uiLabel('Search next')}
           onClick={searchNext}
         >
           <ChevronDown size="medium" />
         </SearchButtonIcon>
-        <SearchButtonIcon title="Close search" onClick={onEscape}>
+        <SearchButtonIcon title={uiLabel('Close search')} onClick={onEscape}>
           <Cross size="medium" />
         </SearchButtonIcon>
       </Flex>

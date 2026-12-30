@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { UiText } from 'shared/libs/webLocale';
 import { useRef, useState } from 'react';
 import styled, { useTheme } from 'styled-components';
@@ -157,7 +158,7 @@ export function UserMenuNav({
         }
         tabIndex={0}
         role="button"
-        aria-label="User Menu"
+        aria-label={uiLabel('User Menu')}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={USER_MENU_DROPDOWN_ID}
@@ -205,7 +206,11 @@ export function UserMenuNav({
               <DropdownItemIcon>
                 {currentTheme === Theme.DARK ? <Sun /> : <Moon />}
               </DropdownItemIcon>
-              Switch to {currentTheme === Theme.DARK ? 'Light' : 'Dark'} Theme
+              {uiLabel(
+                currentTheme === Theme.DARK
+                  ? 'Switch to Light Theme'
+                  : 'Switch to Dark Theme'
+              )}{' '}
             </DropdownItemButton>
           </DropdownItem>
         )}

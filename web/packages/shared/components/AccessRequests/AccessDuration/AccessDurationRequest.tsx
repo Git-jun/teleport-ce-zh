@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Flex, LabelInput, Text } from 'design';
 import { IconTooltip } from 'design/Tooltip';
 import Select, { Option } from 'shared/components/Select';
@@ -32,11 +33,11 @@ export function AccessDurationRequest({
   return (
     <LabelInput color="text.slightlyMuted">
       <Flex alignItems="center" mb={1}>
-        <Text mr={1}>Access Duration</Text>
+        <Text mr={1}>{uiLabel('Access Duration')}</Text>
         <IconTooltip>
-          How long you would be given elevated privileges. Note that the time it
-          takes to approve this request will be subtracted from the duration you
-          requested.
+          {uiLabel(
+            'How long you would be given elevated privileges. Note that the time it takes to approve this request will be subtracted from the duration you requested.'
+          )}
         </IconTooltip>
       </Flex>
       <Select

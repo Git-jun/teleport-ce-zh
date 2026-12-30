@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { History } from 'history';
 import React, { Suspense, useEffect } from 'react';
@@ -132,7 +133,7 @@ const Teleport: React.FC<Props> = props => {
 function publicOSSRoutes() {
   return [
     <Route
-      title="Login"
+      title={uiLabel('Login')}
       path={cfg.routes.login}
       component={Login}
       key="login"
@@ -145,49 +146,49 @@ export function getSharedPublicRoutes() {
   return [
     <Route
       key="login-failed"
-      title="Login Failed"
+      title={uiLabel('Login Failed')}
       path={cfg.routes.loginError}
       component={LoginFailed}
     />,
     <Route
       key="login-failed-legacy"
-      title="Login Failed"
+      title={uiLabel('Login Failed')}
       path={cfg.routes.loginErrorLegacy}
       component={LoginFailed}
     />,
     <Route
       key="success"
-      title="Success"
+      title={uiLabel('Success')}
       path={cfg.routes.loginSuccess}
       component={LoginSuccess}
     />,
     <Route
       key="terminal"
-      title="Finish Login in Terminal"
+      title={uiLabel('Finish Login in Terminal')}
       path={cfg.routes.loginTerminalRedirect}
       component={LoginTerminalRedirect}
     />,
     <Route
       key="autoclose"
-      title="Working on SSO login"
+      title={uiLabel('Working on SSO login')}
       path={cfg.routes.loginClose}
       component={LoginClose}
     />,
     <Route
       key="invite"
-      title="Invite"
+      title={uiLabel('Invite')}
       path={cfg.routes.userInvite}
       render={() => <Welcome NewCredentials={NewCredentials} />}
     />,
     <Route
       key="password-reset"
-      title="Password Reset"
+      title={uiLabel('Password Reset')}
       path={cfg.routes.userReset}
       render={() => <Welcome NewCredentials={NewCredentials} />}
     />,
     <Route
       key="saml-slo-failed"
-      title="SAML Single Logout Failed"
+      title={uiLabel('SAML Single Logout Failed')}
       path={cfg.routes.samlSloFailed}
       component={SingleLogoutFailed}
     />,
@@ -236,7 +237,7 @@ export function getSharedPrivateRoutes() {
     />,
     <Route
       key="githubIntegrationCallback"
-      title="GitHub Integration"
+      title={uiLabel('GitHub Integration')}
       path={cfg.routes.githubIntegrationCallback}
       component={GitHubIntegrationCallback}
     />,

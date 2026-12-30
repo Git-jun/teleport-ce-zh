@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
@@ -85,10 +86,11 @@ export const EmptyList = ({
   return (
     <Box mt={4} data-testid="devices-empty-state">
       <Box mb={3}>
-        <H1 mb={3}>What are Trusted Devices?</H1>
+        <H1 mb={3}>{uiLabel('What are Trusted Devices?')}</H1>
         <Text css={{ maxWidth }}>
-          Device Trust reduces the attack surface by enforcing that only
-          trusted, registered devices can access your Teleport cluster.
+          {uiLabel(
+            'Device Trust reduces the attack surface by enforcing that only trusted, registered devices can access your Teleport cluster.'
+          )}
         </Text>
       </Box>
       <FeatureContainer py={2} pr={2}>
@@ -98,35 +100,49 @@ export const EmptyList = ({
             active={currIndex === 0}
             isSliding={!!intervalId}
             onClick={() => handleOnClick(0)}
-            title="Guarantee the provenance of the machines accessing your infrastructure."
-            description="Teleport uses security devices - TPMs on Windows and Linux and secure enclaves on Macs to give every device a cryptographic identity."
+            title={uiLabel(
+              'Guarantee the provenance of the machines accessing your infrastructure.'
+            )}
+            description={uiLabel(
+              'Teleport uses security devices - TPMs on Windows and Linux and secure enclaves on Macs to give every device a cryptographic identity.'
+            )}
           />
           <DetailsTab
             active={currIndex === 1}
             isSliding={!!intervalId}
             onClick={() => handleOnClick(1)}
-            title="Reduce the attack surface from the entire internet to a limited fleet of clients."
-            description="Make sure that only registered, cryptographically verified, and trusted devices can access your infrastructure."
+            title={uiLabel(
+              'Reduce the attack surface from the entire internet to a limited fleet of clients.'
+            )}
+            description={uiLabel(
+              'Make sure that only registered, cryptographically verified, and trusted devices can access your infrastructure.'
+            )}
           />
           <DetailsTab
             active={currIndex === 2}
             isSliding={!!intervalId}
             onClick={() => handleOnClick(2)}
-            title="Tie audit events to the user AND machine accessing the system."
-            description="Device Trust maps the device identity to every audit log event, so you always know which device was used for each action."
+            title={uiLabel(
+              'Tie audit events to the user AND machine accessing the system.'
+            )}
+            description={uiLabel(
+              'Device Trust maps the device identity to every audit log event, so you always know which device was used for each action.'
+            )}
           />
           <DetailsTab
             active={currIndex === 3}
             isSliding={!!intervalId}
             onClick={() => handleOnClick(3)}
-            title="Integrates with your MDM"
-            description="Auto-enroll and sync device registry from Jamf&nbsp;Pro or&nbsp;Microsoft&nbsp;Intune."
+            title={uiLabel('Integrates with your MDM')}
+            description={uiLabel(
+              'Auto-enroll and sync device registry from Jamf Pro or Microsoft Intune.'
+            )}
           />
         </Box>
         <Box>
           {currIndex === 0 && (
             <PreviewBox>
-              <H2 mb={2}>Trusted Devices</H2>
+              <H2 mb={2}>{uiLabel('Trusted Devices')}</H2>
               <List />
             </PreviewBox>
           )}
@@ -137,7 +153,7 @@ export const EmptyList = ({
           )}
           {currIndex === 2 && (
             <PreviewBox>
-              <H2 mb={2}>Audit Log</H2>
+              <H2 mb={2}>{uiLabel('Audit Log')}</H2>
               <AuditList />
             </PreviewBox>
           )}
@@ -201,7 +217,7 @@ export const EmptyList = ({
                 width="280px"
                 size="large"
               >
-                Get Started with an MDM
+                {uiLabel('Get Started with an MDM')}
               </ButtonPrimary>
 
               <ButtonSecondary
@@ -211,7 +227,7 @@ export const EmptyList = ({
                 width="280px"
                 size="large"
               >
-                See More Options in Our Docs
+                {uiLabel('See More Options in Our Docs')}
               </ButtonSecondary>
             </>
           ) : (
@@ -220,7 +236,7 @@ export const EmptyList = ({
               width="500px"
               event={CtaEvent.CTA_TRUSTED_DEVICES}
             >
-              Unlock Trusted Devices With Teleport Enterprise
+              {uiLabel('Unlock Trusted Devices With Teleport Enterprise')}
             </ButtonLockedFeature>
           )}
         </Flex>
@@ -333,23 +349,23 @@ const AuditList = () => {
       columns={[
         {
           key: 'codeDesc',
-          headerText: 'Type',
+          headerText: uiLabel('Type'),
           isSortable: true,
           render: ev => renderTypeCell(ev),
         },
         {
           key: 'message',
-          headerText: 'Description',
+          headerText: uiLabel('Description'),
           render: renderDescCell,
         },
         {
           key: 'time',
-          headerText: 'Created (UTC)',
+          headerText: uiLabel('Created (UTC)'),
           isSortable: true,
           render: renderTimeCell,
         },
       ]}
-      emptyText={'No Events Found'}
+      emptyText={uiLabel('No Events Found')}
     />
   );
 };
@@ -357,7 +373,7 @@ const AuditList = () => {
 const FadedTable = ({ children }) => {
   return (
     <PreviewBox>
-      <H2 mb={2}>Trusted Devices</H2>
+      <H2 mb={2}>{uiLabel('Trusted Devices')}</H2>
       <List />
       <Flex
         css={`
@@ -420,8 +436,8 @@ const AccessDeniedCard = () => {
           <Cross size="medium" color="text.primaryInverse" />
         </Flex>
       </Flex>
-      <H3 mt={3}>Access Denied</H3>
-      <Text>This device is not registered for access.</Text>
+      <H3 mt={3}>{uiLabel('Access Denied')}</H3>
+      <Text>{uiLabel('This device is not registered for access.')}</Text>
     </Flex>
   );
 };

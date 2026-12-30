@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { format } from 'date-fns/format';
 import { formatDistanceToNowStrict } from 'date-fns/formatDistanceToNowStrict';
 import { parseISO } from 'date-fns/parseISO';
@@ -131,7 +132,7 @@ export function Instance(props: {
           </Flex>
         </BottomRow>
       ) : (
-        <EmptyText>No heartbeat data</EmptyText>
+        <EmptyText>{uiLabel('No heartbeat data')}</EmptyText>
       )}
     </Container>
   );

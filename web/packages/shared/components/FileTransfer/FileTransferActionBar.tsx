@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ButtonIcon, Flex, Text } from 'design';
 import * as Icons from 'design/Icon';
 import { HoverTooltip } from 'design/Tooltip';
@@ -42,11 +43,11 @@ export function FileTransferActionBar({
       tipContent={
         !hasAccess ? (
           <Text>
-            You are missing the{' '}
+            {uiLabel('You are missing the')}{' '}
             <Text bold as="span">
               ssh_file_copy
             </Text>{' '}
-            role option.
+            {uiLabel('role option.')}
           </Text>
         ) : null
       }
@@ -55,7 +56,7 @@ export function FileTransferActionBar({
         <ButtonIcon
           disabled={areFileTransferButtonsDisabled}
           size={0}
-          title="Download files"
+          title={uiLabel('Download files')}
           onClick={fileTransferContext.openDownloadDialog}
         >
           <Icons.Download size={16} />
@@ -63,7 +64,7 @@ export function FileTransferActionBar({
         <ButtonIcon
           disabled={areFileTransferButtonsDisabled}
           size={0}
-          title="Upload files"
+          title={uiLabel('Upload files')}
           onClick={fileTransferContext.openUploadDialog}
         >
           <Icons.Upload size={16} />

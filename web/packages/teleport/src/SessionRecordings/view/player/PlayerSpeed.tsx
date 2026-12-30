@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
 
@@ -86,7 +87,10 @@ export function PlayerSpeed({
 
   return (
     <>
-      <HoverTooltip tipContent="Playback Speed" portalRoot={portalRoot}>
+      <HoverTooltip
+        tipContent={uiLabel('Playback Speed')}
+        portalRoot={portalRoot}
+      >
         <SpeedButton
           onClick={() => {
             setIsOpen(true);

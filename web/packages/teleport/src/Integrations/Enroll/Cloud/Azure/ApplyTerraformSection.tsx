@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import {
@@ -67,20 +68,23 @@ export function ApplyTerraformSection({
     <>
       <Flex alignItems="center" fontSize={4} fontWeight="medium" mb={2}>
         <CircleNumber>4</CircleNumber>
-        Apply Terraform
+        {uiLabel('Apply Terraform')}
       </Flex>
 
       <Box ml={4}>
         <Flex flexDirection="column" mb={3}>
           <Box mt={1} mb={4}>
             <H3>
-              1. Add the configuration generated on the right to your Terraform
-              project.
+              {uiLabel(
+                '1. Add the configuration generated on the right to your Terraform project.'
+              )}
             </H3>
             <P3 color="text.slightlyMuted">
-              If your project already configures the Azure or Teleport
-              providers, skip the <Mark>terraform</Mark> and{' '}
-              <Mark>provider</Mark> blocks.
+              {uiLabel(
+                'If your project already configures the Azure or Teleport providers, skip the'
+              )}{' '}
+              <Mark>terraform</Mark> {uiLabel('and')} <Mark>provider</Mark>{' '}
+              {uiLabel('blocks.')}
             </P3>
             <Box mt={2}>
               <TerraformCopyButton
@@ -95,22 +99,24 @@ export function ApplyTerraformSection({
               />
               {validator.state.validating && !validator.state.valid && (
                 <Text color="error.main" mt={2} typography="body3">
-                  Please complete the required fields
+                  {uiLabel('Please complete the required fields')}
                 </Text>
               )}
             </Box>
           </Box>
           <Box mb={4}>
-            <H3>2. Set up Azure and Teleport credentials</H3>
+            <H3>{uiLabel('2. Set up Azure and Teleport credentials')}</H3>
             <Text typography="body3" color="text.slightlyMuted">
-              If you need help configuring providers for your environment,
-              please reference <br />
+              {uiLabel(
+                'If you need help configuring providers for your environment, please reference'
+              )}{' '}
+              <br />
               <ExternalLink
                 href="https://goteleport.com/docs/zero-trust-access/infrastructure-as-code/terraform-provider/"
                 target="_blank"
               >
                 <Flex inline alignItems="center">
-                  Teleport Terraform provider
+                  {uiLabel('Teleport Terraform provider')}{' '}
                   <ArrowSquareOut size={12} ml={1} />
                 </Flex>
               </ExternalLink>{' '}
@@ -119,14 +125,15 @@ export function ApplyTerraformSection({
                 target="_blank"
               >
                 <Flex inline alignItems="center">
-                  Azure Terraform provider
+                  {uiLabel('Azure Terraform provider')}{' '}
                   <ArrowSquareOut size={12} ml={1} />
                 </Flex>
               </ExternalLink>
             </Text>
             <P2 mt={1}>
-              Terraform uses your Azure CLI login. Generate temporary bot
-              Teleport credentials for Terraform.
+              {uiLabel(
+                'Terraform uses your Azure CLI login. Generate temporary bot Teleport credentials for Terraform.'
+              )}
             </P2>
             <TextSelectCopyMulti
               lines={[
@@ -138,7 +145,9 @@ export function ApplyTerraformSection({
             />
           </Box>
           <Box>
-            <H3 mb={2}>3. Initialize and apply the configuration</H3>
+            <H3 mb={2}>
+              {uiLabel('3. Initialize and apply the configuration')}
+            </H3>
             <TextSelectCopyMulti
               lines={[{ text: `terraform init` }, { text: `terraform apply` }]}
             />
@@ -151,7 +160,7 @@ export function ApplyTerraformSection({
           <Divider />
           <Flex alignItems="center" fontSize={4} fontWeight="medium" mb={2}>
             <CircleNumber>5</CircleNumber>
-            Verify the Integration
+            {uiLabel('Verify the Integration')}
           </Flex>
 
           <Box ml={4} mt={1}>
@@ -167,8 +176,10 @@ export function ApplyTerraformSection({
                   ),
                 }}
               >
-                Integration Detected
-                <Text fontWeight="regular">Azure successfully added</Text>
+                {uiLabel('Integration Detected')}{' '}
+                <Text fontWeight="regular">
+                  {uiLabel('Azure successfully added')}
+                </Text>
               </Alert>
             ) : (
               <Box mb={3}>
@@ -183,7 +194,7 @@ export function ApplyTerraformSection({
                     mb={0}
                   >
                     <Text fontWeight="regular" color="text.slightlyMuted">
-                      Checking for integration{' '}
+                      {uiLabel('Checking for integration')}{' '}
                       <Text as="span" fontWeight="bold">
                         {integrationName}
                       </Text>
@@ -199,11 +210,13 @@ export function ApplyTerraformSection({
                       onClick: handleCheckIntegration,
                     }}
                   >
-                    Failed to detect integration
+                    {uiLabel('Failed to detect integration')}{' '}
                     <Text fontWeight="regular" color="text.slightlyMuted">
-                      Unable to detect the Azure integration "{integrationName}
-                      ". Please check your Terraform configuration and try
-                      again.
+                      {uiLabel('Unable to detect the Azure integration "')}
+                      {integrationName}
+                      {uiLabel(
+                        '". Please check your Terraform configuration and try again.'
+                      )}
                     </Text>
                   </Alert>
                 ) : (
@@ -217,8 +230,9 @@ export function ApplyTerraformSection({
                     }}
                   >
                     <Text fontWeight="regular" color="text.slightlyMuted">
-                      After applying your Terraform configuration, verify your
-                      integration was created successfully.
+                      {uiLabel(
+                        'After applying your Terraform configuration, verify your integration was created successfully.'
+                      )}
                     </Text>
                   </Alert>
                 )}

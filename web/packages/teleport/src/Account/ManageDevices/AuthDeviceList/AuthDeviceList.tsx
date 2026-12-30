@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React from 'react';
 import styled from 'styled-components';
 
@@ -65,7 +66,7 @@ export function AuthDeviceList({
             columns={[
               {
                 key: 'description',
-                headerText: 'Device Type',
+                headerText: uiLabel('Device Type'),
                 isSortable: true,
                 render: device => {
                   switch (device.usage) {
@@ -80,8 +81,9 @@ export function AuthDeviceList({
                             <Flex alignItems="center" gap={1}>
                               {device.description}
                               <IconTooltip>
-                                This device can be a passkey, but passwordless
-                                authentication is disabled
+                                {uiLabel(
+                                  'This device can be a passkey, but passwordless authentication is disabled'
+                                )}
                               </IconTooltip>
                             </Flex>
                           )}
@@ -92,22 +94,26 @@ export function AuthDeviceList({
                   }
                 },
               },
-              { key: 'name', headerText: 'Nickname', isSortable: true },
+              {
+                key: 'name',
+                headerText: uiLabel('Nickname'),
+                isSortable: true,
+              },
               {
                 key: 'registeredDate',
-                headerText: 'Added',
+                headerText: uiLabel('Added'),
                 isSortable: true,
                 render: device => <DateCell data={device.registeredDate} />,
               },
               {
                 key: 'lastUsedDate',
-                headerText: 'Last Used',
+                headerText: uiLabel('Last Used'),
                 isSortable: true,
                 render: device => <DateCell data={device.lastUsedDate} />,
               },
               {
                 altKey: 'remove-btn',
-                headerText: 'Actions',
+                headerText: uiLabel('Actions'),
                 render: device => {
                   return (
                     <RemoveCell
@@ -142,7 +148,11 @@ function RemoveCell({ onRemove, isSsoDevice }: RemoveCellProps) {
     <Cell data-testid="delete-device">
       <ButtonWarningBorder
         disabled={isSsoDevice}
-        title={isSsoDevice ? 'SSO device cannot be deleted' : 'Delete'}
+        title={
+          isSsoDevice
+            ? uiLabel('SSO device cannot be deleted')
+            : uiLabel('Delete')
+        }
         p={2}
         onClick={onRemove}
       >

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { State as AttemptState } from 'shared/hooks/useAttemptNext';
 
 export type LockResource = {
@@ -101,32 +102,32 @@ export type LockResourceOption = {
 export const baseResourceKindOpts: LockResourceOption[] = [
   {
     value: 'user',
-    label: 'Users',
+    label: uiLabel('Users'),
     listKind: 'simple',
   },
   {
     value: 'role',
-    label: 'Roles',
+    label: uiLabel('Roles'),
     listKind: 'server-side',
   },
   {
     value: 'mfa_device',
-    label: 'MFA Devices',
+    label: uiLabel('MFA Devices'),
     listKind: 'simple',
   },
   {
     value: 'login',
-    label: 'Logins',
+    label: uiLabel('Logins'),
     listKind: 'logins',
   },
   {
     value: 'node',
-    label: 'Servers',
+    label: uiLabel('Servers'),
     listKind: 'server-side',
   },
   {
     value: 'windows_desktop',
-    label: 'Desktops',
+    label: uiLabel('Desktops'),
     listKind: 'server-side',
   },
 ];

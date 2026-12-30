@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useCallback, useEffect, useState } from 'react';
 import { matchPath, useParams } from 'react-router';
 
@@ -153,7 +154,9 @@ export function DesktopSession() {
           return (
             <DisconnectedState
               message={{
-                title: 'This session requires multi-factor authentication',
+                title: uiLabel(
+                  'This session requires multi-factor authentication'
+                ),
                 details: mfa.attempt.statusText,
               }}
               desktopName={desktopName}

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ClickableLabelCell } from 'design/DataTable';
 
 import { Desktop } from 'teleport/services/desktops';
@@ -37,16 +38,16 @@ export function Desktops(props: ServerSideListProps & { desktops: Desktop[] }) {
       columns={[
         {
           key: 'addr',
-          headerText: 'Address',
+          headerText: uiLabel('Address'),
         },
         {
           key: 'name',
-          headerText: 'Name',
+          headerText: uiLabel('Name'),
           isSortable: true,
         },
         {
           key: 'labels',
-          headerText: 'Labels',
+          headerText: uiLabel('Labels'),
           render: ({ labels }) => (
             <ClickableLabelCell labels={labels} onClick={onLabelClick} />
           ),
@@ -64,7 +65,7 @@ export function Desktops(props: ServerSideListProps & { desktops: Desktop[] }) {
             ),
         },
       ]}
-      emptyText="No Desktops Found"
+      emptyText={uiLabel('No Desktops Found')}
       customSort={customSort}
       disableFilter
       fetching={{

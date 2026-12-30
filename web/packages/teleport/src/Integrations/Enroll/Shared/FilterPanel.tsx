@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { type Dispatch, type SetStateAction } from 'react';
 
 import { Box, Flex } from 'design';
@@ -45,12 +46,12 @@ export function FilterPanel({
 }) {
   const sortFieldOptions: SortItem[] = [
     {
-      label: 'Name',
+      label: uiLabel('Name'),
       key: 'name',
-      ascendingLabel: 'Name, A - Z',
-      descendingLabel: 'Name, Z - A',
-      ascendingOptionLabel: 'Alphabetical, A - Z',
-      descendingOptionLabel: 'Alphabetical, Z - A',
+      ascendingLabel: uiLabel('Name, A - Z'),
+      descendingLabel: uiLabel('Name, Z - A'),
+      ascendingOptionLabel: uiLabel('Alphabetical, A - Z'),
+      descendingOptionLabel: uiLabel('Alphabetical, Z - A'),
     },
   ];
 
@@ -88,7 +89,7 @@ export function FilterPanel({
         <InputSearch
           searchValue={state.search}
           setSearchValue={handleSearchChange}
-          placeholder="Search for integrations..."
+          placeholder={uiLabel('Search for integrations...')}
         />
       </Box>
       <Flex justifyContent="space-between">
@@ -99,8 +100,8 @@ export function FilterPanel({
               handleFilterChange('tags', tags.filter(isIntegrationTag))
             }
             selected={state.filters.tags}
-            label="Integration Type"
-            tooltip="Filter by integration type"
+            label={uiLabel('Integration Type')}
+            tooltip={uiLabel('Filter by integration type')}
           />
         </Flex>
         <Flex justifyContent="flex-end">

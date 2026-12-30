@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 export type BaseIntegration = (
   | { name: string; title?: never } // Plugin, IntegrationTileSpec
   | { title: string; name?: never } // BotIntegration uses title
@@ -25,14 +26,14 @@ export type BaseIntegration = (
 };
 
 export const integrationTagOptions = [
-  { value: 'bot', label: 'Bot' },
+  { value: 'bot', label: uiLabel('Bot') },
   { value: 'cicd', label: 'CI/CD' },
-  { value: 'devicetrust', label: 'Device Trust' },
+  { value: 'devicetrust', label: uiLabel('Device Trust') },
   { value: 'idp', label: 'IdP' },
-  { value: 'notifications', label: 'Notifications' },
-  { value: 'resourceaccess', label: 'Resource Access' },
+  { value: 'notifications', label: uiLabel('Notifications') },
+  { value: 'resourceaccess', label: uiLabel('Resource Access') },
   { value: 'scim', label: 'SCIM' },
-  { value: 'terraform', label: 'Terraform' },
+  { value: 'terraform', label: uiLabel('Terraform') },
 ] as const satisfies { value: string; label: string }[];
 
 /**

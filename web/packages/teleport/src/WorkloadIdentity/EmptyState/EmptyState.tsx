@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ComponentType, useEffect, useRef, useState } from 'react';
 import styled, { useTheme } from 'styled-components';
 
@@ -67,12 +68,11 @@ export function EmptyState() {
     <FeatureBox>
       <Box mt={4} data-testid="workload-identity-empty-state">
         <Box mb={3}>
-          <H1 mb={3}>What is Workload Identity</H1>
+          <H1 mb={3}>{uiLabel('What is Workload Identity')}</H1>
           <Text css={{ maxWidth }}>
-            Based on the open-source SPIFFE standard, Workload Identity replaces
-            long-lived API keys and environment secrets that are vulnerable to
-            breaches, mistakes and exfiltration with short-lived cryptographic
-            identities using x.509 certificates or JWTs.
+            {uiLabel(
+              'Based on the open-source SPIFFE standard, Workload Identity replaces long-lived API keys and environment secrets that are vulnerable to breaches, mistakes and exfiltration with short-lived cryptographic identities using x.509 certificates or JWTs.'
+            )}
           </Text>
         </Box>
         <FeatureContainer py={2} pr={2}>
@@ -101,7 +101,7 @@ export function EmptyState() {
             size="large"
             target="_blank"
           >
-            Get Started
+            {uiLabel('Get Started')}
           </ButtonPrimary>
         </Box>
       </Box>
@@ -162,21 +162,24 @@ const tabs: {
   PreviewPanel: ComponentType;
 }[] = [
   {
-    title: 'Accelerate time to market with mutual authentication',
-    description:
-      'Enable workloads to access infra and services without relying on API keys. Let the engineers focus on development, not managing secrets.',
+    title: uiLabel('Accelerate time to market with mutual authentication'),
+    description: uiLabel(
+      'Enable workloads to access infra and services without relying on API keys. Let the engineers focus on development, not managing secrets.'
+    ),
     PreviewPanel: MutualAuthentication,
   },
   {
-    title: 'Scalable access to cross-cloud and hybrid services',
-    description:
-      'Use cryptographically-backed identity to authenticate with AWS, GCP, Azure and on-premise infrastructure.',
+    title: uiLabel('Scalable access to cross-cloud and hybrid services'),
+    description: uiLabel(
+      'Use cryptographically-backed identity to authenticate with AWS, GCP, Azure and on-premise infrastructure.'
+    ),
     PreviewPanel: HybridServices,
   },
   {
-    title: 'Meet compliance requirements',
-    description:
-      'Pass audits by leveraging mTLS with visibility of what identities were issued, when, and where.',
+    title: uiLabel('Meet compliance requirements'),
+    description: uiLabel(
+      'Pass audits by leveraging mTLS with visibility of what identities were issued, when, and where.'
+    ),
     PreviewPanel: ComplianceReqs,
   },
 ];

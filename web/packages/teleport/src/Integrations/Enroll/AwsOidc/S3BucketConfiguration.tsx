@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Flex, Text } from 'design';
 import { IconTooltip } from 'design/Tooltip';
 import FieldInput from 'shared/components/FieldInput';
@@ -30,25 +31,25 @@ export function S3BucketConfiguration({
   return (
     <>
       <Flex alignItems="center" gap={1}>
-        <Text>Amazon S3 Location</Text>
+        <Text>{uiLabel('Amazon S3 Location')}</Text>
         <IconTooltip kind="warning">
-          Deprecated. Amazon is now validating the IdP certificate against a
-          list of root CAs. Storing the OpenID Configuration in S3 is no longer
-          required, and should be removed to improve security.
+          {uiLabel(
+            'Deprecated. Amazon is now validating the IdP certificate against a list of root CAs. Storing the OpenID Configuration in S3 is no longer required, and should be removed to improve security.'
+          )}
         </IconTooltip>
       </Flex>
       <Flex gap={3}>
         <FieldInput
           value={s3Bucket}
           placeholder="bucket"
-          label="Bucket Name"
+          label={uiLabel('Bucket Name')}
           width="50%"
           disabled
         />
         <FieldInput
           value={s3Prefix}
           placeholder="prefix"
-          label="Bucket's Prefix Name"
+          label={uiLabel("Bucket's Prefix Name")}
           width="50%"
           disabled
         />

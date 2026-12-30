@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import Table, { Cell, LabelCell } from 'design/DataTable';
 
 import { User } from 'teleport/services/user';
@@ -36,12 +37,12 @@ export default function UserList(props: SimpleListProps & { users: User[] }) {
       columns={[
         {
           key: 'name',
-          headerText: 'Name',
+          headerText: uiLabel('Name'),
           isSortable: true,
         },
         {
           key: 'roles',
-          headerText: 'Roles',
+          headerText: uiLabel('Roles'),
           isSortable: true,
           onSort: (a, b) => {
             const aStr = a.roles.toString();
@@ -60,7 +61,7 @@ export default function UserList(props: SimpleListProps & { users: User[] }) {
         },
         {
           key: 'authType',
-          headerText: 'Type',
+          headerText: uiLabel('Type'),
           isSortable: true,
           render: ({ authType }) => (
             <Cell style={{ textTransform: 'capitalize' }}>
@@ -76,7 +77,7 @@ export default function UserList(props: SimpleListProps & { users: User[] }) {
             ),
         },
       ]}
-      emptyText="No Users Found"
+      emptyText={uiLabel('No Users Found')}
       isSearchable
       pagination={{ pageSize: props.pageSize }}
       fetching={{

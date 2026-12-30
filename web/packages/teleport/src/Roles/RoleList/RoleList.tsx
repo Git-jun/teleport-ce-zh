@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import Table, { Cell } from 'design/DataTable';
 import { MenuButton, MenuItem } from 'shared/components/MenuAction';
 import { SearchPanel } from 'shared/components/Search';
@@ -67,11 +68,11 @@ export function RoleList({
       columns={[
         {
           key: 'name',
-          headerText: 'Name',
+          headerText: uiLabel('Name'),
         },
         {
           key: 'description',
-          headerText: 'Description',
+          headerText: uiLabel('Description'),
         },
         {
           altKey: 'options-btn',
@@ -86,7 +87,7 @@ export function RoleList({
           ),
         },
       ]}
-      emptyText="No Roles Found"
+      emptyText={uiLabel('No Roles Found')}
       isSearchable
     />
   );
@@ -107,11 +108,11 @@ const ActionCell = (props: {
       <MenuButton>
         {props.canView && (
           <MenuItem onClick={props.onEdit}>
-            {props.canEdit ? 'Edit' : 'View Details'}
+            {props.canEdit ? uiLabel('Edit') : uiLabel('View Details')}
           </MenuItem>
         )}
         {props.canDelete && (
-          <MenuItem onClick={props.onDelete}>Delete</MenuItem>
+          <MenuItem onClick={props.onDelete}>{uiLabel('Delete')}</MenuItem>
         )}
       </MenuButton>
     </Cell>

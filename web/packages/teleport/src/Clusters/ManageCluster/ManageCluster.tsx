@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -92,14 +93,13 @@ function ManageClusterHeader({ clusterId }: { clusterId: string }) {
           as={Link}
           size="large"
           mr={2}
-          title="Go Back"
+          title={uiLabel('Go Back')}
           to={cfg.routes.clusters}
           style={{ cursor: 'pointer', textDecoration: 'none' }}
         />
         <FeatureHeaderTitle>
           <Flex gap="3">
-            Manage Clusters
-            <Text>/</Text>
+            {uiLabel('Manage Clusters')} <Text>/</Text>
             {clusterId}
           </Flex>
         </FeatureHeaderTitle>
@@ -128,7 +128,7 @@ function ClusterInformation({
           <IconBox>
             <Icons.Cluster />
           </IconBox>
-          <H2>Cluster Information</H2>
+          <H2>{uiLabel('Cluster Information')}</H2>
         </Flex>
       </Row>
       <Row>
@@ -136,23 +136,23 @@ function ClusterInformation({
         {attempt.status !== 'error' && (
           <>
             <DataItem
-              title="Cluster Name"
+              title={uiLabel('Cluster Name')}
               data={cluster?.clusterId}
               isLoading={isLoading}
             />
             <DataItem
-              title="Teleport Version"
+              title={uiLabel('Teleport Version')}
               data={cluster?.authVersion}
               isLoading={isLoading}
             />
             <DataItem
-              title="Public Address"
+              title={uiLabel('Public Address')}
               data={cluster?.publicURL}
               isLoading={isLoading}
             />
             {cfg.tunnelPublicAddress && (
               <DataItem
-                title="Public SSH Tunnel"
+                title={uiLabel('Public SSH Tunnel')}
                 data={cfg.tunnelPublicAddress}
                 isLoading={isLoading}
               />
@@ -161,7 +161,7 @@ function ClusterInformation({
               !cfg.isCloud &&
               cluster?.licenseExpiryDateText && (
                 <DataItem
-                  title="License Expiry"
+                  title={uiLabel('License Expiry')}
                   data={cluster?.licenseExpiryDateText}
                   isLoading={isLoading}
                 />

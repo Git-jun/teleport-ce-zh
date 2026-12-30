@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useCallback, useEffect, useState } from 'react';
 import styled from 'styled-components';
 
@@ -134,7 +135,7 @@ export function FormIdentifierFirst({
         <Flex flexDirection="column" alignItems="center" width="100%">
           {rememberedUsername ? (
             <Text typography="h2" textAlign="center" mt={1}>
-              Welcome, {username}
+              {uiLabel('Welcome,')} {username}
             </Text>
           ) : (
             <>
@@ -149,7 +150,7 @@ export function FormIdentifierFirst({
                   onClick={onUseLocalLogin}
                   disabled={fetchAttempt.status === 'processing'}
                 >
-                  Other Sign-in Options
+                  {uiLabel('Other Sign-in Options')}
                 </ViewSwitchButton>
               )}
             </>
@@ -204,12 +205,12 @@ function UsernamePrompt({
       mt={5}
     >
       <Flex flexDirection="column" alignItems="flex-start" width="100%">
-        <LabelInput>Username</LabelInput>
+        <LabelInput>{uiLabel('Username')}</LabelInput>
         <Input
           ref={inputRef}
           value={username}
           onChange={e => setUsername(e.target.value?.trim())}
-          placeholder="Username or email address"
+          placeholder={uiLabel('Username or email address')}
           width="100%"
           autoFocus={true}
         />
@@ -220,7 +221,7 @@ function UsernamePrompt({
         disabled={fetchAttempt.status === 'processing' || !username}
         width="100%"
       >
-        Next
+        {uiLabel('Next')}
       </ButtonPrimary>
     </Flex>
   );
@@ -259,12 +260,12 @@ function ConnectorList({
   return (
     <Flex flexDirection="column" gap={2} mt={5} width="100%">
       <Text textAlign="start" typography="subtitle1" color="text.muted">
-        Select an identity provider to continue:
+        {uiLabel('Select an identity provider to continue:')}
       </Text>
       {$btns}
       <Flex justifyContent="center" mt={3}>
         <ViewSwitchButton onClick={onNotYou} disabled={false}>
-          Sign in with a different account
+          {uiLabel('Sign in with a different account')}
         </ViewSwitchButton>
       </Flex>
     </Flex>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ButtonPrimary, Flex, Text } from 'design';
 import * as Icons from 'design/Icon';
 import { MenuIcon, MenuItem } from 'shared/components/MenuAction';
@@ -45,7 +46,7 @@ export default function TrustedListItem(props: Props) {
     >
       <Flex width="100%" justifyContent="center">
         <MenuIcon buttonIconProps={menuActionProps}>
-          <MenuItem onClick={onClickDelete}>Delete...</MenuItem>
+          <MenuItem onClick={onClickDelete}>{uiLabel('Delete...')}</MenuItem>
         </MenuIcon>
       </Flex>
       <Flex
@@ -72,7 +73,7 @@ export default function TrustedListItem(props: Props) {
         </Text>
       </Flex>
       <ButtonPrimary mt="auto" px="1" size="medium" block onClick={onClickEdit}>
-        Edit Trusted Cluster
+        {uiLabel('Edit Trusted Cluster')}
       </ButtonPrimary>
     </Flex>
   );

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useEffect, useState } from 'react';
 
 import { Box, Flex, H3, Link, Mark, Text } from 'design';
@@ -151,19 +152,19 @@ export function SetupAccess(props: State) {
     >
       {wantAutoDiscover && (
         <Text mb={3}>
-          Since auto-discovery is enabled, make sure to include all database
-          users and names that will be used to connect to the discovered
-          databases.
+          {uiLabel(
+            'Since auto-discovery is enabled, make sure to include all database users and names that will be used to connect to the discovered databases.'
+          )}
         </Text>
       )}
       <Box mb={4}>
-        Database Users
+        {uiLabel('Database Users')}{' '}
         <SelectCreatable
           inputValue={userInputValue}
           isClearable={selectedUsers.some(v => !v.isFixed)}
           onInputChange={setUserInputValue}
           onKeyDown={handleUserKeyDown}
-          placeholder="Start typing database users and press enter"
+          placeholder={uiLabel('Start typing database users and press enter')}
           value={selectedUsers}
           isDisabled={!canAddTraits}
           onChange={(value, action) => {
@@ -178,13 +179,13 @@ export function SetupAccess(props: State) {
         />
       </Box>
       <Box mb={2}>
-        Database Names
+        {uiLabel('Database Names')}{' '}
         <SelectCreatable
           inputValue={nameInputValue}
           isClearable={selectedNames.some(v => !v.isFixed)}
           onInputChange={setNameInputValue}
           onKeyDown={handleNameKeyDown}
-          placeholder="Start typing database names and press enter"
+          placeholder={uiLabel('Start typing database names and press enter')}
           value={selectedNames}
           isDisabled={!canAddTraits}
           onChange={(value, action) => {
@@ -214,14 +215,14 @@ const Info = (props: {
         <InfoIcon size="medium" mr={1} />
         {location === DatabaseLocation.Aws &&
         isAwsRds(props.resourceSpec.id) ? (
-          <H3>IAM Database Authentication Requirements</H3>
+          <H3>{uiLabel('IAM Database Authentication Requirements')}</H3>
         ) : (
-          <H3>To allow access using your Database Users</H3>
+          <H3>{uiLabel('To allow access using your Database Users')}</H3>
         )}
       </Flex>
       <DbEngineInstructions {...props} />
       <Box>
-        <H3>Access Definition</H3>
+        <H3>{uiLabel('Access Definition')}</H3>
         <ul
           css={`
             margin-bottom: 0;
@@ -229,13 +230,18 @@ const Info = (props: {
           `}
         >
           <li>
-            <Mark>Database User</Mark> is the name of a user that is allowed to
-            connect to a database. A wildcard allows any user.
+            <Mark>{uiLabel('Database User')}</Mark>{' '}
+            {uiLabel(
+              'is the name of a user that is allowed to connect to a database. A wildcard allows any user.'
+            )}
           </li>
           <li>
-            <Mark>Database Name</Mark> is the name of a logical database (aka
-            schemas) that a <Mark>Database User</Mark> will be allowed to
-            connect to within a database server. A wildcard allows any database.
+            <Mark>{uiLabel('Database Name')}</Mark>{' '}
+            {uiLabel('is the name of a logical database (aka schemas) that a')}{' '}
+            <Mark>{uiLabel('Database User')}</Mark>{' '}
+            {uiLabel(
+              'will be allowed to connect to within a database server. A wildcard allows any database.'
+            )}
           </li>
         </ul>
       </Box>
@@ -278,15 +284,17 @@ function DbEngineInstructions({
         return (
           <Box mb={3}>
             <Text mb={2}>
-              Add the following entries to PostgreSQL's{' '}
+              {uiLabel("Add the following entries to PostgreSQL's")}{' '}
               <Link
                 href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.DBAccounts.html#UsingWithRDS.IAMDBAuth.DBAccounts.PostgreSQL"
                 target="_blank"
               >
-                host-based authentication
+                {uiLabel('host-based authentication')}
               </Link>{' '}
-              file named <Mark>pg_hba.conf</Mark>, so that PostgreSQL requires
-              client certificates from clients connecting over TLS:
+              {uiLabel('file named')} <Mark>pg_hba.conf</Mark>
+              {uiLabel(
+                ', so that PostgreSQL requires client certificates from clients connecting over TLS:'
+              )}
             </Text>
             <TextSelectCopyMulti
               bash={false}
@@ -299,9 +307,9 @@ function DbEngineInstructions({
               ]}
             />
             <Text mt={2}>
-              Note: Ensure that you have no higher-priority md5 authentication
-              rules that will match, otherwise PostgreSQL will offer them first,
-              and the certificate-based Teleport login will fail.
+              {uiLabel(
+                'Note: Ensure that you have no higher-priority md5 authentication rules that will match, otherwise PostgreSQL will offer them first, and the certificate-based Teleport login will fail.'
+              )}
             </Text>
           </Box>
         );
@@ -311,11 +319,12 @@ function DbEngineInstructions({
         return (
           <Box mb={3}>
             <Text mb={2}>
-              MySQL/MariaDB database user accounts must be configured to require
-              a valid client certificate.
+              {uiLabel(
+                'MySQL/MariaDB database user accounts must be configured to require a valid client certificate.'
+              )}
             </Text>
             <Box mb={2}>
-              <Text bold>To create a new user:</Text>
+              <Text bold>{uiLabel('To create a new user:')}</Text>
               <TextSelectCopyMulti
                 bash={false}
                 lines={[
@@ -326,7 +335,7 @@ function DbEngineInstructions({
               />
             </Box>
             <Box mb={3}>
-              <Text bold>To update an existing user:</Text>
+              <Text bold>{uiLabel('To update an existing user:')}</Text>
               <TextSelectCopyMulti
                 bash={false}
                 lines={[
@@ -338,8 +347,9 @@ function DbEngineInstructions({
             </Box>
             <Box>
               <Text>
-                By default, the created user may not have access to anything and
-                won't be able to connect, so let's grant it some permissions:
+                {uiLabel(
+                  "By default, the created user may not have access to anything and won't be able to connect, so let's grant it some permissions:"
+                )}
               </Text>
               <TextSelectCopyMulti
                 bash={false}

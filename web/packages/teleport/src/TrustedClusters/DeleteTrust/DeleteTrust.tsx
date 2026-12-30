@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ButtonSecondary, ButtonWarning, P1, Text } from 'design';
 import * as Alerts from 'design/Alert';
 import Dialog, {
@@ -38,14 +39,14 @@ export default function DeleteTrustedClusterDialog(props: Props) {
   return (
     <Dialog disableEscapeKeyDown={false} onClose={onClose} open={true}>
       <DialogHeader>
-        <DialogTitle>Remove Trusted Cluster?</DialogTitle>
+        <DialogTitle>{uiLabel('Remove Trusted Cluster?')}</DialogTitle>
       </DialogHeader>
       <DialogContent width="540px">
         {attempt.status === 'failed' && (
           <Alerts.Danger>{attempt.statusText}</Alerts.Danger>
         )}
         <P1>
-          Are you sure you want to delete the trusted cluster{' '}
+          {uiLabel('Are you sure you want to delete the trusted cluster')}{' '}
           <Text as="span" bold color="text.main">
             {name}
           </Text>
@@ -54,10 +55,10 @@ export default function DeleteTrustedClusterDialog(props: Props) {
       </DialogContent>
       <DialogFooter>
         <ButtonWarning mr="3" disabled={isDisabled} onClick={onOk}>
-          Yes, Remove Trusted Cluster
+          {uiLabel('Yes, Remove Trusted Cluster')}
         </ButtonWarning>
         <ButtonSecondary disabled={isDisabled} onClick={onClose}>
-          Cancel
+          {uiLabel('Cancel')}
         </ButtonSecondary>
       </DialogFooter>
     </Dialog>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ButtonSecondary, ButtonWarning, H2, P1, Text } from 'design';
 import { Danger } from 'design/Alert';
 import Dialog, { DialogContent, DialogFooter } from 'design/DialogConfirmation';
@@ -33,12 +34,12 @@ export default function RemoveDialog(props: Props) {
   return (
     <Dialog disableEscapeKeyDown={false} onClose={onClose} open={true}>
       <DialogContent width="400px">
-        <H2 mb={4}>Remove Device</H2>
+        <H2 mb={4}>{uiLabel('Remove Device')}</H2>
         {attempt.status == 'failed' && (
           <Danger mb={2}>{attempt.statusText}</Danger>
         )}
         <P1>
-          Are you sure you want to remove device{' '}
+          {uiLabel('Are you sure you want to remove device')}{' '}
           <Text as="span" bold color="text.main">
             {name}
           </Text>{' '}
@@ -51,13 +52,13 @@ export default function RemoveDialog(props: Props) {
           disabled={attempt.status === 'processing'}
           onClick={onConfirm}
         >
-          Remove
+          {uiLabel('Remove')}
         </ButtonWarning>
         <ButtonSecondary
           disabled={attempt.status === 'processing'}
           onClick={onClose}
         >
-          Cancel
+          {uiLabel('Cancel')}
         </ButtonSecondary>
       </DialogFooter>
     </Dialog>

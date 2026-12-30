@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Link } from 'design';
 import { Danger } from 'design/Alert';
 
@@ -31,11 +32,11 @@ export default function AgentErrorMessage({ message = '' }) {
         {message}
         {showDocLink && (
           <>
-            , click{' '}
+            {uiLabel(', click')}{' '}
             <Link target="_blank" href={PREDICATE_DOC}>
-              here
+              {uiLabel('here')}
             </Link>{' '}
-            for syntax examples
+            {uiLabel('for syntax examples')}
           </>
         )}
       </div>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import ReactSelect, {
   ClearIndicatorProps,
   components,
@@ -77,7 +78,7 @@ export default function Select<
         className="react-select-container"
         classNamePrefix="react-select"
         closeMenuOnSelect={closeMenuOnSelect}
-        placeholder="Select..."
+        placeholder={uiLabel('Select...')}
         styles={stylesConfig}
         customProps={{ size, ...customProps }}
         {...restOfProps}
@@ -121,7 +122,7 @@ export function SelectAsync<
         defaultOptions={false}
         cacheOptions={false}
         defaultMenuIsOpen={false}
-        placeholder="Select..."
+        placeholder={uiLabel('Select...')}
         customProps={{ size, ...customProps }}
         {...restOfProps}
         {...readOnlyAttributes(readOnly)}

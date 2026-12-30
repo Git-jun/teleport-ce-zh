@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useState } from 'react';
 
 import { Flex, Link } from 'design';
@@ -84,7 +85,7 @@ export const SecurityGroupPicker = ({
         columns={[
           {
             altKey: 'checkbox-select',
-            headerText: 'Select',
+            headerText: uiLabel('Select'),
             render: item => {
               const isChecked = selectedSecurityGroups.includes(item.id);
               return (
@@ -99,7 +100,7 @@ export const SecurityGroupPicker = ({
           },
           {
             key: 'name',
-            headerText: 'Name',
+            headerText: uiLabel('Name'),
           },
           {
             key: 'id',
@@ -107,11 +108,11 @@ export const SecurityGroupPicker = ({
           },
           {
             key: 'description',
-            headerText: 'Description',
+            headerText: uiLabel('Description'),
           },
           {
             altKey: 'inboundRules',
-            headerText: 'Inbound Rules',
+            headerText: uiLabel('Inbound Rules'),
             render: sg => {
               const rules = expandSecurityGroupRules(sg.inboundRules);
               return (
@@ -126,7 +127,8 @@ export const SecurityGroupPicker = ({
                       })
                     }
                   >
-                    View ({rules.length})
+                    {uiLabel('View (')}
+                    {rules.length})
                   </Link>
                 </Cell>
               );
@@ -134,7 +136,7 @@ export const SecurityGroupPicker = ({
           },
           {
             altKey: 'outboundRules',
-            headerText: 'Outbound Rules',
+            headerText: uiLabel('Outbound Rules'),
             render: sg => {
               const rules = expandSecurityGroupRules(sg.outboundRules);
               return (
@@ -149,7 +151,8 @@ export const SecurityGroupPicker = ({
                       })
                     }
                   >
-                    View ({rules.length})
+                    {uiLabel('View (')}
+                    {rules.length})
                   </Link>
                 </Cell>
               );
@@ -180,7 +183,7 @@ export const SecurityGroupPicker = ({
               ]
             : []),
         ]}
-        emptyText="No Security Groups Found"
+        emptyText={uiLabel('No Security Groups Found')}
         pagination={{ pageSize: 5 }}
         fetching={{ onFetchMore: fetchNextPage, fetchStatus }}
         isSearchable

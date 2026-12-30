@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useEffect, useState } from 'react';
 import { useTheme } from 'styled-components';
 
@@ -82,12 +83,13 @@ export function SetupAccess() {
   const preContent = (
     <OutlineInfo mt={-3} mb={3} linkColor="buttons.link.default">
       <P>
-        Only{' '}
+        {uiLabel('Only')}{' '}
         <Link target="_blank" href={AWS_TAG_INFO_LINK}>
-          IAM roles with tag
+          {uiLabel('IAM roles with tag')}
         </Link>{' '}
-        key <Mark>teleport.dev/integration</Mark> and value <Mark>true</Mark>{' '}
-        are allowed to be used by the integration.
+        key <Mark>teleport.dev/integration</Mark> {uiLabel('and value')}{' '}
+        <Mark>true</Mark>{' '}
+        {uiLabel('are allowed to be used by the integration.')}
       </P>
     </OutlineInfo>
   );
@@ -119,15 +121,16 @@ export function SetupAccess() {
             }}
             stylesConfig={styles(theme)}
             rule={validArns}
-            label="Copy and paste IAM role ARNs that you want to assume when accessing the
-              AWS console"
+            label={uiLabel(
+              'Copy and paste IAM role ARNs that you want to assume when accessing the AWS console'
+            )}
             inputValue={inputValue}
             onInputChange={setInputValue}
             onKeyDown={(e: React.KeyboardEvent) => handleKeyDown(e, validator)}
             isMulti
             isSearchable
             isClearable={selectedArns.some(v => !v.isFixed)}
-            placeholder="Copy and paste ARNs"
+            placeholder={uiLabel('Copy and paste ARNs')}
             value={selectedArns}
             isDisabled={!canAddTraits}
             onChange={(value: Option[], action) => {
@@ -141,7 +144,7 @@ export function SetupAccess() {
             autoFocus
             toolTipContent={
               <>
-                ARN is found in the format{' '}
+                {uiLabel('ARN is found in the format')}{' '}
                 <Mark>{`arn:aws:iam::<AWS_ACCOUNT_ID>:role/<NAME_OF_ROLE>`}</Mark>
               </>
             }

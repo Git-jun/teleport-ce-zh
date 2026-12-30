@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { memo, useId } from 'react';
 import { components, MultiValueProps } from 'react-select';
 import styled, { useTheme } from 'styled-components';
@@ -67,7 +68,9 @@ export const AdminRules = memo(function AdminRules({
   return (
     <Flex flexDirection="column" gap={3}>
       <SectionPadding>
-        Rules that give this role administrative rights to Teleport resources
+        {uiLabel(
+          'Rules that give this role administrative rights to Teleport resources'
+        )}
       </SectionPadding>
       {value.map((rule, i) => (
         <AdminRule
@@ -80,7 +83,7 @@ export const AdminRules = memo(function AdminRules({
       ))}
       <ButtonSecondary alignSelf="start" onClick={addRule}>
         <Plus size="small" mr={2} />
-        Add New
+        {uiLabel('Add New')}
       </ButtonSecondary>
     </Flex>
   );
@@ -130,7 +133,7 @@ const AdminRule = memo(function AdminRule({
         <ResourceKindSelect
           components={{ MultiValue: ResourceKindMultiValue }}
           isMulti
-          label="Teleport Resources"
+          label={uiLabel('Teleport Resources')}
           required
           isDisabled={isProcessing}
           options={resourceKindOptions}
@@ -147,18 +150,19 @@ const AdminRule = memo(function AdminRule({
           onAllVerbsChange={setAllVerbsChecked}
         />
         <FieldInput
-          label="Filter"
+          label={uiLabel('Filter')}
           toolTipContent={
             <>
-              Optional condition that further limits the list of resources
-              affected by this rule, expressed using the{' '}
+              {uiLabel(
+                'Optional condition that further limits the list of resources affected by this rule, expressed using the'
+              )}{' '}
               <Text
                 as="a"
                 href="https://goteleport.com/docs/reference/predicate-language/"
                 target="_blank"
                 color={theme.colors.interactive.solid.accent.default}
               >
-                Teleport predicate language
+                {uiLabel('Teleport predicate language')}
               </Text>
             </>
           }
@@ -204,7 +208,7 @@ function ResourceKindMultiValue(props: MultiValueProps<ResourceKindOption>) {
     return <components.MultiValue {...props} />;
   }
   return (
-    <HoverTooltip tipContent="Unrecognized resource type">
+    <HoverTooltip tipContent={uiLabel('Unrecognized resource type')}>
       {/* components.MultiValue doesn't forward ref, so we need an additional wrapper.*/}
       <Flex>
         <components.MultiValue
@@ -244,10 +248,10 @@ function VerbEditor({
   return (
     <PermissionsFieldset aria-describedby={helperTextId}>
       <Legend>
-        <LabelContent required>Permissions</LabelContent>
+        <LabelContent required>{uiLabel('Permissions')}</LabelContent>
       </Legend>
       <FieldCheckbox
-        label={'All (wildcard verb “*”)'}
+        label={uiLabel('All (wildcard verb “*”)')}
         checked={allVerbs}
         onChange={e => onAllVerbsChange(e.target.checked)}
         mb={0}
@@ -313,7 +317,7 @@ function Divider() {
         position: relative;
       `}
     >
-      <StyledOr>Or</StyledOr>
+      <StyledOr>{uiLabel('Or')}</StyledOr>
     </Flex>
   );
 }

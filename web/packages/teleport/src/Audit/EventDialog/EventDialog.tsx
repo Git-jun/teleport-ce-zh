@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import PropTypes from 'prop-types';
 
 import { ButtonSecondary } from 'design';
@@ -52,7 +53,7 @@ function EventDialog(props: EventDialogProps) {
         <TextEditor readOnly={true} data={[{ content: json, type: 'json' }]} />
       </DialogContent>
       <DialogFooter>
-        <ButtonSecondary onClick={onClose}>Close</ButtonSecondary>
+        <ButtonSecondary onClick={onClose}>{uiLabel('Close')}</ButtonSecondary>
       </DialogFooter>
     </Dialog>
   );

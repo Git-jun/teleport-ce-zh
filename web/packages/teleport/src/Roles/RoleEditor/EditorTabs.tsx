@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import * as Icon from 'design/Icon';
 import { SlideTabs } from 'design/SlideTabs';
 
@@ -37,8 +38,8 @@ export const EditorTabs = ({
   standardEditorId: string;
   yamlEditorId: string;
 }) => {
-  const standardLabel = 'Switch to standard editor';
-  const yamlLabel = 'Switch to YAML editor';
+  const standardLabel = uiLabel('Switch to standard editor');
+  const yamlLabel = uiLabel('Switch to YAML editor');
   return (
     <SlideTabs
       appearance="round"

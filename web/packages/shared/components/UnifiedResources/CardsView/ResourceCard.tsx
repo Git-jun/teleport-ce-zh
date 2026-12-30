@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Ref, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import styled, { css } from 'styled-components';
 
@@ -290,7 +291,10 @@ function CardLayout({
             onLabelClick={onLabelClick}
           />
           {shouldDisplayStatusWarning && !showAllLabels && (
-            <HoverTooltip tipContent={'Show Connection Issue'} placement="left">
+            <HoverTooltip
+              tipContent={uiLabel('Show Connection Issue')}
+              placement="left"
+            >
               <WarningRightEdgeBadgeIcon onClick={onShowStatusInfo} />
             </HoverTooltip>
           )}

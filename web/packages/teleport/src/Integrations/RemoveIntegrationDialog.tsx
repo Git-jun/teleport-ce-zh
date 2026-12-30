@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Alert, ButtonSecondary, ButtonWarning, P1, Text } from 'design';
 import Dialog, {
   DialogContent,
@@ -43,12 +44,12 @@ export function DeleteIntegrationDialog(props: Props) {
   return (
     <Dialog disableEscapeKeyDown={false} onClose={close} open={true}>
       <DialogHeader>
-        <DialogTitle>Delete Integration?</DialogTitle>
+        <DialogTitle>{uiLabel('Delete Integration?')}</DialogTitle>
       </DialogHeader>
       <DialogContent width="450px">
         {attempt.status === 'failed' && <Alert children={attempt.statusText} />}
         <P1>
-          Are you sure you want to delete integration{' '}
+          {uiLabel('Are you sure you want to delete integration')}{' '}
           <Text as="span" bold color="text.main">
             {props.name}
           </Text>{' '}
@@ -57,10 +58,10 @@ export function DeleteIntegrationDialog(props: Props) {
       </DialogContent>
       <DialogFooter>
         <ButtonWarning mr="3" disabled={isDisabled} onClick={onOk}>
-          Yes, Delete Integration
+          {uiLabel('Yes, Delete Integration')}
         </ButtonWarning>
         <ButtonSecondary disabled={isDisabled} onClick={close}>
-          Cancel
+          {uiLabel('Cancel')}
         </ButtonSecondary>
       </DialogFooter>
     </Dialog>

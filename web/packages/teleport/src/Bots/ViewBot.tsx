@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ButtonSecondary, Flex, Text } from 'design';
 import Dialog, {
   DialogContent,
@@ -49,7 +50,9 @@ export function ViewBot({ bot, onClose }: ViewBotProps) {
       </DialogHeader>
       <DialogContent width="640px">
         <Text mb="4">
-          Below is an example GitHub Actions workflow to help you get started.
+          {uiLabel(
+            'Below is an example GitHub Actions workflow to help you get started.'
+          )}
         </Text>
         <Flex height="500px" pt="3" pr="3" bg="levels.deep" borderRadius={3}>
           <TextEditor
@@ -63,7 +66,7 @@ export function ViewBot({ bot, onClose }: ViewBotProps) {
         </Flex>
       </DialogContent>
       <DialogFooter>
-        <ButtonSecondary onClick={onClose}>Close</ButtonSecondary>
+        <ButtonSecondary onClick={onClose}>{uiLabel('Close')}</ButtonSecondary>
       </DialogFooter>
     </Dialog>
   );

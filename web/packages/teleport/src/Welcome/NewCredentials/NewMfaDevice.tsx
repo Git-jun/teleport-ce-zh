@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   SliderProps,
   UseTokenState,
@@ -51,7 +52,7 @@ export function NewMfaDevice({
   return (
     <div ref={refCallback}>
       <NewMfaDeviceForm
-        title="Set up Multi-Factor Authentication"
+        title={uiLabel('Set up Multi-Factor Authentication')}
         submitButtonText="Submit"
         submitAttempt={submitAttempt}
         clearSubmitAttempt={clearSubmitAttempt}

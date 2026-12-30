@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Fragment, PropsWithChildren, useEffect, useId, useState } from 'react';
 import styled, { useTheme } from 'styled-components';
 
@@ -247,9 +248,9 @@ export const SectionBox = ({
         </Flex>
         {removable && (
           <Box>
-            <HoverTooltip tipContent="Remove section">
+            <HoverTooltip tipContent={uiLabel('Remove section')}>
               <ButtonIcon
-                aria-label="Remove section"
+                aria-label={uiLabel('Remove section')}
                 disabled={isProcessing}
                 onClick={handleRemove}
               >

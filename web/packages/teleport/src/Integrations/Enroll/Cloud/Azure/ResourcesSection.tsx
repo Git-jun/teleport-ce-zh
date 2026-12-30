@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useMemo } from 'react';
 
 import { Box, Flex, Text } from 'design';
@@ -49,7 +50,10 @@ const subscriptionRule =
       return {
         valid: false,
         results: [
-          { valid: false, message: 'At least one subscription is required' },
+          {
+            valid: false,
+            message: uiLabel('At least one subscription is required'),
+          },
         ],
       };
     }
@@ -83,14 +87,16 @@ export function ResourcesSection({
     <>
       <Flex alignItems="center" fontSize={4} fontWeight="medium" mb={1}>
         <CircleNumber>3</CircleNumber>
-        Resource Types
+        {uiLabel('Resource Types')}
       </Flex>
       <Text ml={4} mb={3}>
-        Select which Azure resource types to automatically discover and enroll.
+        {uiLabel(
+          'Select which Azure resource types to automatically discover and enroll.'
+        )}
       </Text>
 
       <AzureService
-        label="Virtual Machines"
+        label={uiLabel('Virtual Machines')}
         config={vmConfig}
         onUpdate={patch => onVmChange({ ...vmConfig, ...patch })}
         allowWildcardSubscriptions={allowWildcardSubscriptions}
@@ -130,7 +136,7 @@ function AzureService({
         <Box ml={4}>
           <Box mb={3} maxWidth={432}>
             <FieldMultiInput
-              label="Match subscriptions"
+              label={uiLabel('Match subscriptions')}
               required={!allowWildcardSubscriptions}
               value={config.subscriptions}
               placeholder="11111111-2222-3333-4444-555555555555"
@@ -141,10 +147,12 @@ function AzureService({
           <Box width={400} mb={3}>
             <RegionSelect
               isMulti={true}
-              label="Match regions"
+              label={uiLabel('Match regions')}
               options={azureRegionOptions}
               value={selectedOptions}
-              placeholder={<Text color="text.main">All regions</Text>}
+              placeholder={
+                <Text color="text.main">{uiLabel('All regions')}</Text>
+              }
               onChange={options =>
                 onUpdate({
                   regions:
@@ -158,7 +166,7 @@ function AzureService({
           </Box>
           <Box mb={3} maxWidth={432}>
             <FieldMultiInput
-              label="Match resource groups"
+              label={uiLabel('Match resource groups')}
               value={config.resourceGroups}
               placeholder="my-resource-group"
               onChange={resourceGroups => onUpdate({ resourceGroups })}
@@ -169,8 +177,14 @@ function AzureService({
               legend="Match tags"
               adjective="tag"
               labels={config.tags as Label[]}
-              labelKey={{ fieldName: 'Name', placeholder: 'Environment' }}
-              labelVal={{ fieldName: 'Value', placeholder: 'production' }}
+              labelKey={{
+                fieldName: uiLabel('Name'),
+                placeholder: 'Environment',
+              }}
+              labelVal={{
+                fieldName: uiLabel('Value'),
+                placeholder: 'production',
+              }}
               setLabels={(tags: Label[]) =>
                 onUpdate({ tags: tags as AzureTag[] })
               }

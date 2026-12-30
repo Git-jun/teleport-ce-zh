@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { UiText } from 'shared/libs/webLocale';
 import { ButtonPrimary } from 'design';
 import Table, { Cell, TextCell } from 'design/DataTable';
@@ -41,19 +42,19 @@ export default function RecordingsList(props: Props) {
       data={recordings}
       columns={[
         {
-          headerText: 'Type',
+          headerText: uiLabel('Type'),
           key: 'recordingType',
           isSortable: true,
           render: ({ recordingType }) => renderIconCell(recordingType),
         },
         {
           key: 'hostname',
-          headerText: 'Name',
+          headerText: uiLabel('Name'),
           isSortable: true,
         },
         {
           key: 'users',
-          headerText: 'User(s)',
+          headerText: uiLabel('User(s)'),
           render: ({ users }) => (
             <Cell style={{ wordBreak: 'break-word' }}>{users}</Cell>
           ),
@@ -61,26 +62,26 @@ export default function RecordingsList(props: Props) {
         },
         {
           key: 'duration',
-          headerText: 'Duration',
+          headerText: uiLabel('Duration'),
           isSortable: true,
           render: ({ durationText }) => <TextCell data={durationText} />,
         },
         {
           key: 'createdDate',
-          headerText: 'Created (UTC)',
+          headerText: uiLabel('Created (UTC)'),
           isSortable: true,
           render: ({ createdDate }) => <Cell>{createdDate.toISOString()}</Cell>,
         },
         {
           key: 'sid',
-          headerText: 'Session ID',
+          headerText: uiLabel('Session ID'),
         },
         {
           altKey: 'play-btn',
           render: recording => renderPlayCell(recording, clusterId),
         },
       ]}
-      emptyText="No Recordings Found"
+      emptyText={uiLabel('No Recordings Found')}
       pagination={{ pageSize }}
       fetching={{ onFetchMore: fetchMore, fetchStatus }}
       initialSort={{

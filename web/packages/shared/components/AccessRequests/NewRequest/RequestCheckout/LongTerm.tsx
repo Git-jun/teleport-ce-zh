@@ -15,6 +15,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+import { uiLabel } from 'design/uiLabel';
 import { Alert } from 'design/Alert';
 import {
   PendingListItem,
@@ -55,7 +56,7 @@ export const LongTermGroupingErrors = <
         }
         wrapContents
       >
-        Permanent access unavailable
+        {uiLabel('Permanent access unavailable')}
       </Alert>
     );
   }
@@ -113,8 +114,10 @@ const LongTermUnavailableError = <T extends PendingListItem = PendingListItem>({
       details={message}
       wrapContents
     >
-      Permanent access is not available for{' '}
-      {plural ? 'some selected resources' : 'a selected resource'}
+      {uiLabel('Permanent access is not available for')}{' '}
+      {plural
+        ? uiLabel('some selected resources')
+        : uiLabel('a selected resource')}
     </Alert>
   );
 };
@@ -156,7 +159,8 @@ const GroupingResourcesError = <T extends PendingListItem = PendingListItem>({
       details={message}
       wrapContents
     >
-      {plural ? 'Resources' : 'Resource'} cannot be grouped for permanent access
+      {plural ? uiLabel('Resources') : uiLabel('Resource')}{' '}
+      {uiLabel('cannot be grouped for permanent access')}
     </Alert>
   );
 };

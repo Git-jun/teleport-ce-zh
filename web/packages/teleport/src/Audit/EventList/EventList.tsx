@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { UiText } from 'shared/libs/webLocale';
 import { useState } from 'react';
 
@@ -40,18 +41,18 @@ export default function EventList(props: Props) {
         columns={[
           {
             key: 'codeDesc',
-            headerText: 'Type',
+            headerText: uiLabel('Type'),
             isSortable: true,
             render: event => renderTypeCell(event),
           },
           {
             key: 'message',
-            headerText: 'Description',
+            headerText: uiLabel('Description'),
             render: renderDescCell,
           },
           {
             key: 'time',
-            headerText: 'Created (UTC)',
+            headerText: uiLabel('Created (UTC)'),
             isSortable: true,
             render: renderTimeCell,
             onSort: onSortTime,
@@ -61,7 +62,7 @@ export default function EventList(props: Props) {
             render: event => renderActionCell(event, setDetailsToShow),
           },
         ]}
-        emptyText={'No Events Found'}
+        emptyText={uiLabel('No Events Found')}
         isSearchable
         searchableProps={['code', 'codeDesc', 'time', 'user', 'message', 'id']}
         customSearchMatchers={[dateTimeMatcher(['time'])]}

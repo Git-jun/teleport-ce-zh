@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Box, Button, ButtonPrimary, Flex, H3, Indicator, Link } from 'design';
 import { Danger } from 'design/Alert';
 import Card from 'design/Card';
@@ -60,7 +61,9 @@ export default function TrustedClusters() {
   return (
     <FeatureBox>
       <FeatureHeader alignItems="center">
-        <FeatureHeaderTitle>Trusted Root Clusters</FeatureHeaderTitle>
+        <FeatureHeaderTitle>
+          {uiLabel('Trusted Root Clusters')}
+        </FeatureHeaderTitle>
         {hasClusters && (
           <Button
             intent="primary"
@@ -70,7 +73,7 @@ export default function TrustedClusters() {
             width="240px"
             onClick={() => resources.create('trusted_cluster')}
           >
-            Connect to Root Cluster
+            {uiLabel('Connect to Root Cluster')}
           </Button>
         )}
       </FeatureHeader>
@@ -126,23 +129,22 @@ export default function TrustedClusters() {
 
 const Info = props => (
   <Box {...props}>
-    <H3 mb={3}>Trusted Clusters</H3>
+    <H3 mb={3}>{uiLabel('Trusted Clusters')}</H3>
     <P>
-      Trusted Clusters allow Teleport administrators to connect multiple
-      clusters together and establish trust between them. Users of Trusted
-      Clusters can seamlessly access the resources of the leaf cluster from the
-      root cluster.
+      {uiLabel(
+        'Trusted Clusters allow Teleport administrators to connect multiple clusters together and establish trust between them. Users of Trusted Clusters can seamlessly access the resources of the leaf cluster from the root cluster.'
+      )}
     </P>
     <P mb={2}>
-      Please{' '}
+      {uiLabel('Please')}{' '}
       <Link
         color="text.main"
         href="https://goteleport.com/docs/admin-guides/management/admin/trustedclusters/"
         target="_blank"
       >
-        view our documentation
+        {uiLabel('view our documentation')}
       </Link>{' '}
-      to learn more about Trusted Clusters.
+      {uiLabel('to learn more about Trusted Clusters.')}
     </P>
   </Box>
 );
@@ -167,7 +169,7 @@ const Empty = (props: EmptyProps) => {
           disabled={props.disabled}
           title={
             props.disabled
-              ? 'You do not have access to add a trusted cluster'
+              ? uiLabel('You do not have access to add a trusted cluster')
               : ''
           }
           onClick={props.onCreate}
@@ -175,7 +177,7 @@ const Empty = (props: EmptyProps) => {
           mx="auto"
           width="240px"
         >
-          Connect to Root Cluster
+          {uiLabel('Connect to Root Cluster')}
         </ButtonPrimary>
       </Box>
     </Card>

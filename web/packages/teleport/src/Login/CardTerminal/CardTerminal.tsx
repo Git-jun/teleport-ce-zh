@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useLocation } from 'react-router';
 
 import CardIcon from 'design/CardIcon';
@@ -30,11 +31,14 @@ export function CardTerminal() {
   }
   return (
     <CardIcon
-      title="Continue in Terminal"
+      title={uiLabel('Continue in Terminal')}
       icon={<Terminal mb={3} size={64} color="accent.main" />}
     >
-      You have been authenticated{provider}.<br />
-      You can close this window and finish logging in at your terminal.
+      {uiLabel('You have been authenticated')}
+      {provider}.<br />
+      {uiLabel(
+        'You can close this window and finish logging in at your terminal.'
+      )}
     </CardIcon>
   );
 }

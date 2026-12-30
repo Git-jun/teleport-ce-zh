@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { ReactNode, useState } from 'react';
 import styled from 'styled-components';
 
@@ -167,7 +168,7 @@ export const MultiselectMenu = <T extends readonly Option<any>[]>({
               `}
               px={2}
             >
-              Select All
+              {uiLabel('Select All')}
             </ButtonSecondary>
             <ButtonSecondary
               size="small"
@@ -178,7 +179,7 @@ export const MultiselectMenu = <T extends readonly Option<any>[]>({
               `}
               px={2}
             >
-              Clear All
+              {uiLabel('Clear All')}
             </ButtonSecondary>
           </MultiselectMenuOptionsContainer>
         )}
@@ -226,7 +227,7 @@ export const MultiselectMenu = <T extends readonly Option<any>[]>({
             position="bottom"
           >
             <ButtonPrimary size="small" onClick={applyFilters}>
-              Apply Filters
+              {uiLabel('Apply Filters')}
             </ButtonPrimary>
             <ButtonSecondary
               size="small"
@@ -235,7 +236,7 @@ export const MultiselectMenu = <T extends readonly Option<any>[]>({
               `}
               onClick={cancelUpdate}
             >
-              Cancel
+              {uiLabel('Cancel')}
             </ButtonSecondary>
           </MultiselectMenuOptionsContainer>
         )}

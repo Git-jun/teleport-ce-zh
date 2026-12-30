@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import { Box } from 'design';
@@ -68,11 +69,11 @@ export function BotList({
         columns={[
           {
             key: 'name',
-            headerText: 'Bot Name',
+            headerText: uiLabel('Bot Name'),
           },
           {
             key: 'roles',
-            headerText: 'Roles',
+            headerText: uiLabel('Roles'),
             render: ({ roles }) => <LabelCell data={roles} />,
           },
           {
@@ -102,7 +103,7 @@ export function BotList({
             ),
           },
         ]}
-        emptyText="No Bots Found"
+        emptyText={uiLabel('No Bots Found')}
         row={{
           onClick: onSelect,
           getStyle: () => ({ cursor: 'pointer' }),

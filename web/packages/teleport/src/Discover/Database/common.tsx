@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Box, Mark, Label as Pill } from 'design';
 import { makeLabelTag } from 'design/formatters';
 import * as Icons from 'design/Icon';
@@ -53,32 +54,34 @@ export const Labels = ({
     <Box mb={2}>
       {!hasDbLabels && (
         <P mb={2}>
-          Since no labels were defined for the registered database from the
-          previous step, the matcher labels are defaulted to wildcards which
-          will allow this database service to match any database.
+          {uiLabel(
+            'Since no labels were defined for the registered database from the previous step, the matcher labels are defaulted to wildcards which will allow this database service to match any database.'
+          )}
         </P>
       )}
       {hasDbLabels && (
         <>
           <P>
-            The default wildcard label allows this database service to match any
-            database. If you're unsure about how label matching works in
-            Teleport, leave this for now.
+            {uiLabel(
+              "The default wildcard label allows this database service to match any database. If you're unsure about how label matching works in Teleport, leave this for now."
+            )}
           </P>
           <P mb={2}>
-            Alternatively, you can define narrower labels for identifying the
-            databases you register
+            {uiLabel(
+              'Alternatively, you can define narrower labels for identifying the databases you register'
+            )}{' '}
             {region ? (
               <span>
                 {' '}
-                in this region (<Mark>{region}</Mark>).
+                {uiLabel('in this region (')}
+                <Mark>{region}</Mark>).
               </span>
             ) : (
               '.'
             )}{' '}
-            In order to identify the database you registered in the previous
-            step, the labels you define here must match with one of its existing
-            labels:
+            {uiLabel(
+              'In order to identify the database you registered in the previous step, the labels you define here must match with one of its existing labels:'
+            )}
           </P>
           <Box mb={3}>
             {dbLabels.map((label, index) => {
@@ -106,8 +109,9 @@ export const Labels = ({
         {showLabelMatchErr && (
           <TextIcon>
             <Icons.Warning size="medium" ml={1} mr={2} color="error.main" />
-            The matcher labels must be able to match with the labels defined for
-            the registered database. Use wildcards to match with any labels.
+            {uiLabel(
+              'The matcher labels must be able to match with the labels defined for the registered database. Use wildcards to match with any labels.'
+            )}
           </TextIcon>
         )}
       </Box>

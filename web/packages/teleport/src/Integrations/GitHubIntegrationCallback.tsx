@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useMutation } from '@tanstack/react-query';
 import { ReactNode, useEffect } from 'react';
 import { useLocation } from 'react-router';
@@ -72,10 +73,10 @@ export function GitHubIntegrationCallbackView({
 }) {
   if (processing) {
     return (
-      <GitHubIntegrationCallbackCard title="Authorizing with GitHub">
+      <GitHubIntegrationCallbackCard title={uiLabel('Authorizing with GitHub')}>
         <Box textAlign="center">
           <Indicator size="large" delay="none" />
-          <P1 mt={3}>Please wait...</P1>
+          <P1 mt={3}>{uiLabel('Please wait...')}</P1>
         </Box>
       </GitHubIntegrationCallbackCard>
     );
@@ -83,7 +84,9 @@ export function GitHubIntegrationCallbackView({
 
   if (error) {
     return (
-      <GitHubIntegrationCallbackCard title="GitHub Authorization Failed">
+      <GitHubIntegrationCallbackCard
+        title={uiLabel('GitHub Authorization Failed')}
+      >
         <Alert mt={2} mb={4}>
           {error}
         </Alert>
@@ -92,9 +95,11 @@ export function GitHubIntegrationCallbackView({
   }
 
   return (
-    <GitHubIntegrationCallbackCard title="Authorization Complete">
+    <GitHubIntegrationCallbackCard title={uiLabel('Authorization Complete')}>
       <P1 textAlign="center">
-        Your GitHub account has been linked. You may close this tab.
+        {uiLabel(
+          'Your GitHub account has been linked. You may close this tab.'
+        )}
       </P1>
     </GitHubIntegrationCallbackCard>
   );

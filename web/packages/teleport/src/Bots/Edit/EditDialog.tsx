@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
@@ -138,7 +139,7 @@ export function EditDialog(props: {
   return (
     <Dialog open onClose={onCancel}>
       <DialogHeader>
-        <DialogTitle>Edit Bot</DialogTitle>
+        <DialogTitle>{uiLabel('Edit Bot')}</DialogTitle>
       </DialogHeader>
       <Validation>
         {({ validator }) => (
@@ -164,18 +165,22 @@ export function EditDialog(props: {
 
               {error ? (
                 <Alert kind="danger" details={error.message}>
-                  Failed to fetch bot
+                  {uiLabel('Failed to fetch bot')}
                 </Alert>
               ) : undefined}
 
               {isSuccess && data === null && (
-                <Alert kind="warning">Bot {botName} does not exist</Alert>
+                <Alert kind="warning">
+                  {uiLabel('Bot')} {botName} {uiLabel('does not exist')}
+                </Alert>
               )}
 
               {missingPermissions.length ? (
                 <Alert kind="info">
-                  You do not have permission to edit this bot. Missing role
-                  permissions: <code>{missingPermissions.join(', ')}</code>
+                  {uiLabel(
+                    'You do not have permission to edit this bot. Missing role permissions:'
+                  )}{' '}
+                  <code>{missingPermissions.join(', ')}</code>
                 </Alert>
               ) : undefined}
 
@@ -188,34 +193,34 @@ export function EditDialog(props: {
                 }}
               >
                 <Alert kind="info" width={'100%'}>
-                  Updates to a bot&apos;s identity take effect when tbot next
-                  renews its certificates. By default, this happens every 20
-                  minutes.
+                  {uiLabel(
+                    "Updates to a bot's identity take effect when tbot next renews its certificates. By default, this happens every 20 minutes."
+                  )}
                 </Alert>
 
                 <FieldInput
-                  label="Name"
-                  placeholder="Name"
+                  label={uiLabel('Name')}
+                  placeholder={uiLabel('Name')}
                   value={data?.name ?? ''}
                   readonly={true}
-                  helperText={'Bot name cannot be changed'}
+                  helperText={uiLabel('Bot name cannot be changed')}
                 />
                 <FieldTextArea
-                  label="Description"
-                  placeholder="Description"
+                  label={uiLabel('Description')}
+                  placeholder={uiLabel('Description')}
                   value={selectedDescription ?? data?.description ?? ''}
                   onChange={e => setSelectedDescription(e.target.value)}
                   rule={requiredMaxLength(
                     'Description must be 200 characters or shorter.',
                     200
                   )}
-                  helperText={'200 characters maximum'}
+                  helperText={uiLabel('200 characters maximum')}
                 />
                 <FieldSelectAsync
                   menuPosition="fixed"
-                  label="Roles"
+                  label={uiLabel('Roles')}
                   rule={requiredField('At least one role is required')}
-                  placeholder="Click to select roles"
+                  placeholder={uiLabel('Click to select roles')}
                   isSearchable
                   isMulti
                   isClearable={false}
@@ -236,7 +241,7 @@ export function EditDialog(props: {
                       label: r.name,
                     }));
                   }}
-                  noOptionsMessage={() => 'No roles found'}
+                  noOptionsMessage={() => uiLabel('No roles found')}
                   elevated={true}
                 />
                 <Box mb={3}>
@@ -259,14 +264,14 @@ export function EditDialog(props: {
                     }
                     setConfiguredTraits={setSelectedTraits}
                     isLoading={false}
-                    label="Traits"
+                    label={uiLabel('Traits')}
                     addActionLabel="Add trait"
                     addActionSubsequentLabel="Add another trait"
                     autoFocus={false}
                   />
                 </Box>
                 <FieldInput
-                  label="Max session duration"
+                  label={uiLabel('Max session duration')}
                   rule={requiredField('Max session duration is required')}
                   value={
                     selectedMaxSessionDuration ??
@@ -277,15 +282,15 @@ export function EditDialog(props: {
                     })
                   }
                   onChange={e => setSelectedMaxSessionDuration(e.target.value)}
-                  helperText={
+                  helperText={uiLabel(
                     'A duration string such as 12h, 2h 45m, 43200s. Valid time units are h, m and s. Maximum is 24h'
-                  }
+                  )}
                 />
               </div>
 
               {saveError ? (
                 <Alert kind="danger" details={saveError.message}>
-                  Failed to save changes
+                  {uiLabel('Failed to save changes')}
                 </Alert>
               ) : undefined}
             </DialogContent>
@@ -297,13 +302,13 @@ export function EditDialog(props: {
                     isLoading || isSubmitting || !hasEditPermission || !isDirty
                   }
                 >
-                  Save
+                  {uiLabel('Save')}
                 </ButtonPrimary>
                 <ButtonSecondary
                   disabled={isLoading || isSubmitting}
                   onClick={onCancel}
                 >
-                  Cancel
+                  {uiLabel('Cancel')}
                 </ButtonSecondary>
               </Flex>
             </DialogFooter>

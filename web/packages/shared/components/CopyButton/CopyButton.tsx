@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { MouseEventHandler, useEffect, useRef, useState } from 'react';
 
 import Box, { BoxProps } from 'design/Box';
@@ -72,7 +73,7 @@ export function CopyButton(
           ref={copyAnchorEl}
           size={0}
           onClick={handleCopy}
-          aria-label="copy"
+          aria-label={uiLabel('copy')}
           type="button"
         >
           {copiedText === copySuccess ? (

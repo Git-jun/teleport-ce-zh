@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState, type JSX } from 'react';
 import styled from 'styled-components';
 
@@ -113,21 +114,22 @@ export function ConnectGitHub({ nextStep, prevStep }: FlowStepProps) {
       <Validation>
         {({ validator }) => (
           <Box mt="3">
-            <H2 mb="3">Step 2: Input Your GitHub Account Info</H2>
+            <H2 mb="3">{uiLabel('Step 2: Input Your GitHub Account Info')}</H2>
             <Text mb="3">
-              These fields will be combined with your bot's permissions to
-              create a join token and generate a sample GitHub Actions file.
+              {uiLabel(
+                "These fields will be combined with your bot's permissions to create a join token and generate a sample GitHub Actions file."
+              )}
             </Text>
 
             {repoRules.map((rule, i) => (
               <Card p="4" maxWidth="540px" key={i} mb="4">
                 <Box>
                   <Flex alignItems="center" justifyContent="space-between">
-                    <Text bold>GitHub Repository Access:</Text>
+                    <Text bold>{uiLabel('GitHub Repository Access:')}</Text>
                     {i > 0 && (
                       <ButtonIcon
                         size={1}
-                        title="Remove Rule"
+                        title={uiLabel('Remove Rule')}
                         onClick={() =>
                           setRepoRules(
                             repoRules.filter((r, index) => index !== i)
@@ -139,7 +141,9 @@ export function ConnectGitHub({ nextStep, prevStep }: FlowStepProps) {
                     )}
                   </Flex>
                   <FormItem>
-                    <Text mt="3">Full URL to Your Repository*</Text>
+                    <Text mt="3">
+                      {uiLabel('Full URL to Your Repository*')}
+                    </Text>
                     <FieldInput
                       disabled={isLoading}
                       rule={requireValidRepository}
@@ -156,7 +160,7 @@ export function ConnectGitHub({ nextStep, prevStep }: FlowStepProps) {
                     <Flex>
                       <Box width="100%">
                         <Text>
-                          Git Ref <OptionalFieldText />
+                          {uiLabel('Git Ref')} <OptionalFieldText />
                         </Text>
                         <Input
                           disabled={isLoading}
@@ -167,7 +171,7 @@ export function ConnectGitHub({ nextStep, prevStep }: FlowStepProps) {
                         />
                       </Box>
                       <Box minWidth="160px">
-                        <Text ml="1">Ref Type</Text>
+                        <Text ml="1">{uiLabel('Ref Type')}</Text>
                         <RefTypeSelect
                           isDisabled={isLoading}
                           isMulti={false}
@@ -182,7 +186,7 @@ export function ConnectGitHub({ nextStep, prevStep }: FlowStepProps) {
 
                   <FormItem>
                     <Text>
-                      Name of the GitHub Actions Workflow
+                      {uiLabel('Name of the GitHub Actions Workflow')}{' '}
                       <OptionalFieldText />
                     </Text>
                     <FieldInput
@@ -197,7 +201,7 @@ export function ConnectGitHub({ nextStep, prevStep }: FlowStepProps) {
 
                   <FormItem>
                     <Text>
-                      Environment <OptionalFieldText />
+                      {uiLabel('Environment')} <OptionalFieldText />
                     </Text>
                     <Input
                       disabled={isLoading}
@@ -211,7 +215,7 @@ export function ConnectGitHub({ nextStep, prevStep }: FlowStepProps) {
 
                   <Box>
                     <Text>
-                      Restrict to a GitHub User
+                      {uiLabel('Restrict to a GitHub User')}{' '}
                       <OptionalFieldText />{' '}
                     </Text>
                     <Input
@@ -225,7 +229,9 @@ export function ConnectGitHub({ nextStep, prevStep }: FlowStepProps) {
                       fontSize="1"
                       style={{ fontStyle: 'italic' }}
                     >
-                      If left blank, any GitHub user can trigger the workflow
+                      {uiLabel(
+                        'If left blank, any GitHub user can trigger the workflow'
+                      )}
                     </Text>
                   </Box>
                 </Box>
@@ -237,7 +243,7 @@ export function ConnectGitHub({ nextStep, prevStep }: FlowStepProps) {
               )}
               {hostError && <Alert kind="danger">{hostError}</Alert>}
               <ButtonSecondary disabled={isLoading} onClick={addEmptyRepoRule}>
-                + Add Another Set of Repository Rules
+                {uiLabel('+ Add Another Set of Repository Rules')}
               </ButtonSecondary>
             </Box>
             <FlowButtons
@@ -284,15 +290,16 @@ const OptionalFieldText = () => (
     fontSize="1"
   >
     {' '}
-    (optional)
+    {uiLabel('(optional)')}
   </Text>
 );
 
 const MultipleHostsError = () => {
   return (
     <Text>
-      All repositories must be in the same host. Please create different bots
-      for each host.
+      {uiLabel(
+        'All repositories must be in the same host. Please create different bots for each host.'
+      )}
     </Text>
   );
 };
@@ -300,10 +307,11 @@ const MultipleHostsError = () => {
 const EnterpriseHostError = () => {
   return (
     <Box>
-      GitHub Enterprise Server Host requires Teleport Enterprise. Please use a
-      repository hosted at github.com or{' '}
+      {uiLabel(
+        'GitHub Enterprise Server Host requires Teleport Enterprise. Please use a repository hosted at github.com or'
+      )}{' '}
       <Link target="_blank" href="https://goteleport.com/signup/enterprise/">
-        contact us
+        {uiLabel('contact us')}
       </Link>
       .
     </Box>
@@ -318,7 +326,7 @@ const InvalidHostError = ({
 }) => {
   return (
     <Box>
-      Invalid address {rule}: {getErrorMessage(error)}
+      {uiLabel('Invalid address')} {rule}: {getErrorMessage(error)}
     </Box>
   );
 };

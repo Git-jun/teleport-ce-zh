@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Box, ButtonSecondary, Link, Text } from 'design';
 import Dialog, {
   DialogContent,
@@ -61,9 +62,9 @@ export function ConnectDialog({
       <DialogContent gap={4}>
         <Box>
           <Text bold as="span">
-            Step 1
+            {uiLabel('Step 1')}
           </Text>
-          {' - Log in to Teleport'}
+          {uiLabel('- Log in to Teleport')}
           <TextSelectCopy
             mt="1"
             mb="2"
@@ -77,29 +78,35 @@ export function ConnectDialog({
         </Box>
         <Box>
           <Text bold as="span">
-            Step 2
+            {uiLabel('Step 2')}
           </Text>
-          {' - Clone or configure a repository'}
+          {uiLabel('- Clone or configure a repository')}
           <br />
-          {'To clone a new repository, find the SSH URL of the repository on '}
+          {uiLabel(
+            'To clone a new repository, find the SSH URL of the repository on'
+          )}
           <Link href={repoURL} target="_blank">
             github.com
           </Link>
-          {', and then'}
+          {uiLabel(', and then')}
           <TextSelectCopy
             mt="1"
             mb="2"
             text="tsh git clone <git-clone-ssh-url>"
           />
-          To configure an existing Git repository, go to the repository and then
+          {uiLabel(
+            'To configure an existing Git repository, go to the repository and then'
+          )}{' '}
           <TextSelectCopy mt="1" mb="2" text="tsh git config update" />
         </Box>
         <Box>
-          Once the repository is cloned or configured, use 'git' as normal.
+          {uiLabel(
+            "Once the repository is cloned or configured, use 'git' as normal."
+          )}
         </Box>
       </DialogContent>
       <DialogFooter>
-        <ButtonSecondary onClick={onClose}>Close</ButtonSecondary>
+        <ButtonSecondary onClick={onClose}>{uiLabel('Close')}</ButtonSecondary>
       </DialogFooter>
     </Dialog>
   );

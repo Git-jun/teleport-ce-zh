@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useMemo } from 'react';
 import { NavLink } from 'react-router-dom';
 
@@ -65,7 +66,7 @@ export function ViewInPolicyButton({ event }: { event: Event }) {
       size="small"
       style={{ whiteSpace: 'nowrap' }}
     >
-      View in Identity Security
+      {uiLabel('View in Identity Security')}
     </ButtonBorder>
   );
 }

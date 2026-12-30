@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   keepPreviousData,
   useMutation,
@@ -211,8 +212,10 @@ export function Access() {
             onClick: history.goBack,
           }}
         >
-          You do not have permission to enroll integrations. Missing role
-          permissions: <code>integrations.create</code>
+          {uiLabel(
+            'You do not have permission to enroll integrations. Missing role permissions:'
+          )}{' '}
+          <code>integrations.create</code>
         </Alert>
       </FeatureBox>
     );
@@ -234,7 +237,7 @@ export function Access() {
             onClick: history.goBack,
           }}
         >
-          Missing form data, please try again.
+          {uiLabel('Missing form data, please try again.')}
         </Alert>
       </FeatureBox>
     );
@@ -249,7 +252,7 @@ export function Access() {
           onClick: history.goBack,
         }}
       >
-        Unable to edit integration: {editError.name}
+        {uiLabel('Unable to edit integration:')} {editError.name}
       </Alerts.Danger>
     );
   }
@@ -257,7 +260,7 @@ export function Access() {
   return (
     <>
       <Flex mt={3} justifyContent="space-between" alignItems="center">
-        <H2>Configure Access</H2>
+        <H2>{uiLabel('Configure Access')}</H2>
         <InfoGuideButton
           config={{
             guide: <Guide />,
@@ -266,19 +269,19 @@ export function Access() {
       </Flex>
       <Box>
         <P2 mb={3}>
-          Import and synchronize AWS IAM Roles Anywhere Profiles into Teleport.
-          Imported Profiles will be available as Resources with each Role
-          available as an account.
+          {uiLabel(
+            'Import and synchronize AWS IAM Roles Anywhere Profiles into Teleport. Imported Profiles will be available as Resources with each Role available as an account.'
+          )}
         </P2>
       </Box>
       {!edit && status !== 'success' && intervalMs && (
         <Alerts.Info details="It may take a moment for your integration to be ready before configuring access. This page will reload when ready.">
-          We&#39;re creating your integration
+          {uiLabel('We&#39;re creating your integration')}
         </Alerts.Info>
       )}
       {status === 'error' && !isNotFoundErr && (
         <Alerts.Danger details={error.message}>
-          Error: {error.name}
+          {uiLabel('Error:')} {error.name}
         </Alerts.Danger>
       )}
       {/* only show the indicator for the first fetch */}
@@ -302,7 +305,7 @@ export function Access() {
       )}
       {update.error && (
         <Alerts.Danger details={update.error?.message} mt={2}>
-          Error: {update.error.name}
+          {uiLabel('Error:')} {update.error.name}
         </Alerts.Danger>
       )}
       <Flex gap={3} mt={3}>
@@ -311,11 +314,11 @@ export function Access() {
           onClick={() => update.mutate()}
           disabled={status !== 'success'}
         >
-          {edit ? 'Update Sync' : 'Enable Sync'}
+          {edit ? uiLabel('Update Sync') : uiLabel('Enable Sync')}
         </ButtonPrimary>
         {edit && (
           <ButtonSecondary onClick={history.goBack} width="100px">
-            Cancel
+            {uiLabel('Cancel')}
           </ButtonSecondary>
         )}
       </Flex>
@@ -328,7 +331,7 @@ function ProfilesEmptyState() {
     <CardTile alignItems="center" gap={4}>
       <ResourceIcon name="awsidentityandaccessmanagementiam" width="164px" />
       <Flex flexDirection="column" alignItems="center">
-        <H3 mb={1}>No AWS IAM Roles Anywhere Profiles Found</H3>
+        <H3 mb={1}>{uiLabel('No AWS IAM Roles Anywhere Profiles Found')}</H3>
       </Flex>
       <Flex gap={3}>
         <ButtonPrimary
@@ -337,10 +340,11 @@ function ProfilesEmptyState() {
           target="blank"
           href={rolesAnywhereCreateProfile}
         >
-          Create AWS Profiles
-          <Icons.NewTab size="small" />
+          {uiLabel('Create AWS Profiles')} <Icons.NewTab size="small" />
         </ButtonPrimary>
-        <ButtonBorder intent="primary">Refresh AWS Profiles</ButtonBorder>
+        <ButtonBorder intent="primary">
+          {uiLabel('Refresh AWS Profiles')}
+        </ButtonBorder>
       </Flex>
     </CardTile>
   );

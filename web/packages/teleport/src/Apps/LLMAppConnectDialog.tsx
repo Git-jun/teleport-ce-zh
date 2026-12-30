@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Fragment, ReactNode } from 'react';
 
 import { ButtonSecondary, Stack, Text } from 'design';
@@ -161,12 +162,14 @@ export function LLMAppConnectDialog(props: { app: App; onClose: () => void }) {
       open={true}
     >
       <DialogHeader mb={4}>
-        <DialogTitle>Using your {spec.name} inference resource</DialogTitle>
+        <DialogTitle>
+          {uiLabel('Using your')} {spec.name} {uiLabel('inference resource')}
+        </DialogTitle>
       </DialogHeader>
 
       <DialogContent>
         <Stack gap={4} fullWidth>
-          <Step number={stepNumber++} title="Log into Teleport.">
+          <Step number={stepNumber++} title={uiLabel('Log into Teleport.')}>
             <TextSelectCopy
               text={generateTshLoginCommand({
                 authType,
@@ -179,15 +182,16 @@ export function LLMAppConnectDialog(props: { app: App; onClose: () => void }) {
 
           <Step
             number={stepNumber++}
-            title="Start a local proxy for the inference endpoint."
+            title={uiLabel('Start a local proxy for the inference endpoint.')}
           >
             <TextSelectCopy
               text={`tsh proxy app ${app.name} --port ${LOCAL_PROXY_PORT}`}
             />
             <Text color="text.slightlyMuted">
-              This listens on {localProxyURL}. Every request is authenticated
-              and audited by Teleport, which also injects the provider API key -
-              so no real key is needed locally.
+              {uiLabel('This listens on')} {localProxyURL}
+              {uiLabel(
+                '. Every request is authenticated and audited by Teleport, which also injects the provider API key - so no real key is needed locally.'
+              )}
             </Text>
           </Step>
 
@@ -218,7 +222,9 @@ export function LLMAppConnectDialog(props: { app: App; onClose: () => void }) {
       </DialogContent>
 
       <DialogFooter>
-        <ButtonSecondary onClick={props.onClose}>Close</ButtonSecondary>
+        <ButtonSecondary onClick={props.onClose}>
+          {uiLabel('Close')}
+        </ButtonSecondary>
       </DialogFooter>
     </Dialog>
   );

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useMemo, useState } from 'react';
 import { useHistory } from 'react-router';
 import { Link as InternalRouteLink } from 'react-router-dom';
@@ -69,9 +70,7 @@ type Props = {
 };
 
 export type IntegrationLike =
-  | Integration
-  | Plugin
-  | ExternalAuditStorageIntegration;
+  Integration | Plugin | ExternalAuditStorageIntegration;
 
 // statusKinds are the integration types with status pages; we enable clicking on the row directly to route to the view
 const statusKinds = [
@@ -159,13 +158,13 @@ export function IntegrationList(props: Props) {
           },
           {
             key: 'name',
-            headerText: 'Name',
+            headerText: uiLabel('Name'),
             isSortable: true,
             render: item => <NameCell item={item} />,
           },
           {
             key: 'statusCode',
-            headerText: 'Status',
+            headerText: uiLabel('Status'),
             isSortable: true,
             onSort: sortByStatus,
             render: item => (
@@ -176,12 +175,12 @@ export function IntegrationList(props: Props) {
           },
           {
             key: 'summary',
-            headerText: 'Issues',
+            headerText: uiLabel('Issues'),
             render: item => <IssuesCell integration={item} />,
           },
           {
             key: 'details',
-            headerText: 'Details',
+            headerText: uiLabel('Details'),
             render: item => <DetailsCell integration={item} />,
           },
           {
@@ -210,7 +209,7 @@ export function IntegrationList(props: Props) {
                             item.name
                           )}
                         >
-                          View Status
+                          {uiLabel('View Status')}
                         </MenuItem>
                       )}
                       {item.kind === 'msteams' && (
@@ -218,11 +217,11 @@ export function IntegrationList(props: Props) {
                           disabled={downloadAttempt.status === 'processing'}
                           onClick={() => download(clusterId, item.name)}
                         >
-                          Download app.zip
+                          {uiLabel('Download app.zip')}
                         </MenuItem>
                       )}
                       <MenuItem onClick={() => props.onDeletePlugin(item)}>
-                        Delete...
+                        {uiLabel('Delete...')}
                       </MenuItem>
                     </MenuButton>
                   </Cell>
@@ -240,7 +239,7 @@ export function IntegrationList(props: Props) {
                             props.integrationOps.onEditIntegration(item)
                           }
                         >
-                          Edit...
+                          {uiLabel('Edit...')}
                         </MenuItem>
                       )}
                       <MenuItem
@@ -248,7 +247,7 @@ export function IntegrationList(props: Props) {
                           props.integrationOps.onDeleteIntegration(item)
                         }
                       >
-                        Delete...
+                        {uiLabel('Delete...')}
                       </MenuItem>
                     </MenuButton>
                   </Cell>
@@ -269,14 +268,14 @@ export function IntegrationList(props: Props) {
                           state: { continueDraft: true },
                         }}
                       >
-                        Continue Setup...
+                        {uiLabel('Continue Setup...')}
                       </MenuItem>
                       <MenuItem
                         onClick={() =>
                           props.onDeleteExternalAuditStorage('draft')
                         }
                       >
-                        Delete...
+                        {uiLabel('Delete...')}
                       </MenuItem>
                     </MenuButton>
                   </Cell>
@@ -292,7 +291,7 @@ export function IntegrationList(props: Props) {
                         props.onDeleteExternalAuditStorage('cluster')
                       }
                     >
-                      Delete...
+                      {uiLabel('Delete...')}
                     </MenuItem>
                   </MenuButton>
                 </Cell>
@@ -300,7 +299,7 @@ export function IntegrationList(props: Props) {
             },
           },
         ]}
-        emptyText="No Results Found"
+        emptyText={uiLabel('No Results Found')}
       />
     </>
   );
@@ -444,7 +443,8 @@ const IssuesCell = ({ integration }: { integration: IntegrationLike }) => {
               </TaskUL>
               {issueCount > showTopX && (
                 <Text>
-                  and {(issueCount - showTopX).toLocaleString()} more...
+                  {uiLabel('and')} {(issueCount - showTopX).toLocaleString()}{' '}
+                  {uiLabel('more...')}
                 </Text>
               )}
             </Box>
@@ -510,12 +510,13 @@ const DetailsCell = ({ integration }: { integration: IntegrationLike }) => {
             tipContent={
               <Box>
                 <Text fontWeight={600}>
-                  {rc.found.toLocaleString()} Resources Found
+                  {rc.found.toLocaleString()} {uiLabel('Resources Found')}
                 </Text>
                 <Flex alignItems="center" mt={1} gap={1}>
                   <CircleCheck size="small" color="success.main" />
                   <Text>
-                    {rc.enrolled.toLocaleString()} enrolled ({enrolledPct})
+                    {rc.enrolled.toLocaleString()} {uiLabel('enrolled (')}
+                    {enrolledPct})
                   </Text>
                 </Flex>
                 {hasFailures && (
@@ -523,12 +524,14 @@ const DetailsCell = ({ integration }: { integration: IntegrationLike }) => {
                     <Flex alignItems="center" gap={1}>
                       <CircleCross size="small" color="error.main" />
                       <Text>
-                        {rc.failed.toLocaleString()} failed ({failedPct})
+                        {rc.failed.toLocaleString()} {uiLabel('failed (')}
+                        {failedPct})
                       </Text>
                     </Flex>
                     <Text mt={1}>
-                      For more information on failures, please check the
-                      integration overview.
+                      {uiLabel(
+                        'For more information on failures, please check the integration overview.'
+                      )}
                     </Text>
                   </>
                 )}
@@ -536,7 +539,8 @@ const DetailsCell = ({ integration }: { integration: IntegrationLike }) => {
             }
           >
             <PointerFlex inline gap={1}>
-              {rc.enrolled.toLocaleString()} Resources enrolled ({enrolledPct})
+              {rc.enrolled.toLocaleString()} {uiLabel('Resources enrolled (')}
+              {enrolledPct})
             </PointerFlex>
           </HoverTooltip>
         );

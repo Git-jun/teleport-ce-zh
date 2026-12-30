@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { type JSX } from 'react';
 import styled from 'styled-components';
 
@@ -101,7 +102,7 @@ export function LatencyDiagnostic({
   return (
     <MenuIcon
       Icon={props => <Icons.Wifi {...props} size="large" />}
-      tooltip="Network Connection"
+      tooltip={uiLabel('Network Connection')}
       buttonIconProps={{
         color: colors.total,
         // square highlight instead of default circle
@@ -110,7 +111,7 @@ export function LatencyDiagnostic({
     >
       <Container>
         <Flex gap={5} flexDirection="column">
-          <H2>Network Connection</H2>
+          <H2>{uiLabel('Network Connection')}</H2>
 
           <Flex alignItems="center">
             <IconContainer
@@ -141,7 +142,7 @@ export function LatencyDiagnostic({
                   textAlign="center"
                   color={colors.total}
                 >
-                  Connecting
+                  {uiLabel('Connecting')}
                 </Text>
               )}
 
@@ -159,7 +160,8 @@ export function LatencyDiagnostic({
 
               {latency !== undefined && (
                 <Text bold fontSize={2} textAlign="center" color={colors.total}>
-                  Total Latency: {latency.client + latency.server}ms
+                  {uiLabel('Total Latency:')} {latency.client + latency.server}
+                  ms
                 </Text>
               )}
             </Flex>

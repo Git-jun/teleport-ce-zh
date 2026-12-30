@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Box, ButtonPrimary, Flex } from 'design';
@@ -63,7 +64,7 @@ export const SaveButton = ({
             (!isEditing && !roleAccess.create)
           }
         >
-          {isEditing ? 'Save Changes' : 'Create Role'}
+          {isEditing ? uiLabel('Save Changes') : uiLabel('Create Role')}
         </ButtonPrimary>
       </HoverTooltip>
     </Box>
@@ -78,7 +79,7 @@ export const PreviewButton = ({
   onClick(): void;
 }) => (
   <ButtonPrimary size="large" width="50%" disabled={disabled} onClick={onClick}>
-    Preview
+    {uiLabel('Preview')}
   </ButtonPrimary>
 );
 

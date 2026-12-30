@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { ButtonIcon, Flex, Text } from 'design';
@@ -85,7 +86,7 @@ export function FileTransferStateless(props: FileTransferStatelessProps) {
 
 function ButtonClose(props: { onClick(): void }) {
   return (
-    <ButtonIcon title="Close" onClick={props.onClick}>
+    <ButtonIcon title={uiLabel('Close')} onClick={props.onClick}>
       <CloseIcon size="medium" />
     </ButtonIcon>
   );

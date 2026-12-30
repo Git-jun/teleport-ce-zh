@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React from 'react';
 import { useLocation } from 'react-router';
 import { Prompt } from 'react-router-dom';
@@ -114,7 +115,9 @@ function DiscoverContent() {
         <Prompt
           message={nextLocation => {
             if (nextLocation.pathname === cfg.routes.discover) return true;
-            return 'Are you sure you want to exit the "Enroll New Resource” workflow? You’ll have to start from the beginning next time.';
+            return uiLabel(
+              'Are you sure you want to exit the "Enroll New Resource” workflow? You’ll have to start from the beginning next time.'
+            );
           }}
           when={
             viewConfig.shouldPrompt

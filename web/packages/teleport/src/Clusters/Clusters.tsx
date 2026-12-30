@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect, useState } from 'react';
 
 import { Box, Indicator } from 'design';
@@ -69,7 +70,7 @@ export function ClusterListPage() {
   return (
     <FeatureBox>
       <FeatureHeader alignItems="center">
-        <FeatureHeaderTitle>Manage Clusters</FeatureHeaderTitle>
+        <FeatureHeaderTitle>{uiLabel('Manage Clusters')}</FeatureHeaderTitle>
       </FeatureHeader>
       {attempt.status === 'processing' && (
         <Box textAlign="center" m={10}>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import Box from 'design/Box';
@@ -54,11 +55,15 @@ export function CtaConnectors() {
         </CTALogo>
       </CTALogosContainer>
       <Flex flexDirection="column" gap={2}>
-        <H2>Unlock OIDC & SAML Single Sign-On with Teleport Enterprise</H2>
+        <H2>
+          {uiLabel(
+            'Unlock OIDC & SAML Single Sign-On with Teleport Enterprise'
+          )}
+        </H2>
         <Subtitle2 color="text.slightlyMuted">
-          Connect your identity provider to streamline employee onboarding,
-          simplify compliance, and monitor access patterns against a single
-          source of truth.
+          {uiLabel(
+            'Connect your identity provider to streamline employee onboarding, simplify compliance, and monitor access patterns against a single source of truth.'
+          )}
         </Subtitle2>
         <ButtonLockedFeature
           event={CtaEvent.CTA_AUTH_CONNECTOR}
@@ -70,7 +75,7 @@ export function CtaConnectors() {
           mt={1}
         >
           <RocketLaunch size="small" mr={2} />
-          Upgrade to Enterprise
+          {uiLabel('Upgrade to Enterprise')}
         </ButtonLockedFeature>
       </Flex>
     </AuthConnectorsCTABox>

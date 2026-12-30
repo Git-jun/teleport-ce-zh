@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
@@ -64,7 +65,7 @@ export const ExternalAuditStorageCta = (props: BoxProps) => {
       css={`
         grid-column: span 2;
         @media screen and (max-width: ${props =>
-          props.theme.breakpoints.mobile}) {
+            props.theme.breakpoints.mobile}) {
           grid-column: auto;
         }
       `}
@@ -73,7 +74,7 @@ export const ExternalAuditStorageCta = (props: BoxProps) => {
         justifyContent="space-between"
         css={`
           @media screen and (max-width: ${props =>
-            props.theme.breakpoints.mobile}) {
+              props.theme.breakpoints.mobile}) {
             flex-direction: column;
             gap: ${props => props.theme.space[3]}px;
           }
@@ -82,7 +83,7 @@ export const ExternalAuditStorageCta = (props: BoxProps) => {
         <Flex mr="4" alignItems="center">
           <Icons.Server size="medium" mr="3" />
           <Box>
-            <Text bold>External Audit Storage</Text>
+            <Text bold>{uiLabel('External Audit Storage')}</Text>
             <Text style={{ display: 'inline' }}>
               {`Connect your own AWS account to store audit logs and session recordings on your own infrastructure${
                 featureEnabled ? '' : ' with Teleport Enterprise'
@@ -95,7 +96,9 @@ export const ExternalAuditStorageCta = (props: BoxProps) => {
             featureEnabled={featureEnabled}
             userHasAccess={userHasAccess}
           />
-          <ButtonSecondary onClick={handleDismiss}>Dismiss</ButtonSecondary>
+          <ButtonSecondary onClick={handleDismiss}>
+            {uiLabel('Dismiss')}
+          </ButtonSecondary>
         </Flex>
       </Flex>
     </CtaContainer>
@@ -110,7 +113,7 @@ function CtaButton(props: { featureEnabled: boolean; userHasAccess: boolean }) {
         size="medium"
         event={CtaEvent.CTA_EXTERNAL_AUDIT_STORAGE}
       >
-        Contact Sales
+        {uiLabel('Contact Sales')}
       </ButtonLockedFeature>
     );
   }
@@ -120,8 +123,9 @@ function CtaButton(props: { featureEnabled: boolean; userHasAccess: boolean }) {
       tipContent={
         props.userHasAccess
           ? ''
-          : `Insufficient permissions. Reach out to your Teleport administrator
-    to request External Audit Storage permissions.`
+          : uiLabel(
+              'Insufficient permissions. Reach out to your Teleport administrator to request External Audit Storage permissions.'
+            )
       }
     >
       <ButtonPrimary
@@ -129,7 +133,7 @@ function CtaButton(props: { featureEnabled: boolean; userHasAccess: boolean }) {
         to={cfg.getIntegrationEnrollRoute(IntegrationKind.ExternalAuditStorage)}
         disabled={!props.userHasAccess}
       >
-        Connect your AWS storage
+        {uiLabel('Connect your AWS storage')}
       </ButtonPrimary>
     </HoverTooltip>
   );

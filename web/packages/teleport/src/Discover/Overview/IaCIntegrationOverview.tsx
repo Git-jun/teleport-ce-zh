@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useQuery } from '@tanstack/react-query';
 import { formatDistanceStrict, formatDistanceToNowStrict } from 'date-fns';
 import { useEffect, useState } from 'react';
@@ -110,7 +111,10 @@ export function IaCIntegrationOverview() {
     <FeatureBox maxWidth="1400px" pt={3}>
       <Flex alignItems="center" justifyContent="space-between" mb={4}>
         <Flex alignItems="center">
-          <HoverTooltip placement="bottom" tipContent="Back to Integrations">
+          <HoverTooltip
+            placement="bottom"
+            tipContent={uiLabel('Back to Integrations')}
+          >
             <ButtonIcon as={RouterLink} to={cfg.routes.integrations} mr={2}>
               <ArrowLeft size="medium" />
             </ButtonIcon>
@@ -127,7 +131,7 @@ export function IaCIntegrationOverview() {
           </Flex>
         </Flex>
         <ButtonPrimary as={RouterLink} to={settingsPath} size="small">
-          Edit configuration
+          {uiLabel('Edit configuration')}
         </ButtonPrimary>
       </Flex>
 
@@ -196,28 +200,29 @@ function IntegrationHealthCard({
   return (
     <Card p={4}>
       <Flex alignItems="center" justifyContent="space-between" mb={3}>
-        <H2>Integration Health</H2>
+        <H2>{uiLabel('Integration Health')}</H2>
       </Flex>
 
       <Flex alignItems="center" gap={2} mb={hasIssues ? 4 : 0}>
-        <Text typography="body2">Status:</Text>
+        <Text typography="body2">{uiLabel('Status:')}</Text>
         {hasIssues ? (
           <Flex alignItems="center" gap={2}>
             <StatusBadge kind="warning" variant="filled-tonal">
-              Needs review
+              {uiLabel('Needs review')}
             </StatusBadge>
             <StatusBadge kind="danger" variant="filled-tonal">
               {stats.unresolvedUserTasks}{' '}
-              {pluralize(stats.unresolvedUserTasks, 'issue')} detected
+              {pluralize(stats.unresolvedUserTasks, 'issue')}{' '}
+              {uiLabel('detected')}
             </StatusBadge>
           </Flex>
         ) : (
           <Flex alignItems="center" gap={2}>
             <StatusBadge kind="success" variant="filled-tonal">
-              Healthy
+              {uiLabel('Healthy')}
             </StatusBadge>
             <Text typography="body3" color="text.slightlyMuted">
-              No issues detected
+              {uiLabel('No issues detected')}
             </Text>
           </Flex>
         )}
@@ -236,22 +241,22 @@ const RESOURCE_TYPE_CONFIG: Record<
 > = {
   ec2: {
     icon: 'awsec2',
-    label: 'EC2 Discovered Instances',
+    label: uiLabel('EC2 Discovered Instances'),
     instanceLabel: 'instances',
   },
   rds: {
     icon: 'awsrds',
-    label: 'RDS Discovered Instances',
+    label: uiLabel('RDS Discovered Instances'),
     instanceLabel: 'instances',
   },
   azurevm: {
     icon: 'azure',
-    label: 'Azure Discovered VMs',
+    label: uiLabel('Azure Discovered VMs'),
     instanceLabel: 'VMs',
   },
   eks: {
     icon: 'eks',
-    label: 'EKS Discovered Clusters',
+    label: uiLabel('EKS Discovered Clusters'),
     instanceLabel: 'clusters',
   },
 };
@@ -311,7 +316,7 @@ function ResourceTypeCard({
           color="text.muted"
         >
           <Text typography="body3">
-            {resourceType.toUpperCase()} not configured.
+            {resourceType.toUpperCase()} {uiLabel('not configured.')}
           </Text>
         </Flex>
       </ResourceCard>
@@ -334,7 +339,7 @@ function ResourceTypeCard({
             variant="filled-tonal"
             icon={SpinningSyncIcon}
           >
-            Rescanning now...
+            {uiLabel('Rescanning now...')}
           </StatusBadge>
         );
       case 'completed': {
@@ -344,7 +349,7 @@ function ResourceTypeCard({
             <Flex alignItems="center" gap={1} color="text.slightlyMuted">
               <Clock size="small" />
               <Text typography="body3">
-                Next scan in{' '}
+                {uiLabel('Next scan in')}{' '}
                 {formatDistanceStrict(0, remainingMs, {
                   unit: 'minute',
                   roundingMethod: 'ceil',
@@ -360,7 +365,7 @@ function ResourceTypeCard({
             variant="filled-tonal"
             icon={SpinningSyncIcon}
           >
-            Rescanning now...
+            {uiLabel('Rescanning now...')}
           </StatusBadge>
         );
       }
@@ -385,13 +390,15 @@ function ResourceTypeCard({
         {discovered}
       </Text>
       <Text typography="body3" color="text.slightlyMuted" mb={3}>
-        Discovered {config.instanceLabel}
+        {uiLabel('Discovered')} {config.instanceLabel}
       </Text>
 
       <Flex alignItems="center" gap={2} mb={2}>
         {isFullyEnrolled && <CircleCheck size="small" color="success.main" />}
         <Text typography="body3">
-          {Math.round(enrollmentPercent)}% enrolled ({enrolled} of {discovered})
+          {Math.round(enrollmentPercent)}
+          {uiLabel('% enrolled (')}
+          {enrolled} {uiLabel('of')} {discovered})
         </Text>
       </Flex>
 
@@ -405,7 +412,7 @@ function ResourceTypeCard({
       {scanState.state === 'completed' &&
         scanState.nextScanAt.getTime() - nowMs > 0 && (
           <Text typography="body3" color="text.slightlyMuted" mt={2}>
-            Last scan {formatRelativeDate(scanState.lastScan)}
+            {uiLabel('Last scan')} {formatRelativeDate(scanState.lastScan)}
           </Text>
         )}
     </ResourceCard>

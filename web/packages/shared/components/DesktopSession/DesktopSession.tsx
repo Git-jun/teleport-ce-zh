@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ReactNode } from 'react';
 
@@ -217,7 +218,7 @@ export function DesktopSession({
   const addWarning = useCallback(
     (warning: string) => {
       addAlert({
-        content: { title: 'Warning', description: warning },
+        content: { title: uiLabel('Warning'), description: warning },
         severity: 'warn',
       });
     },
@@ -231,7 +232,7 @@ export function DesktopSession({
     useCallback(
       info => {
         addAlert({
-          content: { title: 'Notice', description: info },
+          content: { title: uiLabel('Notice'), description: info },
           severity: 'info',
         });
       },
@@ -569,7 +570,7 @@ export function SessionSelection(props: {
   const [session, setSession] = useState(options[0]);
   return (
     <DisconnectedStateContainer desktopName={props.desktopName}>
-      <Text mb={3}>Select session to start:</Text>
+      <Text mb={3}>{uiLabel('Select session to start:')}</Text>
       <Validation>
         <FieldSelect
           value={session}
@@ -589,7 +590,7 @@ export function SessionSelection(props: {
           props.onConnect(session.value);
         }}
       >
-        Connect
+        {uiLabel('Connect')}
       </ButtonPrimary>
     </DisconnectedStateContainer>
   );
@@ -602,13 +603,15 @@ export function DisconnectedState(props: {
 }) {
   return (
     <DisconnectedStateContainer desktopName={props.desktopName}>
-      <Text mb={3}>The desktop session is offline.</Text>
+      <Text mb={3}>{uiLabel('The desktop session is offline.')}</Text>
       {props.message && (
         <Alert kind={props.message.kind} mb={4} details={props.message.details}>
           {props.message.title}
         </Alert>
       )}
-      <ButtonPrimary onClick={props.onRetry}>Reconnect</ButtonPrimary>
+      <ButtonPrimary onClick={props.onRetry}>
+        {uiLabel('Reconnect')}
+      </ButtonPrimary>
     </DisconnectedStateContainer>
   );
 }
@@ -623,9 +626,11 @@ function AnotherSessionActive(props: {
         mt={3}
         details={
           <Stack gap={2}>
-            This desktop has an active session, connecting to it may close the
-            other session. <br />
-            Do you wish to continue?
+            {uiLabel(
+              'This desktop has an active session, connecting to it may close the other session.'
+            )}{' '}
+            <br />
+            {uiLabel('Do you wish to continue?')}{' '}
             <ActionButton
               fill="border"
               intent="neutral"
@@ -637,7 +642,7 @@ function AnotherSessionActive(props: {
           </Stack>
         }
       >
-        Another session is active
+        {uiLabel('Another session is active')}
       </Warning>
     </DisconnectedStateContainer>
   );
@@ -673,7 +678,7 @@ function getScreenState(
     return {
       state: 'disconnected',
       message: {
-        title: 'Could not fetch session details',
+        title: uiLabel('Could not fetch session details'),
         details: aclAttempt.statusText,
       },
     };
@@ -682,7 +687,7 @@ function getScreenState(
     return {
       state: 'disconnected',
       message: {
-        title: 'Could not fetch session details',
+        title: uiLabel('Could not fetch session details'),
         details: anotherDesktopActiveAttempt.statusText,
       },
     };

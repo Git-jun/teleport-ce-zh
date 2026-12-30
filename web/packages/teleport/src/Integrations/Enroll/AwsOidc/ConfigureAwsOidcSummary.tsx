@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Box, Flex, H3, Text } from 'design';
@@ -62,10 +63,16 @@ export function ConfigureAwsOidcSummary({
 
   return (
     <IconTooltip sticky={true} maxWidth={800}>
-      <H3 mb={2}>Running the command in AWS CloudShell does the following:</H3>
-      <Text>1. Configures an AWS IAM OIDC Identity Provider (IdP)</Text>
+      <H3 mb={2}>
+        {uiLabel('Running the command in AWS CloudShell does the following:')}
+      </H3>
       <Text>
-        2. Configures an IAM role named "{roleName}" to trust the IdP:
+        {uiLabel('1. Configures an AWS IAM OIDC Identity Provider (IdP)')}
+      </Text>
+      <Text>
+        {uiLabel('2. Configures an IAM role named "')}
+        {roleName}
+        {uiLabel('" to trust the IdP:')}
       </Text>
       <Box mb={2}>
         <EditorWrapper>

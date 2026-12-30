@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useRef } from 'react';
 import styled from 'styled-components';
 
@@ -99,16 +100,20 @@ export default function RecoveryCodesDialog({
               {title}
             </Text>
             <Text mb={1}>
-              Please save these account recovery codes in a safe offline place.
+              {uiLabel(
+                'Please save these account recovery codes in a safe offline place.'
+              )}
             </Text>
             <Text>
-              You can use each code once if you lose your second factor
-              authenticator or password.
+              {uiLabel(
+                'You can use each code once if you lose your second factor authenticator or password.'
+              )}
             </Text>
           </Box>
           <Box>
             <Text bold mb={2} caps>
-              Recovery Codes ({recoveryCodes?.codes.length} Total)
+              {uiLabel('Recovery Codes (')}
+              {recoveryCodes?.codes.length} {uiLabel('Total)')}
             </Text>
             <Flex
               bg="levels.sunken"
@@ -127,9 +132,11 @@ export default function RecoveryCodesDialog({
                 {recoveryCodes?.codes.join('\n\n')}
               </Text>
               <Flex flexDirection="column" className="no-print" ml={2}>
-                <MiniActionButton onClick={onCopyClick}>COPY</MiniActionButton>
+                <MiniActionButton onClick={onCopyClick}>
+                  {uiLabel('COPY')}
+                </MiniActionButton>
                 <MiniActionButton onClick={onPrintClick} mt={2}>
-                  PRINT
+                  {uiLabel('PRINT')}
                 </MiniActionButton>
               </Flex>
             </Flex>
@@ -158,30 +165,33 @@ export default function RecoveryCodesDialog({
         >
           <Box mb={4}>
             <Text typography="h4" mb={2}>
-              Why do I need these codes?
+              {uiLabel('Why do I need these codes?')}
             </Text>
             <Text color="text.slightlyMuted">
-              Use them in the event of losing your password or two-factor
-              device.
+              {uiLabel(
+                'Use them in the event of losing your password or two-factor device.'
+              )}
             </Text>
           </Box>
           <Box mb={4}>
             <Text typography="h4" mb={2}>
-              How long do the codes last for?
+              {uiLabel('How long do the codes last for?')}
             </Text>
             <Text color="text.slightlyMuted">
-              Recovery codes can only be used once. After recovering your
-              account, we will generate a new set of codes for you.
+              {uiLabel(
+                'Recovery codes can only be used once. After recovering your account, we will generate a new set of codes for you.'
+              )}
             </Text>
           </Box>
           {isNewCodes && (
             <Box>
               <Text typography="h4" mb={2}>
-                What about my old codes?
+                {uiLabel('What about my old codes?')}
               </Text>
               <Text color="text.slightlyMuted">
-                Your old recovery codes are no longer valid, please replace them
-                with these new ones.
+                {uiLabel(
+                  'Your old recovery codes are no longer valid, please replace them with these new ones.'
+                )}
               </Text>
             </Box>
           )}

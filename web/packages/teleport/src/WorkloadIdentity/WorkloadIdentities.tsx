@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useCallback } from 'react';
 import { useHistory, useLocation } from 'react-router';
@@ -161,8 +162,10 @@ export function WorkloadIdentities() {
     return (
       <FeatureBox>
         <Alert kind="info" mt={4}>
-          You do not have permission to access Workload Identities. Missing role
-          permissions: <code>workload_identity.list</code>
+          {uiLabel(
+            'You do not have permission to access Workload Identities. Missing role permissions:'
+          )}{' '}
+          <code>workload_identity.list</code>
         </Alert>
         <EmptyState />
       </FeatureBox>
@@ -182,7 +185,9 @@ export function WorkloadIdentities() {
   return (
     <FeatureBox>
       <FeatureHeader justifyContent="space-between">
-        <FeatureHeaderTitle>Workload Identities</FeatureHeaderTitle>
+        <FeatureHeaderTitle>
+          {uiLabel('Workload Identities')}
+        </FeatureHeaderTitle>
         <InfoGuideButton config={{ guide: <InfoGuide /> }} />
       </FeatureHeader>
 
@@ -234,24 +239,23 @@ const InfoGuide = () => (
         target="_blank"
         href={InfoGuideReferenceLinks.WorkloadIdentity.href}
       >
-        Workload Identity
+        {uiLabel('Workload Identity')}
       </InfoExternalTextLink>{' '}
-      securely issues short-lived cryptographic identities to workloads. It is a
-      flexible foundation for workload identity across your infrastructure,
-      creating a uniform way for your workloads to authenticate regardless of
-      where they are running.
+      {uiLabel(
+        'securely issues short-lived cryptographic identities to workloads. It is a flexible foundation for workload identity across your infrastructure, creating a uniform way for your workloads to authenticate regardless of where they are running.'
+      )}
     </InfoParagraph>
     <InfoParagraph>
-      Teleport Workload Identity is compatible with the open-source{' '}
+      {uiLabel('Teleport Workload Identity is compatible with the open-source')}{' '}
       <InfoExternalTextLink
         target="_blank"
         href={InfoGuideReferenceLinks.WorkloadIdentity.href}
       >
-        Secure Production Identity Framework For Everyone (SPIFFE)
+        {uiLabel('Secure Production Identity Framework For Everyone (SPIFFE)')}
       </InfoExternalTextLink>{' '}
-      standard. This enables interoperability between workload identity
-      implementations and also provides a wealth of off-the-shelf tools and SDKs
-      to simplify integration with your workloads.
+      {uiLabel(
+        'standard. This enables interoperability between workload identity implementations and also provides a wealth of off-the-shelf tools and SDKs to simplify integration with your workloads.'
+      )}
     </InfoParagraph>
     <ReferenceLinks links={Object.values(InfoGuideReferenceLinks)} />
   </Box>
@@ -259,15 +263,15 @@ const InfoGuide = () => (
 
 const InfoGuideReferenceLinks = {
   WorkloadIdentity: {
-    title: 'Workload Identity',
+    title: uiLabel('Workload Identity'),
     href: 'https://goteleport.com/docs/machine-workload-identity/workload-identity',
   },
   Spiffe: {
-    title: 'Introduction to SPIFFE',
+    title: uiLabel('Introduction to SPIFFE'),
     href: 'https://goteleport.com/docs/machine-workload-identity/workload-identity/spiffe/',
   },
   GettingStarted: {
-    title: 'Getting Started with Workload Identity',
+    title: uiLabel('Getting Started with Workload Identity'),
     href: 'https://goteleport.com/docs/machine-workload-identity/workload-identity/getting-started/',
   },
 };

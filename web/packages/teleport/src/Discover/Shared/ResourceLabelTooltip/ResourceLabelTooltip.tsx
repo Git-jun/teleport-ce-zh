@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import Link from 'design/Link';
@@ -46,21 +47,26 @@ export function ResourceLabelTooltip({
     case 'app': {
       tip = (
         <>
-          Labels allow you to do the following:
+          {uiLabel('Labels allow you to do the following:')}{' '}
           <Ul>
             <li>
-              Filter applications by labels when using tsh, tctl, or the web UI.
+              {uiLabel(
+                'Filter applications by labels when using tsh, tctl, or the web UI.'
+              )}
             </li>
             <li>
-              Restrict access to this application with{' '}
+              {uiLabel('Restrict access to this application with')}{' '}
               <Link
                 target="_blank"
                 href="https://goteleport.com/docs/enroll-resources/application-access/controls/"
               >
-                Teleport RBAC
+                {uiLabel('Teleport RBAC')}
               </Link>
-              . Only roles with <MarkInverse>app_labels</MarkInverse> that match
-              these labels will be allowed to access this application.
+              {uiLabel('. Only roles with')}{' '}
+              <MarkInverse>app_labels</MarkInverse>{' '}
+              {uiLabel(
+                'that match these labels will be allowed to access this application.'
+              )}
             </li>
           </Ul>
         </>
@@ -70,21 +76,26 @@ export function ResourceLabelTooltip({
     case 'server': {
       tip = (
         <>
-          Labels allow you to do the following:
+          {uiLabel('Labels allow you to do the following:')}{' '}
           <Ul>
             <li>
-              Filter servers by labels when using tsh, tctl, or the web UI.
+              {uiLabel(
+                'Filter servers by labels when using tsh, tctl, or the web UI.'
+              )}
             </li>
             <li>
-              Restrict access to this server with{' '}
+              {uiLabel('Restrict access to this server with')}{' '}
               <Link
                 target="_blank"
                 href="https://goteleport.com/docs/enroll-resources/server-access/rbac/"
               >
-                Teleport RBAC
+                {uiLabel('Teleport RBAC')}
               </Link>
-              . Only roles with <MarkInverse>node_labels</MarkInverse> that
-              match these labels will be allowed to access this server.
+              {uiLabel('. Only roles with')}{' '}
+              <MarkInverse>node_labels</MarkInverse>{' '}
+              {uiLabel(
+                'that match these labels will be allowed to access this server.'
+              )}
             </li>
           </Ul>
         </>
@@ -95,28 +106,32 @@ export function ResourceLabelTooltip({
     case 'eks': {
       tip = (
         <>
-          Labels allow you to do the following:
+          {uiLabel('Labels allow you to do the following:')}{' '}
           <Ul>
             <li>
-              Filter Kubernetes clusters by labels when using tsh, tctl, or the
-              web UI.
+              {uiLabel(
+                'Filter Kubernetes clusters by labels when using tsh, tctl, or the web UI.'
+              )}
             </li>
             <li>
-              Restrict access to this Kubernetes cluster with{' '}
+              {uiLabel('Restrict access to this Kubernetes cluster with')}{' '}
               <Link
                 target="_blank"
                 href="https://goteleport.com/docs/enroll-resources/kubernetes-access/controls/"
               >
-                Teleport RBAC
+                {uiLabel('Teleport RBAC')}
               </Link>
-              . Only roles with <MarkInverse>kubernetes_labels</MarkInverse>{' '}
-              that match these labels will be allowed to access this Kubernetes
-              cluster.
+              {uiLabel('. Only roles with')}{' '}
+              <MarkInverse>kubernetes_labels</MarkInverse>{' '}
+              {uiLabel(
+                'that match these labels will be allowed to access this Kubernetes cluster.'
+              )}
             </li>
             {resourceKind === 'eks' && (
               <li>
-                All the AWS tags from the selected EKS will be included upon
-                enrollment.
+                {uiLabel(
+                  'All the AWS tags from the selected EKS will be included upon enrollment.'
+                )}
               </li>
             )}
           </Ul>
@@ -128,26 +143,32 @@ export function ResourceLabelTooltip({
     case 'db': {
       tip = (
         <>
-          Labels allow you to do the following:
+          {uiLabel('Labels allow you to do the following:')}{' '}
           <Ul>
             <li>
-              Filter databases by labels when using tsh, tctl, or the web UI.
+              {uiLabel(
+                'Filter databases by labels when using tsh, tctl, or the web UI.'
+              )}
             </li>
             <li>
-              Restrict access to this database with{' '}
+              {uiLabel('Restrict access to this database with')}{' '}
               <Link
                 target="_blank"
                 href="https://goteleport.com/docs/enroll-resources/database-access/rbac/"
               >
-                Teleport RBAC
+                {uiLabel('Teleport RBAC')}
               </Link>
-              . Only roles with <MarkInverse>db_labels</MarkInverse> that match
-              these labels will be allowed to access this database.
+              {uiLabel('. Only roles with')}{' '}
+              <MarkInverse>db_labels</MarkInverse>{' '}
+              {uiLabel(
+                'that match these labels will be allowed to access this database.'
+              )}
             </li>
             {resourceKind === 'rds' && (
               <li>
-                All the AWS tags from the selected RDS will be included upon
-                enrollment.
+                {uiLabel(
+                  'All the AWS tags from the selected RDS will be included upon enrollment.'
+                )}
               </li>
             )}
           </Ul>

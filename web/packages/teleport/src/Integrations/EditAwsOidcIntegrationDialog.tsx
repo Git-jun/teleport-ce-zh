@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import {
@@ -121,7 +122,7 @@ export function EditAwsOidcIntegrationDialog(props: Props) {
           }
           disabled={!roleArn || !showGenerateCommand}
         >
-          Reconfigure
+          {uiLabel('Reconfigure')}
         </ButtonBorder>
       );
     }
@@ -137,14 +138,14 @@ export function EditAwsOidcIntegrationDialog(props: Props) {
           }
           onClick={() => handleEdit(validator)}
         >
-          Save
+          {uiLabel('Save')}
         </ButtonPrimary>
         <ButtonSecondary
           mr="3"
           onClick={() => setScriptUrl('')}
           disabled={confirmed}
         >
-          Edit
+          {uiLabel('Edit')}
         </ButtonSecondary>
       </>
     );
@@ -163,7 +164,9 @@ export function EditAwsOidcIntegrationDialog(props: Props) {
           })}
         >
           <DialogHeader>
-            <DialogTitle>Edit Role ARN: {integration.name}</DialogTitle>
+            <DialogTitle>
+              {uiLabel('Edit Role ARN:')} {integration.name}
+            </DialogTitle>
           </DialogHeader>
           <DialogContent width="650px" m={0}>
             {updateAttempt.status === 'error' && (
@@ -171,7 +174,7 @@ export function EditAwsOidcIntegrationDialog(props: Props) {
             )}
             <FieldInput
               autoFocus
-              label="Role ARN"
+              label={uiLabel('Role ARN')}
               rule={requiredRoleArn}
               value={roleArn}
               onChange={e => setRoleArn(e.target.value)}
@@ -186,24 +189,25 @@ export function EditAwsOidcIntegrationDialog(props: Props) {
                   s3Prefix={s3Prefix}
                 />
                 <Warning>
-                  Using an S3 bucket to store the OpenID Configuration is not
-                  recommended. Reconfiguring this integration is suggested (this
-                  will not break existing features).
+                  {uiLabel(
+                    'Using an S3 bucket to store the OpenID Configuration is not recommended. Reconfiguring this integration is suggested (this will not break existing features).'
+                  )}
                 </Warning>
               </>
             )}
             {scriptUrl && (
               <Box mb={2} data-testid="scriptbox">
                 <Text mb={2}>
-                  Open{' '}
+                  {uiLabel('Open')}{' '}
                   <Link
                     href="https://console.aws.amazon.com/cloudshell/home"
                     target="_blank"
                   >
-                    AWS CloudShell
+                    {uiLabel('AWS CloudShell')}
                   </Link>{' '}
-                  and copy and paste the command that configures the permissions
-                  for you:
+                  {uiLabel(
+                    'and copy and paste the command that configures the permissions for you:'
+                  )}
                 </Text>
                 <Box>
                   <TextSelectCopyMulti
@@ -216,7 +220,9 @@ export function EditAwsOidcIntegrationDialog(props: Props) {
                   {showReadonlyS3Fields && (
                     <Info mt={3} linkColor="buttons.link.default">
                       <Box>
-                        After running the command, delete the previous{' '}
+                        {uiLabel(
+                          'After running the command, delete the previous'
+                        )}{' '}
                         <Link
                           target="_blank"
                           href={`https://console.aws.amazon.com/iam/home#/identity_providers/details/OPENID/${getIdpArn(
@@ -227,16 +233,16 @@ export function EditAwsOidcIntegrationDialog(props: Props) {
                             }
                           )}`}
                         >
-                          identity provider
+                          {uiLabel('identity provider')}
                         </Link>{' '}
-                        along with its{' '}
+                        {uiLabel('along with its')}{' '}
                         <Link
                           target="_blank"
                           href={`https://console.aws.amazon.com/s3/buckets/${s3Bucket}`}
                         >
-                          S3 bucket
+                          {uiLabel('S3 bucket')}
                         </Link>{' '}
-                        from your AWS console.
+                        {uiLabel('from your AWS console.')}
                       </Box>
                     </Info>
                   )}
@@ -247,7 +253,7 @@ export function EditAwsOidcIntegrationDialog(props: Props) {
           <DialogFooter>
             {showGenerateCommand && scriptUrl && (
               <FieldCheckbox
-                label="I ran the command"
+                label={uiLabel('I ran the command')}
                 name="checkbox"
                 checked={confirmed}
                 onChange={e => {
@@ -258,7 +264,7 @@ export function EditAwsOidcIntegrationDialog(props: Props) {
             )}
             {actionButtons(validator)}
             <ButtonSecondary disabled={isProcessing} onClick={close}>
-              Cancel
+              {uiLabel('Cancel')}
             </ButtonSecondary>
           </DialogFooter>
         </Dialog>

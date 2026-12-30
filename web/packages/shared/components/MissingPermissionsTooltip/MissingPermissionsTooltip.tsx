@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Box, Flex, Text } from 'design';
 
 export const MissingPermissionsTooltip = ({
@@ -27,13 +28,15 @@ export const MissingPermissionsTooltip = ({
 }) => {
   return (
     <Box>
-      <Text mb={1}>You do not have all of the required permissions.</Text>
+      <Text mb={1}>
+        {uiLabel('You do not have all of the required permissions.')}
+      </Text>
       <Box mb={1}>
         {requiresAll ? (
-          <Text bold>Missing permissions:</Text>
+          <Text bold>{uiLabel('Missing permissions:')}</Text>
         ) : (
           <Text bold>
-            You must have at least one of these role permissions:
+            {uiLabel('You must have at least one of these role permissions:')}
           </Text>
         )}
         <Flex gap={2}>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { format } from 'date-fns';
 import { type PropsWithChildren } from 'react';
 import { Link } from 'react-router-dom';
@@ -58,7 +59,7 @@ export function SessionRecordingDetails({
       <Flex mt={3} pl={3} pr={2} justifyContent="space-between">
         <BackLink to={cfg.getRecordingsRoute(clusterId)}>
           <ChevronLeft size="small" />
-          Back to Session Recordings
+          {uiLabel('Back to Session Recordings')}
         </BackLink>
       </Flex>
 
@@ -73,19 +74,19 @@ export function SessionRecordingDetails({
 
         {metadata && (
           <>
-            <InfoGridLabel>User</InfoGridLabel>
+            <InfoGridLabel>{uiLabel('User')}</InfoGridLabel>
 
             <div>{metadata.user}</div>
 
-            <InfoGridLabel>Resource</InfoGridLabel>
+            <InfoGridLabel>{uiLabel('Resource')}</InfoGridLabel>
 
             <div>{metadata.resourceName}</div>
 
-            <InfoGridLabel>Duration</InfoGridLabel>
+            <InfoGridLabel>{uiLabel('Duration')}</InfoGridLabel>
 
             <div>{formatSessionRecordingDuration(metadata.duration)}</div>
 
-            <InfoGridLabel>Cluster</InfoGridLabel>
+            <InfoGridLabel>{uiLabel('Cluster')}</InfoGridLabel>
 
             <div>{metadata.clusterName}</div>
 
@@ -123,11 +124,11 @@ function RecordingTimes({ metadata }: RecordingTimesProps) {
 
   return (
     <>
-      <InfoGridLabel>Start Time</InfoGridLabel>
+      <InfoGridLabel>{uiLabel('Start Time')}</InfoGridLabel>
 
       <div>{format(startTime, 'MMM dd, yyyy HH:mm')}</div>
 
-      <InfoGridLabel>End Time</InfoGridLabel>
+      <InfoGridLabel>{uiLabel('End Time')}</InfoGridLabel>
 
       <div>{format(endTime, 'MMM dd, yyyy HH:mm')}</div>
     </>

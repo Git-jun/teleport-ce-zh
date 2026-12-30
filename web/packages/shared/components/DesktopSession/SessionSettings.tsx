@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { getPlatform } from '@floating-ui/react/utils';
 import styled from 'styled-components';
 
@@ -42,7 +43,7 @@ export function SessionSettings({
   return (
     <MenuIcon
       Icon={Cog}
-      tooltip="Session Settings"
+      tooltip={uiLabel('Session Settings')}
       menuProps={openUpward ? upwardMenuProps : defaultMenuProps}
     >
       <Container>
@@ -54,11 +55,11 @@ export function SessionSettings({
             e.stopPropagation();
           }}
         >
-          <H2 mb={2}>Session Settings</H2>
+          <H2 mb={2}>{uiLabel('Session Settings')}</H2>
 
           <Divider />
 
-          <H3 mb={2}>Display</H3>
+          <H3 mb={2}>{uiLabel('Display')}</H3>
 
           <Toggle
             isToggled={hiDpiEnabled}
@@ -66,36 +67,40 @@ export function SessionSettings({
             disabled={!hiDpiSupported}
           >
             <Text ml={2}>
-              Optimize for{' '}
-              {getPlatform() === Platform.macOS ? 'Retina' : 'High-DPI'}{' '}
-              displays
+              {uiLabel('Optimize for')}{' '}
+              {getPlatform() === Platform.macOS
+                ? uiLabel('Retina')
+                : 'High-DPI'}{' '}
+              {uiLabel('displays')}
             </Text>
           </Toggle>
 
           <Text lineHeight={1.6}>
-            Enabling this option will make the session look sharper on
-            high-resolution displays, but it may increase CPU usage and reduce
-            performance on some systems.
+            {uiLabel(
+              'Enabling this option will make the session look sharper on high-resolution displays, but it may increase CPU usage and reduce performance on some systems.'
+            )}
           </Text>
 
           {!hiDpiSupported ? (
             <Text color="text.muted" fontSize="small" lineHeight={1.4}>
-              HiDPI is not supported for this session. The version of Teleport
-              running on the server may be too old.
+              {uiLabel(
+                'HiDPI is not supported for this session. The version of Teleport running on the server may be too old.'
+              )}
             </Text>
           ) : (
             !screenIsHiDpi && (
               <Text color="text.muted" fontSize="small" lineHeight={1.4}>
-                Your screen does not support HiDPI. This option is only
-                effective on HiDPI screens.
+                {uiLabel(
+                  'Your screen does not support HiDPI. This option is only effective on HiDPI screens.'
+                )}
               </Text>
             )
           )}
 
           <Text color="text.muted" fontSize="small" lineHeight={1.4}>
-            Only recommended for connections to Windows 10, Windows Server 2016,
-            and later. This setting will be persisted for future sessions to the
-            same host.
+            {uiLabel(
+              'Only recommended for connections to Windows 10, Windows Server 2016, and later. This setting will be persisted for future sessions to the same host.'
+            )}
           </Text>
         </Flex>
       </Container>

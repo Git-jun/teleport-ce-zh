@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React from 'react';
 
 import { Flex, Text } from 'design';
@@ -43,11 +44,13 @@ export function AccessInfo({ accessKind, traitKind, traitDesc }: Props) {
       return (
         <>
           <Info>
-            You don’t have any {accessDesc} defined and SSO users are not able
-            to add access.
+            {uiLabel('You don’t have any')} {accessDesc}{' '}
+            {uiLabel('defined and SSO users are not able to add access.')}{' '}
             <br />
-            Please ask your Teleport administrator to update your role and add
-            the required {accessDesc}.
+            {uiLabel(
+              'Please ask your Teleport administrator to update your role and add the required'
+            )}{' '}
+            {accessDesc}.
           </Info>
           <YamlReader traitKind={traitKind} userAccessReadOnly={true} />
         </>
@@ -56,9 +59,11 @@ export function AccessInfo({ accessKind, traitKind, traitDesc }: Props) {
       return (
         <>
           <Info>
-            You don't have permission to setup {accessDesc}
+            {uiLabel("You don't have permission to setup")} {accessDesc}
             <br />
-            Please ask your Teleport administrator to update your role:
+            {uiLabel(
+              'Please ask your Teleport administrator to update your role:'
+            )}
           </Info>
           <YamlReader traitKind={traitKind} />
         </>
@@ -67,10 +72,12 @@ export function AccessInfo({ accessKind, traitKind, traitDesc }: Props) {
       return (
         <>
           <Info>
-            You don't have permission to add new {accessDesc}.
+            {uiLabel("You don't have permission to add new")} {accessDesc}.
             <br />
-            If you don't see the {accessDesc} that you require, please ask your
-            Teleport administrator to update your role:
+            {uiLabel("If you don't see the")} {accessDesc}{' '}
+            {uiLabel(
+              'that you require, please ask your Teleport administrator to update your role:'
+            )}
           </Info>
           <YamlReader traitKind={traitKind} />
         </>
@@ -79,10 +86,12 @@ export function AccessInfo({ accessKind, traitKind, traitDesc }: Props) {
       return (
         <>
           <Info>
-            SSO users are not able to add new {accessDesc}.
+            {uiLabel('SSO users are not able to add new')} {accessDesc}.
             <br />
-            If you don't see the {accessDesc} that you require, please ask your
-            Teleport administrator to update your role:
+            {uiLabel("If you don't see the")} {accessDesc}{' '}
+            {uiLabel(
+              'that you require, please ask your Teleport administrator to update your role:'
+            )}
           </Info>
           <YamlReader traitKind={traitKind} userAccessReadOnly={true} />
         </>

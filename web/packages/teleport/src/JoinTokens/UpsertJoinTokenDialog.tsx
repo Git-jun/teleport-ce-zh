@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect, useMemo, useState } from 'react';
 import styled from 'styled-components';
 
@@ -461,13 +462,15 @@ export const UpsertJoinTokenDialog = ({
               maxWidth={maxWidth}
             >
               <Flex alignItems="center" mr={3}>
-                <HoverTooltip tipContent="Back to Join Tokens">
+                <HoverTooltip tipContent={uiLabel('Back to Join Tokens')}>
                   <ButtonIcon onClick={onClose} mr={2}>
                     <Cross size="medium" />
                   </ButtonIcon>
                 </HoverTooltip>
                 <Text typography="h3" fontWeight={400}>
-                  {editToken ? `Edit Token` : 'Create a New Join Token'}
+                  {editToken
+                    ? uiLabel('Edit Token')
+                    : uiLabel('Create a New Join Token')}
                 </Text>
               </Flex>
 
@@ -479,7 +482,9 @@ export const UpsertJoinTokenDialog = ({
                     editTokenWithYAML(editToken.id);
                   }}
                 >
-                  <Text color="buttons.link.default">Use YAML editor</Text>
+                  <Text color="buttons.link.default">
+                    {uiLabel('Use YAML editor')}
+                  </Text>
                 </ButtonText>
               )}
             </Flex>
@@ -487,8 +492,9 @@ export const UpsertJoinTokenDialog = ({
             {hasUnsupportedFields && editToken ? (
               <Info alignItems="flex-start">
                 <Text>
-                  This token has configuration that is not visible. To edit this
-                  token please use the YAML editor.
+                  {uiLabel(
+                    'This token has configuration that is not visible. To edit this token please use the YAML editor.'
+                  )}
                 </Text>
                 <ButtonSecondary
                   size="large"
@@ -498,7 +504,7 @@ export const UpsertJoinTokenDialog = ({
                     editTokenWithYAML(editToken.id);
                   }}
                 >
-                  Use YAML editor
+                  {uiLabel('Use YAML editor')}
                 </ButtonSecondary>
               </Info>
             ) : undefined}
@@ -511,7 +517,7 @@ export const UpsertJoinTokenDialog = ({
                   )}
                   {!editToken && ( // We only want to change the method when creating a new token
                     <FieldSelect
-                      label="Method"
+                      label={uiLabel('Method')}
                       rule={requiredField<Option>('Select a join method')}
                       isSearchable
                       isClearable={false}
@@ -522,7 +528,7 @@ export const UpsertJoinTokenDialog = ({
                   )}
                   {newTokenState.method.value !== 'token' && ( // if the method is token, we generate the name for them on the backend
                     <FieldInput
-                      label="Token name"
+                      label={uiLabel('Token name')}
                       data-testid="name_field"
                       toolTipContent={
                         editToken ? 'Editing token names is not supported.' : ''
@@ -536,10 +542,10 @@ export const UpsertJoinTokenDialog = ({
                     />
                   )}
                   <FieldSelect
-                    label="Join Roles"
+                    label={uiLabel('Join Roles')}
                     inputId="role_select"
                     rule={requiredField('At least one role is required')}
-                    placeholder="Click to select roles"
+                    placeholder={uiLabel('Click to select roles')}
                     isSearchable
                     isMulti
                     mb={5}
@@ -551,10 +557,10 @@ export const UpsertJoinTokenDialog = ({
                   />
                   {newTokenState.roles.some(i => i.value === 'Bot') && ( // if Bot is included, we must get a bot name as well
                     <FieldInput
-                      label="Bot name"
+                      label={uiLabel('Bot name')}
                       toolTipContent="Bot names are required when the Bot role is selected"
                       rule={requiredField('Bot name is required')}
-                      placeholder="Enter bot name"
+                      placeholder={uiLabel('Enter bot name')}
                       value={newTokenState.bot_name}
                       onChange={e => setTokenField('bot_name', e.target.value)}
                       readonly={hasUnsupportedFields}
@@ -617,7 +623,8 @@ export const UpsertJoinTokenDialog = ({
                         hasUnsupportedFields
                       }
                     >
-                      {editToken ? 'Edit' : 'Create'} Join Token
+                      {editToken ? uiLabel('Edit') : uiLabel('Create')}{' '}
+                      {uiLabel('Join Token')}
                     </ButtonPrimary>
                     <ButtonSecondary
                       width="100%"
@@ -629,7 +636,7 @@ export const UpsertJoinTokenDialog = ({
                       }}
                       disabled={false}
                     >
-                      Cancel
+                      {uiLabel('Cancel')}
                     </ButtonSecondary>
                   </Flex>
                 </Box>

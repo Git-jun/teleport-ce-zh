@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled, { useTheme } from 'styled-components';
 
 import {
@@ -65,13 +66,15 @@ export const EditorHeader = ({
 
   const heading = (
     <H2>
-      {isCreating ? 'Create a New Role' : `Edit Role ${role?.metadata.name}`}
+      {isCreating
+        ? uiLabel('Create a New Role')
+        : `Edit Role ${role?.metadata.name}`}
     </H2>
   );
 
   return (
     <Flex alignItems="center" mb={3} gap={2}>
-      <ButtonIcon aria-label="Close" onClick={onClose}>
+      <ButtonIcon aria-label={uiLabel('Close')} onClick={onClose}>
         <Cross size="small" />
       </ButtonIcon>
       <Box flex="1">

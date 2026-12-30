@@ -15,6 +15,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+import { uiLabel } from 'design/uiLabel';
 import {
   AnimatedProgressBar,
   ButtonPrimary,
@@ -49,13 +50,15 @@ export function EnrollmentDialog({
             <AnimatedProgressBar mb={3} />
             <TextIcon mb={3}>
               <Icons.Clock size="medium" />
-              <Text>1. Installing Teleport agent...</Text>
+              <Text>{uiLabel('1. Installing Teleport agent...')}</Text>
             </TextIcon>
             <Text mb={3}>
-              2. Waiting for the Teleport agent to come online (1-5 minutes)
+              {uiLabel(
+                '2. Waiting for the Teleport agent to come online (1-5 minutes)'
+              )}
             </Text>
             <ButtonPrimary width="100%" disabled>
-              Cancel
+              {uiLabel('Cancel')}
             </ButtonPrimary>
           </>
         );
@@ -71,11 +74,11 @@ export function EnrollmentDialog({
             <Flex gap={4}>
               {status === 'error' && (
                 <ButtonPrimary width="50%" onClick={retry}>
-                  Retry
+                  {uiLabel('Retry')}
                 </ButtonPrimary>
               )}
               <ButtonSecondary width="50%" onClick={close}>
-                Close
+                {uiLabel('Close')}
               </ButtonSecondary>
             </Flex>
           </>
@@ -92,7 +95,7 @@ export function EnrollmentDialog({
         textAlign="center"
       >
         <Text bold caps mb={4}>
-          EKS Cluster Enrollment
+          {uiLabel('EKS Cluster Enrollment')}
         </Text>
         {dialogContent()}
       </DialogContent>

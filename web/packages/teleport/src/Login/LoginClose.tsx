@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect } from 'react';
 
 import { Card } from 'design';
@@ -26,7 +27,7 @@ export function LoginClose() {
   });
   return (
     <Card width="540px" p={7} my={4} mx="auto" textAlign="center">
-      This tab can be ignored and will close on its own.
+      {uiLabel('This tab can be ignored and will close on its own.')}
     </Card>
   );
 }

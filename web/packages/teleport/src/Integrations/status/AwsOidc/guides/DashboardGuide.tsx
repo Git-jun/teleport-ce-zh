@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Box } from 'design';
 import {
   InfoExternalTextLink,
@@ -25,7 +26,7 @@ import {
 
 const DashboardGuideReferenceLinks = {
   AwsOidcIntegration: {
-    title: 'AWS OIDC Integration',
+    title: uiLabel('AWS OIDC Integration'),
     href: 'https://goteleport.com/docs/admin-guides/management/guides/awsoidc-integration/',
   },
 };
@@ -33,29 +34,30 @@ const DashboardGuideReferenceLinks = {
 export const DashboardGuide = () => (
   <Box>
     <InfoParagraph>
-      This Integration allows you to access protected AWS resources from
-      Teleport. It uses AWS IAM OIDC Identity Provider to access AWS APIs. You
-      can read more about how the integration works{' '}
+      {uiLabel(
+        'This Integration allows you to access protected AWS resources from Teleport. It uses AWS IAM OIDC Identity Provider to access AWS APIs. You can read more about how the integration works'
+      )}{' '}
       <InfoExternalTextLink
         target="_blank"
         href={DashboardGuideReferenceLinks.AwsOidcIntegration.href}
       >
-        here
+        {uiLabel('here')}
       </InfoExternalTextLink>
     </InfoParagraph>
     <InfoParagraph>
-      Teleport detects resources in your AWS Account and enrolls them in your
-      Teleport cluster. When you deploy servers, databases, and Kubernetes
-      clusters, Teleport enables secure access to these resources with no
-      further configuration. This lets you decouple the need to protect your
-      infrastructure resources from the work of deploying and managing them.
+      {uiLabel(
+        'Teleport detects resources in your AWS Account and enrolls them in your Teleport cluster. When you deploy servers, databases, and Kubernetes clusters, Teleport enables secure access to these resources with no further configuration. This lets you decouple the need to protect your infrastructure resources from the work of deploying and managing them.'
+      )}
     </InfoParagraph>
     <InfoParagraph>
-      You can configure which resources to enroll by creating enrollment rules.
+      {uiLabel(
+        'You can configure which resources to enroll by creating enrollment rules.'
+      )}
     </InfoParagraph>
     <InfoParagraph>
-      This page has a summary of the current enrollment rules, and onboarded
-      resources. Click on each resource type to get more details.
+      {uiLabel(
+        'This page has a summary of the current enrollment rules, and onboarded resources. Click on each resource type to get more details.'
+      )}
     </InfoParagraph>
     <ReferenceLinks links={Object.values(DashboardGuideReferenceLinks)} />
   </Box>

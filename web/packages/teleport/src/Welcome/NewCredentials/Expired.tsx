@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { H2, Link, P1 } from 'design';
 
 import { OnboardCard } from 'teleport/components/Onboard';
@@ -27,13 +28,18 @@ export function Expired({ resetMode = false }) {
   return (
     <OnboardCard>
       <H2 textAlign="center" mb={3}>
-        {titleCodeTxt} Code Expired
+        {titleCodeTxt} {uiLabel('Code Expired')}
       </H2>
       <P1>
-        It appears that your {paraCodeTxt} code isn&apos;t valid anymore. Please
-        contact your account administrator and request another {paraCodeTxt}{' '}
-        link or open a{' '}
-        <Link href="https://support.goteleport.com">support ticket</Link>.
+        {uiLabel('It appears that your')} {paraCodeTxt}{' '}
+        {uiLabel(
+          "code isn't valid anymore. Please contact your account administrator and request another"
+        )}{' '}
+        {paraCodeTxt} {uiLabel('link or open a')}{' '}
+        <Link href="https://support.goteleport.com">
+          {uiLabel('support ticket')}
+        </Link>
+        .
       </P1>
     </OnboardCard>
   );

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, {
   forwardRef,
   HTMLAttributes,
@@ -40,12 +41,7 @@ import { Theme } from 'design/theme/themes/types';
 
 export type InputSize = 'large' | 'medium' | 'small';
 export type InputType =
-  | 'email'
-  | 'text'
-  | 'password'
-  | 'number'
-  | 'date'
-  | 'week';
+  'email' | 'text' | 'password' | 'number' | 'date' | 'week';
 export type InputMode = HTMLAttributes<'input'>['inputMode'];
 
 interface InputProps extends ColorProps, SpaceProps, WidthProps, HeightProps {
@@ -241,7 +237,11 @@ const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
         }}
       />
       {hasError && (
-        <ErrorIcon size={iconSize} role="graphics-symbol" aria-label="Error" />
+        <ErrorIcon
+          size={iconSize}
+          role="graphics-symbol"
+          aria-label={uiLabel('Error')}
+        />
       )}
     </InputWrapper>
   );

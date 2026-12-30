@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect, useId, useRef, useState } from 'react';
 import styled from 'styled-components';
 
@@ -167,7 +168,7 @@ export function ScopeSwitcher({ scope }: ScopeSwitcherProps) {
           }
         >
           <H4 ml={3} mb={1}>
-            Scopes
+            {uiLabel('Scopes')}
           </H4>
         </DropdownPassiveItem>
         {isSuccess &&
@@ -197,7 +198,7 @@ export function ScopeSwitcher({ scope }: ScopeSwitcherProps) {
             textAlign="center"
             my={2}
           >
-            No scopes found
+            {uiLabel('No scopes found')}
           </DropdownPassiveItem>
         )}
         <div ref={setTrigger} />
@@ -252,7 +253,7 @@ function SwitcherDropdownItem({
       <ScopeNameAndIcon scope={scope} />
       {signedIn && (
         <Text typography="body2" whiteSpace="nowrap">
-          Signed in
+          {uiLabel('Signed in')}
         </Text>
       )}
     </StyledDropdownItem>

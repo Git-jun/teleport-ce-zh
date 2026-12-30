@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Box, Button, ButtonBorder, Flex, Text } from 'design';
@@ -45,7 +46,7 @@ export const FileTransferRequests = ({
       <Container>
         <Flex justifyContent="space-between" alignItems="baseline">
           <Text fontSize={3} bold>
-            File Transfer Requests
+            {uiLabel('File Transfer Requests')}
           </Text>
         </Flex>
         {requests.map(request =>
@@ -137,7 +138,7 @@ const ResponseForm = ({
           onClick={() => onApprove(request.requestID, true)}
         >
           <Icons.Check size="small" mr={2} />
-          Approve
+          {uiLabel('Approve')}
         </Button>
         <Button
           fill="border"
@@ -146,7 +147,7 @@ const ResponseForm = ({
           onClick={() => onDeny(request.requestID, false)}
         >
           <Icons.Cross size="small" mr={2} />
-          Deny
+          {uiLabel('Deny')}
         </Button>
       </Flex>
     </Box>

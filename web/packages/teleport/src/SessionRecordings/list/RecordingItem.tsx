@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { format } from 'date-fns';
 import {
   type ComponentType,
@@ -144,7 +145,9 @@ export function RecordingItem({
           hasThumbnail ? (
             <ErrorBoundary
               fallback={
-                <ThumbnailError>Thumbnail not available</ThumbnailError>
+                <ThumbnailError>
+                  {uiLabel('Thumbnail not available')}
+                </ThumbnailError>
               }
             >
               <Suspense fallback={<ThumbnailLoading />}>
@@ -156,11 +159,13 @@ export function RecordingItem({
               </Suspense>
             </ErrorBoundary>
           ) : (
-            <ThumbnailError>Thumbnail not available</ThumbnailError>
+            <ThumbnailError>
+              {uiLabel('Thumbnail not available')}
+            </ThumbnailError>
           )
         ) : (
           <ThumbnailError>
-            Non-interactive session, no playback available
+            {uiLabel('Non-interactive session, no playback available')}
           </ThumbnailError>
         )}
 
@@ -430,31 +435,31 @@ export function getRecordingTypeInfo(type: RecordingType): {
     case 'ssh':
       return {
         icon: Server,
-        label: 'SSH Session',
+        label: uiLabel('SSH Session'),
       };
 
     case 'database':
       return {
         icon: Database,
-        label: 'Database Session',
+        label: uiLabel('Database Session'),
       };
 
     case 'k8s':
       return {
         icon: Kubernetes,
-        label: 'Kubernetes Session',
+        label: uiLabel('Kubernetes Session'),
       };
 
     case 'desktop':
       return {
         icon: Desktop,
-        label: 'Desktop Session',
+        label: uiLabel('Desktop Session'),
       };
 
     case 'app':
       return {
         icon: Application,
-        label: 'Application Session Chunk',
+        label: uiLabel('Application Session Chunk'),
       };
   }
 }

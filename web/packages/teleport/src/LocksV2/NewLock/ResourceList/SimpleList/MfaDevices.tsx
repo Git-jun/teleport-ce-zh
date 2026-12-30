@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Text } from 'design';
 import Table, { Cell } from 'design/DataTable';
 import { displayDate } from 'design/datetime';
@@ -41,16 +42,16 @@ export function MfaDevices(
       columns={[
         {
           key: 'description',
-          headerText: 'Type',
+          headerText: uiLabel('Type'),
         },
         {
           key: 'name',
-          headerText: 'Device Name',
+          headerText: uiLabel('Device Name'),
           render: renderNameCell,
         },
         {
           key: 'registeredDate',
-          headerText: 'Registered',
+          headerText: uiLabel('Registered'),
           isSortable: true,
           render: ({ registeredDate }) => (
             <Cell>{displayDate(registeredDate)}</Cell>
@@ -58,7 +59,7 @@ export function MfaDevices(
         },
         {
           key: 'lastUsedDate',
-          headerText: 'Last Used',
+          headerText: uiLabel('Last Used'),
           isSortable: true,
           render: ({ lastUsedDate }) => (
             <Cell>{displayDate(lastUsedDate)}</Cell>
@@ -76,7 +77,7 @@ export function MfaDevices(
             ),
         },
       ]}
-      emptyText="No Devices Found"
+      emptyText={uiLabel('No Devices Found')}
       isSearchable
       initialSort={{
         key: 'registeredDate',

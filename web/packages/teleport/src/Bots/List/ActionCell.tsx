@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Cell } from 'design/DataTable';
 import { MenuButton, MenuItem } from 'shared/components/MenuAction';
 
@@ -34,13 +35,15 @@ export function BotOptionsCell({
     <Cell align="right">
       <MenuButton>
         <MenuItem onClick={onClickEdit} disabled={disabledEdit}>
-          Edit...
+          {uiLabel('Edit...')}
         </MenuItem>
         <MenuItem onClick={onClickDelete} disabled={disabledDelete}>
-          Delete...
+          {uiLabel('Delete...')}
         </MenuItem>
         {bot.type === BotUiFlow.GitHubActionsSsh && (
-          <MenuItem onClick={onClickView}>View GitHub example...</MenuItem>
+          <MenuItem onClick={onClickView}>
+            {uiLabel('View GitHub example...')}
+          </MenuItem>
         )}
       </MenuButton>
     </Cell>

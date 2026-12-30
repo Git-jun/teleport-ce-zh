@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React from 'react';
 
 import { Box, ButtonIcon, Flex, Text } from 'design';
@@ -111,15 +112,15 @@ export function LabelsCreater({
       {labels.length > 0 && (
         <Flex mt={2}>
           <Box width="170px" mr="3">
-            Key{' '}
+            {uiLabel('Key')}{' '}
             <span css={{ fontSize: '12px', fontWeight: 'lighter' }}>
-              (required field)
+              {uiLabel('(required field)')}
             </span>
           </Box>
           <Box>
-            Value{' '}
+            {uiLabel('Value')}{' '}
             <span css={{ fontSize: '12px', fontWeight: 'lighter' }}>
-              (required field)
+              {uiLabel('(required field)')}
             </span>
           </Box>
         </Flex>
@@ -134,7 +135,7 @@ export function LabelsCreater({
                   rule={requiredUniqueKey}
                   autoFocus={autoFocus}
                   value={label.name}
-                  placeholder="label key"
+                  placeholder={uiLabel('label key')}
                   width="170px"
                   mr={3}
                   mb={0}
@@ -146,7 +147,7 @@ export function LabelsCreater({
                   size={inputSize}
                   rule={requiredField('required')}
                   value={label.value}
-                  placeholder="label value"
+                  placeholder={uiLabel('label value')}
                   width="170px"
                   mb={0}
                   mr={2}
@@ -164,7 +165,7 @@ export function LabelsCreater({
                   >
                     <ButtonIcon
                       size={1}
-                      title="Remove Label"
+                      title={uiLabel('Remove Label')}
                       onClick={() => removeLabel(index)}
                       css={`
                         &:disabled {
@@ -181,7 +182,7 @@ export function LabelsCreater({
               </Flex>
               {label.isDupKey && (
                 <Text color="red" typography="body3">
-                  Duplicate key not allowed
+                  {uiLabel('Duplicate key not allowed')}
                 </Text>
               )}
             </Box>
@@ -189,7 +190,11 @@ export function LabelsCreater({
         })}
       </Box>
       <ButtonWithAddIcon
-        label={labels.length === 0 ? 'Add a Label' : 'Add Another Label'}
+        label={
+          labels.length === 0
+            ? uiLabel('Add a Label')
+            : uiLabel('Add Another Label')
+        }
         onClick={addLabel}
         disabled={disableBtns}
       />

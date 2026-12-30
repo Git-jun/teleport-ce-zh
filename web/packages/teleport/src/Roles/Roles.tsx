@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { UiText } from 'shared/libs/webLocale';
 import { useEffect, useState } from 'react';
 
@@ -284,26 +285,26 @@ export function Roles(props: State & RolesProps) {
 function Directions() {
   return (
     <>
-      WARNING: Roles are defined using{' '}
+      {uiLabel('WARNING: Roles are defined using')}{' '}
       <Link
         color="text.main"
         target="_blank"
         href="https://en.wikipedia.org/wiki/YAML"
       >
-        YAML format
+        {uiLabel('YAML format')}
       </Link>
-      . YAML is sensitive to white space, so please be careful.
+      {uiLabel('. YAML is sensitive to white space, so please be careful.')}
     </>
   );
 }
 
 const InfoGuideReferenceLinks = {
   PresetRoles: {
-    title: 'Teleport Preset Roles',
+    title: uiLabel('Teleport Preset Roles'),
     href: 'https://goteleport.com/docs/reference/access-controls/roles/#preset-roles',
   },
   RoleTemplates: {
-    title: 'Teleport Role Templates',
+    title: uiLabel('Teleport Role Templates'),
     href: 'https://goteleport.com/docs/admin-guides/access-controls/guides/role-templates/',
   },
 };
@@ -312,22 +313,22 @@ function InfoGuide() {
   return (
     <Box>
       <InfoParagraph>
-        Teleport Role-based access control (RBAC) provides fine-grained control
-        over who can access resources and in which contexts. A Teleport role can
-        be assigned automatically based on user identity when used with single
-        sign-on (SSO).
+        {uiLabel(
+          'Teleport Role-based access control (RBAC) provides fine-grained control over who can access resources and in which contexts. A Teleport role can be assigned automatically based on user identity when used with single sign-on (SSO).'
+        )}
       </InfoParagraph>
       <InfoParagraph>
-        New clusters have several{' '}
+        {uiLabel('New clusters have several')}{' '}
         <InfoExternalTextLink href={InfoGuideReferenceLinks.PresetRoles.href}>
-          preset roles
+          {uiLabel('preset roles')}
         </InfoExternalTextLink>
-        . These are convenient for getting started but are very permissive, and
-        we recommend you follow our{' '}
+        {uiLabel(
+          '. These are convenient for getting started but are very permissive, and we recommend you follow our'
+        )}{' '}
         <InfoExternalTextLink href={InfoGuideReferenceLinks.RoleTemplates.href}>
-          best practices guide
+          {uiLabel('best practices guide')}
         </InfoExternalTextLink>{' '}
-        to create your own.
+        {uiLabel('to create your own.')}
       </InfoParagraph>
       <ReferenceLinks links={Object.values(InfoGuideReferenceLinks)} />
     </Box>

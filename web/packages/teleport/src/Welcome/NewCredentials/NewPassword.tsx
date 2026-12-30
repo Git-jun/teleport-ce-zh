@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useState } from 'react';
 
 import { Box, ButtonPrimary, ButtonText, H2, Text } from 'design';
@@ -81,13 +82,15 @@ export function NewPassword(props: Props) {
     <Validation>
       {({ validator }) => (
         <OnboardCard ref={refCallback} data-testid="password">
-          {mfaEnabled && <Text color="text.slightlyMuted">Step 1 of 2</Text>}
-          <H2 mb={3}>Set a Password</H2>
+          {mfaEnabled && (
+            <Text color="text.slightlyMuted">{uiLabel('Step 1 of 2')}</Text>
+          )}
+          <H2 mb={3}>{uiLabel('Set a Password')}</H2>
           {submitAttempt.status === 'failed' && (
             <Danger children={submitAttempt.statusText} />
           )}
           <FieldInput
-            label="Username"
+            label={uiLabel('Username')}
             value={resetToken.user}
             onChange={() => null}
             readonly
@@ -96,20 +99,20 @@ export function NewPassword(props: Props) {
             rule={requiredPassword}
             ref={passwordInputRef}
             autoComplete="off"
-            label="Password"
+            label={uiLabel('Password')}
             value={password}
             onChange={e => updatePassword(e.target.value)}
             type="password"
-            placeholder="Password"
+            placeholder={uiLabel('Password')}
           />
           <FieldInput
             rule={requiredConfirmedPassword(password)}
             autoComplete="off"
-            label="Confirm Password"
+            label={uiLabel('Confirm Password')}
             value={passwordConfirmed}
             onChange={e => setPasswordConfirmed(e.target.value)}
             type="password"
-            placeholder="Confirm Password"
+            placeholder={uiLabel('Confirm Password')}
           />
           <ButtonPrimary
             width="100%"
@@ -118,7 +121,7 @@ export function NewPassword(props: Props) {
             onClick={e => handleOnSubmit(e, validator)}
             disabled={submitAttempt.status === 'processing'}
           >
-            {mfaEnabled ? 'Next' : 'Submit'}
+            {mfaEnabled ? uiLabel('Next') : uiLabel('Submit')}
           </ButtonPrimary>
           {primaryAuthType !== 'passwordless' && isPasswordlessEnabled && (
             <Box mt={3} textAlign="center">
@@ -126,7 +129,7 @@ export function NewPassword(props: Props) {
                 onClick={e => switchToPasswordlessFlow(e)}
                 disabled={submitAttempt.status === 'processing'}
               >
-                Go Passwordless
+                {uiLabel('Go Passwordless')}
               </ButtonText>
             </Box>
           )}
@@ -136,7 +139,7 @@ export function NewPassword(props: Props) {
                 onClick={e => switchToPasswordlessFlow(e, true)}
                 disabled={submitAttempt.status === 'processing'}
               >
-                Back
+                {uiLabel('Back')}
               </ButtonText>
             </Box>
           )}

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import { useCallback, useMemo, useRef } from 'react';
 import { useHistory, useLocation } from 'react-router';
@@ -190,8 +191,10 @@ export function BotInstances() {
     return (
       <FeatureBox>
         <Alert kind="info" mt={4}>
-          You do not have permission to access Bot instances. Missing role
-          permissions: <code>bot_instance.list</code>
+          {uiLabel(
+            'You do not have permission to access Bot instances. Missing role permissions:'
+          )}{' '}
+          <code>bot_instance.list</code>
         </Alert>
         <EmptyState />
       </FeatureBox>
@@ -201,7 +204,7 @@ export function BotInstances() {
   return (
     <FeatureBox hideBottomSpacing>
       <FeatureHeader justifyContent="space-between" mb={0}>
-        <FeatureHeaderTitle>Bot Instances</FeatureHeaderTitle>
+        <FeatureHeaderTitle>{uiLabel('Bot Instances')}</FeatureHeaderTitle>
         <InfoGuideButton config={{ guide: <InfoGuide /> }} />
       </FeatureHeader>
 

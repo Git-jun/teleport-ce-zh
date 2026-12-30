@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
 
@@ -217,27 +218,32 @@ export function DiscoveryConfigSsm() {
     <Validation>
       {({ validator }) => (
         <>
-          <Header>Setup Discovery Config for Teleport Discovery Service</Header>
+          <Header>
+            {uiLabel('Setup Discovery Config for Teleport Discovery Service')}
+          </Header>
           {cfg.isCloud ? (
             <Text>
-              The Teleport Discovery Service can connect to Amazon EC2 and
-              automatically discover and enroll EC2 instances.{' '}
+              {uiLabel(
+                'The Teleport Discovery Service can connect to Amazon EC2 and automatically discover and enroll EC2 instances.'
+              )}{' '}
               <SsmInfoHeaderText />
             </Text>
           ) : (
             <Text>
-              Discovery config defines the setup that enables Teleport to
-              automatically discover and register instances.{' '}
+              {uiLabel(
+                'Discovery config defines the setup that enables Teleport to automatically discover and register instances.'
+              )}{' '}
               <SsmInfoHeaderText />
             </Text>
           )}
           {cfg.isCloud && <SingleEc2InstanceInstallation />}
           <StyledBox mt={4}>
             <header>
-              <H3>Step 1</H3>
+              <H3>{uiLabel('Step 1')}</H3>
               <Subtitle3>
-                Select the AWS Region that contains the EC2 instances that you
-                would like to enroll
+                {uiLabel(
+                  'Select the AWS Region that contains the EC2 instances that you would like to enroll'
+                )}
               </Subtitle3>
             </header>
             <Box mb={-5}>
@@ -250,8 +256,9 @@ export function DiscoveryConfigSsm() {
             {selectedRegion && (
               <Box mb={3} mt={5}>
                 <P>
-                  You can filter for EC2 instances by their tags. If no tags are
-                  added, Teleport will enroll all EC2 instances.
+                  {uiLabel(
+                    'You can filter for EC2 instances by their tags. If no tags are added, Teleport will enroll all EC2 instances.'
+                  )}
                 </P>
                 <LabelsInput
                   adjective="tag"
@@ -267,75 +274,79 @@ export function DiscoveryConfigSsm() {
                 data-testid="region-next"
                 mt={3}
               >
-                Next
+                {uiLabel('Next')}
               </ButtonSecondary>
             )}
             {scriptUrl && (
               <ButtonSecondary onClick={() => setScriptUrl('')} mt={3}>
-                Edit
+                {uiLabel('Edit')}
               </ButtonSecondary>
             )}
           </StyledBox>
           {showRestOfSteps && (
             <>
               <StyledBox mt={4}>
-                <H3>Step 2</H3>
+                <H3>{uiLabel('Step 2')}</H3>
                 <P>
-                  Attach AWS managed{' '}
+                  {uiLabel('Attach AWS managed')}{' '}
                   <ExternalLink
                     target="_blank"
                     href="https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonSSMManagedInstanceCore.html"
                   >
                     AmazonSSMManagedInstanceCore
                   </ExternalLink>{' '}
-                  policy to EC2 instances IAM profile. The policy enables EC2
-                  instances to use SSM core functionality.
+                  {uiLabel(
+                    'policy to EC2 instances IAM profile. The policy enables EC2 instances to use SSM core functionality.'
+                  )}
                 </P>
               </StyledBox>
               <StyledBox mt={4}>
-                <H3>Step 3</H3>
+                <H3>{uiLabel('Step 3')}</H3>
                 <P>
-                  Each EC2 instance requires{' '}
+                  {uiLabel('Each EC2 instance requires')}{' '}
                   <ExternalLink
                     target="_blank"
                     href="https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent-status-and-restart.html"
                   >
-                    SSM Agent
+                    {uiLabel('SSM Agent')}
                   </ExternalLink>{' '}
-                  to be running. The SSM{' '}
+                  {uiLabel('to be running. The SSM')}{' '}
                   <ExternalLink
                     target="_blank"
                     href={`https://${selectedRegion}.console.aws.amazon.com/systems-manager/fleet-manager/managed-nodes?region=${selectedRegion}`}
                   >
-                    Nodes Manager dashboard
+                    {uiLabel('Nodes Manager dashboard')}
                   </ExternalLink>{' '}
-                  will list all instances that have SSM agent already running.
-                  Ensure ping statuses are <Mark>Online</Mark>.
+                  {uiLabel(
+                    'will list all instances that have SSM agent already running. Ensure ping statuses are'
+                  )}{' '}
+                  <Mark>{uiLabel('Online')}</Mark>.
                 </P>
                 <Info mt={3} mb={0}>
-                  If you do not see your instances listed in the dashboard, it
-                  might take up to 30 minutes for your instances to use the IAM
-                  credentials you updated in step 2.
+                  {uiLabel(
+                    'If you do not see your instances listed in the dashboard, it might take up to 30 minutes for your instances to use the IAM credentials you updated in step 2.'
+                  )}
                 </Info>
               </StyledBox>
               <form>
                 <StyledBox mt={4}>
-                  <H3>Step 4</H3>
+                  <H3>{uiLabel('Step 4')}</H3>
                   <Box>
                     <P mb={3}>
-                      Give a name for the{' '}
+                      {uiLabel('Give a name for the')}{' '}
                       <ExternalLink
                         target="_blank"
                         href="https://docs.aws.amazon.com/systems-manager/latest/userguide/documents.html"
                       >
-                        AWS SSM Document
+                        {uiLabel('AWS SSM Document')}
                       </ExternalLink>{' '}
-                      that will be created on your behalf. Required to run the
-                      installer script on each discovered instances.
+                      {uiLabel(
+                        'that will be created on your behalf. Required to run the installer script on each discovered instances.'
+                      )}
                     </P>
                     <FieldInput
                       rule={requiredSsmDocument}
-                      label="SSM Document Name"
+                      label={uiLabel('SSM Document Name')}
                       value={ssmDocumentName}
                       onChange={e => setSsmDocumentName(e.target.value)}
                       placeholder="ssm-document-name"
@@ -348,27 +359,29 @@ export function DiscoveryConfigSsm() {
                     disabled={!selectedRegion}
                     data-testid="script-next"
                   >
-                    {scriptUrl ? 'Edit' : 'Next'}
+                    {scriptUrl ? uiLabel('Edit') : uiLabel('Next')}
                   </ButtonSecondary>
                 </StyledBox>
               </form>
               {scriptUrl && (
                 <StyledBox mt={4}>
-                  <H3>Step 5</H3>
+                  <H3>{uiLabel('Step 5')}</H3>
                   <Flex alignItems="center" gap={1} mb={2}>
                     <P>
-                      Run the command below on your{' '}
+                      {uiLabel('Run the command below on your')}{' '}
                       <ExternalLink
                         href="https://console.aws.amazon.com/cloudshell/home"
                         target="_blank"
                       >
-                        AWS CloudShell
+                        {uiLabel('AWS CloudShell')}
                       </ExternalLink>{' '}
-                      to configure your IAM permissions.
+                      {uiLabel('to configure your IAM permissions.')}
                     </P>
                     <IconTooltip sticky={true} maxWidth={450}>
-                      The following IAM permissions will be added as an inline
-                      policy named <Mark>{IAM_POLICY_NAME}</Mark> to IAM role{' '}
+                      {uiLabel(
+                        'The following IAM permissions will be added as an inline policy named'
+                      )}{' '}
+                      <Mark>{IAM_POLICY_NAME}</Mark> {uiLabel('to IAM role')}{' '}
                       <Mark>{arnResourceName}</Mark>
                       <Box mb={2}>
                         <EditorWrapper $height={350}>
@@ -457,14 +470,15 @@ const requiredSsmDocument: Rule = name => () => {
 
 const SsmInfoHeaderText = () => (
   <>
-    The service will execute an install script on these discovered instances
-    using{' '}
+    {uiLabel(
+      'The service will execute an install script on these discovered instances using'
+    )}{' '}
     <ExternalLink
       target="_blank"
       href="https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html"
     >
-      AWS Systems Manager
+      {uiLabel('AWS Systems Manager')}
     </ExternalLink>{' '}
-    that will install Teleport, start it and join the cluster.
+    {uiLabel('that will install Teleport, start it and join the cluster.')}
   </>
 );

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useId, useState } from 'react';
 
 import { Flex, LabelInput } from 'design';
@@ -46,7 +47,7 @@ export function DownloadForm(props: DownloadFormProps) {
       {/* Instead of using the built-in label, we supply our own, because it's
           the only way to reliably align the download button with the input
           control. */}
-      <LabelInput htmlFor={inputId}>File Path</LabelInput>
+      <LabelInput htmlFor={inputId}>{uiLabel('File Path')}</LabelInput>
       <Flex alignItems="start">
         <PathInput
           id={inputId}
@@ -58,11 +59,11 @@ export function DownloadForm(props: DownloadFormProps) {
           ml={2}
           px={3}
           size="medium"
-          title="Download"
+          title={uiLabel('Download')}
           disabled={!isSourcePathValid}
           type="submit"
         >
-          Download
+          {uiLabel('Download')}
         </ButtonPrimary>
       </Flex>
     </Form>

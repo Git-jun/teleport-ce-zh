@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ComponentType, useState } from 'react';
 
 import { Box, ButtonIcon, ButtonPrimary, Menu, Text } from 'design';
@@ -46,26 +47,25 @@ export function PromotedMessage({
   return (
     <Box px={px} py={py}>
       <Text>
-        This access request has been promoted to long-term access.
+        {uiLabel('This access request has been promoted to long-term access.')}{' '}
         <br />
         {self ? (
           <>
-            You are now a member of Access List <b>
-              {promotedAccessListTitle}
-            </b>{' '}
-            which grants you the resources requested.
+            {uiLabel('You are now a member of Access List')}{' '}
+            <b>{promotedAccessListTitle}</b>{' '}
+            {uiLabel('which grants you the resources requested.')}
           </>
         ) : (
           <>
-            {user} is now a member of Access List{' '}
-            <b>{promotedAccessListTitle}</b> which grants {user} the resources
-            requested.
+            {user} {uiLabel('is now a member of Access List')}{' '}
+            <b>{promotedAccessListTitle}</b> {uiLabel('which grants')} {user}{' '}
+            {uiLabel('the resources requested.')}
           </>
         )}
       </Text>
       {self && (
         <ButtonPrimary mt={3} onClick={assumeAccessList}>
-          Re-login to gain access
+          {uiLabel('Re-login to gain access')}
         </ButtonPrimary>
       )}
     </Box>
@@ -137,7 +137,7 @@ export const BlockedByStartTimeButton = ({
       placement="top-end"
     >
       <ButtonPrimary disabled={true} size="small">
-        Assume Roles
+        {uiLabel('Assume Roles')}
       </ButtonPrimary>
     </HoverTooltip>
   );

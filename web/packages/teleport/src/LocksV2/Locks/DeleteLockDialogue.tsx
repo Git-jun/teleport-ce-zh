@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ButtonSecondary, ButtonWarning, P1 } from 'design';
 import { Danger } from 'design/Alert';
 import Dialog, {
@@ -48,21 +49,21 @@ export function DeleteLockDialogue(props: Props) {
   return (
     <Dialog disableEscapeKeyDown={false} onClose={onClose} open={true}>
       <DialogHeader>
-        <DialogTitle>Delete Lock</DialogTitle>
+        <DialogTitle>{uiLabel('Delete Lock')}</DialogTitle>
       </DialogHeader>
       <DialogContent width="540px">
         {attempt.status === 'failed' && <Danger>{attempt.statusText}</Danger>}
         <P1>
-          Are you sure you want to delete the lock for{' '}
+          {uiLabel('Are you sure you want to delete the lock for')}{' '}
           <Pills targets={lock.targets} />?
         </P1>
       </DialogContent>
       <DialogFooter>
         <ButtonWarning mr="3" disabled={isDisabled} onClick={onOk}>
-          Yes, Delete Lock
+          {uiLabel('Yes, Delete Lock')}
         </ButtonWarning>
         <ButtonSecondary disabled={isDisabled} onClick={onClose}>
-          Cancel
+          {uiLabel('Cancel')}
         </ButtonSecondary>
       </DialogFooter>
     </Dialog>

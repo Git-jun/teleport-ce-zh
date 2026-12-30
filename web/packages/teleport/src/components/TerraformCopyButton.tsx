@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState, MouseEvent } from 'react';
 
 import { Button } from 'design';
@@ -48,7 +49,7 @@ export function TerraformCopyButton({
       disabled={disabled}
     >
       {configCopied ? <Check size="small" /> : <Copy size="small" />}
-      Copy Terraform Module
+      {uiLabel('Copy Terraform Module')}
     </Button>
   );
 }

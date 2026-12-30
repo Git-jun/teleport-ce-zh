@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { ButtonBorder, Text } from 'design';
@@ -40,16 +41,16 @@ export default function MfaDeviceList({
       columns={[
         {
           key: 'description',
-          headerText: 'Type',
+          headerText: uiLabel('Type'),
         },
         {
           key: 'name',
-          headerText: 'Device Name',
+          headerText: uiLabel('Device Name'),
           render: renderNameCell,
         },
         {
           key: 'registeredDate',
-          headerText: 'Registered',
+          headerText: uiLabel('Registered'),
           isSortable: true,
           render: ({ registeredDate }) => (
             <Cell>{displayDate(registeredDate)}</Cell>
@@ -57,7 +58,7 @@ export default function MfaDeviceList({
         },
         {
           key: 'lastUsedDate',
-          headerText: 'Last Used',
+          headerText: uiLabel('Last Used'),
           isSortable: true,
           render: ({ lastUsedDate }) => (
             <Cell>{displayDate(lastUsedDate)}</Cell>
@@ -69,7 +70,7 @@ export default function MfaDeviceList({
             renderRemoveCell(device, remove, mostRecentDevice, mfaDisabled),
         },
       ]}
-      emptyText="No Devices Found"
+      emptyText={uiLabel('No Devices Found')}
       isSearchable={isSearchable}
       initialSort={{
         key: 'registeredDate',
@@ -111,9 +112,11 @@ const renderRemoveCell = (
         size="small"
         onClick={() => remove({ id, name })}
         disabled={mfaDisabled}
-        title={mfaDisabled ? 'Two-factor authentication is disabled' : ''}
+        title={
+          mfaDisabled ? uiLabel('Two-factor authentication is disabled') : ''
+        }
       >
-        Remove
+        {uiLabel('Remove')}
       </ButtonBorder>
     </Cell>
   );

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect, useMemo, useState } from 'react';
 import { useHistory, useLocation } from 'react-router';
 import styled from 'styled-components';
@@ -154,7 +155,11 @@ export function SelectResource({ onSelect }: SelectResourceProps) {
     }
     const search = s.split(' ').map(s => s.toLowerCase());
     const found = list.filter(r =>
-      search.every(s => r.keywords.some(k => k.toLowerCase().includes(s)))
+      search.every(
+        s =>
+          uiLabel(r.name).toLowerCase().includes(s) ||
+          r.keywords.some(k => k.toLowerCase().includes(s))
+      )
     );
 
     setResources(found);
@@ -240,20 +245,24 @@ export function SelectResource({ onSelect }: SelectResourceProps) {
     <Box>
       {!canAddResources && (
         <Alert kind="info" mt={5}>
-          You cannot add new resources. Reach out to your Teleport administrator
-          for additional permissions.
+          {uiLabel(
+            'You cannot add new resources. Reach out to your Teleport administrator for additional permissions.'
+          )}
         </Alert>
       )}
       {updateDiscoverPreferenceAttempt.status === 'error' && (
         <Danger mt={5} details={updateDiscoverPreferenceAttempt.statusText}>
-          Could not update pinned resources
+          {uiLabel('Could not update pinned resources')}
         </Danger>
       )}
       <Box my={3}>
-        <FeatureHeaderTitle>Enroll a New Resource</FeatureHeaderTitle>
+        <FeatureHeaderTitle>
+          {uiLabel('Enroll a New Resource')}
+        </FeatureHeaderTitle>
         <Text>
-          Teleport can integrate with most, if not all, of your infrastructure.
-          Search below for resources you want to add.
+          {uiLabel(
+            'Teleport can integrate with most, if not all, of your infrastructure. Search below for resources you want to add.'
+          )}
         </Text>
       </Box>
       <Flex gap={3} justifyContent="space-between">
@@ -261,7 +270,7 @@ export function SelectResource({ onSelect }: SelectResourceProps) {
           <InputSearch
             searchValue={search}
             setSearchValue={onSearch}
-            placeholder="Search for a resource"
+            placeholder={uiLabel('Search for a resource')}
             autoFocus
           />
         </Box>
@@ -279,7 +288,7 @@ export function SelectResource({ onSelect }: SelectResourceProps) {
           }}
           linkColor="buttons.primary.text"
         >
-          Automatically Discover
+          {uiLabel('Automatically Discover')}
         </Alert>
       )}
       <Flex gap={3} mb={3}>
@@ -287,8 +296,8 @@ export function SelectResource({ onSelect }: SelectResourceProps) {
           options={resourceTypeOptions}
           onChange={resourceTypes => setFilters({ ...filters, resourceTypes })}
           selected={filters.resourceTypes || []}
-          label="Resource Type"
-          tooltip="Filter by resource type"
+          label={uiLabel('Resource Type')}
+          tooltip={uiLabel('Filter by resource type')}
         />
         <MultiselectMenu
           options={hostingPlatformOptions}
@@ -296,19 +305,19 @@ export function SelectResource({ onSelect }: SelectResourceProps) {
             setFilters({ ...filters, hostingPlatforms })
           }
           selected={filters.hostingPlatforms || []}
-          label="Hosting Platform"
-          tooltip="Filter by hosting platform"
+          label={uiLabel('Hosting Platform')}
+          tooltip={uiLabel('Filter by hosting platform')}
         />
       </Flex>
       {!filteredResources.length && (
         <TextIcon>
           <Magnifier size="small" />
-          No results found
+          {uiLabel('No results found')}
         </TextIcon>
       )}
       {pinnedGuides.length > 0 && (
         <Box mb={4}>
-          <H3 mb={3}>Pinned</H3>
+          <H3 mb={3}>{uiLabel('Pinned')}</H3>
           <Grid role="grid" pinnedSection={true}>
             {pinnedGuides.map(r => (
               <Tile
@@ -327,7 +336,9 @@ export function SelectResource({ onSelect }: SelectResourceProps) {
       )}
       {filteredResources.length > 0 && (
         <>
-          {pinnedGuides.length > 0 && <H3 mb={3}>All Resources</H3>}
+          {pinnedGuides.length > 0 && (
+            <H3 mb={3}>{uiLabel('All Resources')}</H3>
+          )}
           <Grid role="grid">
             {filteredResources.map(r => (
               <Tile
@@ -342,13 +353,13 @@ export function SelectResource({ onSelect }: SelectResourceProps) {
             ))}
           </Grid>
           <P3 my={6}>
-            Looking for something else?{' '}
+            {uiLabel('Looking for something else?')}{' '}
             <Link
               href="https://github.com/gravitational/teleport/issues/new?assignees=&labels=feature-request&template=feature_request.md"
               target="_blank"
               ml={2}
             >
-              Request a feature
+              {uiLabel('Request a feature')}
             </Link>
           </P3>
         </>

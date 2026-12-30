@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useMutation } from '@tanstack/react-query';
 import { ChangeEvent, ReactNode, useMemo, useState } from 'react';
 import { useHistory } from 'react-router';
@@ -157,7 +158,7 @@ export function IamIntegration() {
   const manageAction = {
     content: (
       <>
-        Manage AWS Roles Anywhere Profiles{' '}
+        {uiLabel('Manage AWS Roles Anywhere Profiles')}{' '}
         <NewTab size={18} ml={2} style={{ lineHeight: '22px' }} />
       </>
     ),
@@ -183,7 +184,7 @@ export function IamIntegration() {
     onError: error => {
       setAlert(
         <Alert kind="danger" details={error.message}>
-          Error: {error.name}
+          {uiLabel('Error:')} {error.name}
         </Alert>
       );
     },
@@ -191,7 +192,7 @@ export function IamIntegration() {
       if (response.profileCount > 0) {
         setAlert(
           <Alert kind="success" secondaryAction={manageAction}>
-            Success! AWS IAM Roles Anywhere Profiles found
+            {uiLabel('Success! AWS IAM Roles Anywhere Profiles found')}
           </Alert>
         );
       } else {
@@ -203,7 +204,7 @@ export function IamIntegration() {
               'Create your first Profile to start accessing AWS from Teleport.'
             }
           >
-            Teleport didn&#39;t find any Profiles
+            {uiLabel('Teleport didn&#39;t find any Profiles')}
           </Alert>
         );
       }
@@ -220,8 +221,10 @@ export function IamIntegration() {
     return (
       <FeatureBox>
         <Alert kind="info" mt={4}>
-          You do not have permission to enroll integrations. Missing role
-          permissions: <code>integrations.create</code>
+          {uiLabel(
+            'You do not have permission to enroll integrations. Missing role permissions:'
+          )}{' '}
+          <code>integrations.create</code>
         </Alert>
       </FeatureBox>
     );
@@ -230,7 +233,7 @@ export function IamIntegration() {
   return (
     <>
       <Flex mt={3} justifyContent="space-between" alignItems="center">
-        <H2>AWS CLI / Console Access</H2>
+        <H2>{uiLabel('AWS CLI / Console Access')}</H2>
         <InfoGuideButton
           config={{
             guide: <Guide />,
@@ -238,14 +241,17 @@ export function IamIntegration() {
         />
       </Flex>
       <Box>
-        Compatible with any CLI and AWS SDK-based tooling (such as Terraform and
-        AWS CLI). Teleport uses <strong>AWS IAM Roles Anywhere</strong> to
-        manage access and allows you to configure the right permissions for your
-        users.
+        {uiLabel(
+          'Compatible with any CLI and AWS SDK-based tooling (such as Terraform and AWS CLI). Teleport uses'
+        )}{' '}
+        <strong>{uiLabel('AWS IAM Roles Anywhere')}</strong>{' '}
+        {uiLabel(
+          'to manage access and allows you to configure the right permissions for your users.'
+        )}{' '}
         <br />
-        Follow the below steps to create a Roles Anywhere Trust Anchor and
-        configure the required IAM Roles for synchronizing Profiles as Teleport
-        resources.
+        {uiLabel(
+          'Follow the below steps to create a Roles Anywhere Trust Anchor and configure the required IAM Roles for synchronizing Profiles as Teleport resources.'
+        )}
       </Box>
       <Alert
         kind="neutral"
@@ -256,19 +262,21 @@ export function IamIntegration() {
           'Create AWS Profiles and assign Roles to them in your AWS account. Teleport will allow you to import these Profiles as Resources.'
         }
       >
-        Prerequisites
+        {uiLabel('Prerequisites')}
       </Alert>
       <Validation>
         {({ validator }) => (
           <Flex flexDirection="column" gap={3}>
             <CardTile>
               <Flex flexDirection="column">
-                <H2>Step 1: Name your Teleport Integration</H2>
-                <Subtitle2>Give this integration a name.</Subtitle2>
+                <H2>{uiLabel('Step 1: Name your Teleport Integration')}</H2>
+                <Subtitle2>
+                  {uiLabel('Give this integration a name.')}
+                </Subtitle2>
               </Flex>
               <Flex flexDirection="column" gap={1} maxWidth={500}>
                 <FieldInput
-                  label="Integration Name"
+                  label={uiLabel('Integration Name')}
                   placeholder="teleport-aws-prod"
                   rule={requiredIntegrationName}
                   value={formState.integrationName}
@@ -286,7 +294,7 @@ export function IamIntegration() {
               >
                 <Flex flexDirection="column" gap={1} maxWidth={500}>
                   <FieldInput
-                    label="IAM Roles Anywhere Trust Anchor Name"
+                    label={uiLabel('IAM Roles Anywhere Trust Anchor Name')}
                     placeholder=""
                     rule={requiredIamTrustAnchorName}
                     value={formState.trustAnchorName}
@@ -298,7 +306,9 @@ export function IamIntegration() {
                     }}
                   />
                   <FieldInput
-                    label="IAM Role Name (used for profile synchronization)"
+                    label={uiLabel(
+                      'IAM Role Name (used for profile synchronization)'
+                    )}
                     placeholder=""
                     rule={requiredIamRoleName}
                     value={formState.syncRoleName}
@@ -310,7 +320,9 @@ export function IamIntegration() {
                     }}
                   />
                   <FieldInput
-                    label="IAM Roles Anywhere Profile Name (used for profile synchronization)"
+                    label={uiLabel(
+                      'IAM Roles Anywhere Profile Name (used for profile synchronization)'
+                    )}
                     placeholder=""
                     rule={requiredIamProfileName}
                     value={formState.syncProfileName}
@@ -325,7 +337,7 @@ export function IamIntegration() {
               </CollapsibleInfoSection>
               {validateName.status === 'error' && validateName.error && (
                 <Danger details={validateName.error.message}>
-                  Error: {validateName.error.name}
+                  {uiLabel('Error:')} {validateName.error.name}
                 </Danger>
               )}
               {phase === Phase.One ? (
@@ -338,7 +350,7 @@ export function IamIntegration() {
                   width="200px"
                   onClick={() => generateCommand(validator)}
                 >
-                  Generate Command
+                  {uiLabel('Generate Command')}
                 </ButtonPrimary>
               ) : (
                 <ButtonSecondary
@@ -350,7 +362,7 @@ export function IamIntegration() {
                   width="200px"
                   onClick={() => generateCommand(validator)}
                 >
-                  Generate Command
+                  {uiLabel('Generate Command')}
                 </ButtonSecondary>
               )}
             </CardTile>
@@ -359,24 +371,36 @@ export function IamIntegration() {
                 <CardTile>
                   <Flex flexDirection="column">
                     <Flex gap={1} alignItems="center">
-                      <H2>Step 2: Create Roles Anywhere Trust Anchor</H2>
+                      <H2>
+                        {uiLabel('Step 2: Create Roles Anywhere Trust Anchor')}
+                      </H2>
                       <IconTooltip sticky={true} maxWidth={800}>
                         <H3 mb={2}>
-                          Running the command in AWS CloudShell does the
-                          following:
+                          {uiLabel(
+                            'Running the command in AWS CloudShell does the following:'
+                          )}
                         </H3>
                         <ol>
                           <li>
-                            Configures a new IAM Roles Anywhere which trusts
-                            your Teleport Cluster.
+                            {uiLabel(
+                              'Configures a new IAM Roles Anywhere which trusts your Teleport Cluster.'
+                            )}
                           </li>
-                          <li>Configures an IAM Role named {`<xyz>`} that:</li>
+                          <li>
+                            {uiLabel('Configures an IAM Role named')} {`<xyz>`}{' '}
+                            {uiLabel('that:')}
+                          </li>
                           <ul>
                             <li>
-                              Can be used by the AWS IAM Roles Anywhere Trust
-                              Anchor created above
+                              {uiLabel(
+                                'Can be used by the AWS IAM Roles Anywhere Trust Anchor created above'
+                              )}
                             </li>
-                            <li>Allows the usage of the following APIs:</li>
+                            <li>
+                              {uiLabel(
+                                'Allows the usage of the following APIs:'
+                              )}
+                            </li>
                             <ul>
                               <li>rolesanywhere:ListProfiles</li>
                               <li>rolesanywhere:ListTagsForResource</li>
@@ -385,22 +409,21 @@ export function IamIntegration() {
                             </ul>
                           </ul>
                           <li>
-                            Creates a new IAM Roles Anywhere Profile which can
-                            use the Role above
+                            {uiLabel(
+                              'Creates a new IAM Roles Anywhere Profile which can use the Role above'
+                            )}
                           </li>
                         </ol>
                       </IconTooltip>
                     </Flex>
                     <Subtitle2>
-                      Open{' '}
+                      {uiLabel('Open')}{' '}
                       <Link href={cloudShell} target="_blank">
-                        AWS CloudShell
+                        {uiLabel('AWS CloudShell')}
                       </Link>{' '}
-                      and copy and paste the command below. Upon executing in
-                      the AWS Shell the command will download and execute
-                      Teleport binary that configures Teleport as a IAM Roles
-                      Anywhere trusted entity. After running the script, copy
-                      the output and paste it in the field below.
+                      {uiLabel(
+                        'and copy and paste the command below. Upon executing in the AWS Shell the command will download and execute Teleport binary that configures Teleport as a IAM Roles Anywhere trusted entity. After running the script, copy the output and paste it in the field below.'
+                      )}
                     </Subtitle2>
                   </Flex>
                   <Box mb={2} mt={3}>
@@ -416,15 +439,19 @@ export function IamIntegration() {
                 <CardTile>
                   <Flex flexDirection="column">
                     <H2>
-                      Step 3: Create and Sync the Integration Profile and Role
+                      {uiLabel(
+                        'Step 3: Create and Sync the Integration Profile and Role'
+                      )}
                     </H2>
                     <Subtitle2>
-                      Once the script above completes, copy and paste its output
-                      below.
+                      {uiLabel(
+                        'Once the script above completes, copy and paste its output below.'
+                      )}
                     </Subtitle2>
                     <Subtitle2>
-                      You can run the script again if you’ve already closed the
-                      window.
+                      {uiLabel(
+                        'You can run the script again if you’ve already closed the window.'
+                      )}
                     </Subtitle2>
                   </Flex>
                   <FieldTextArea
@@ -433,7 +460,7 @@ export function IamIntegration() {
                     onChange={(e: ChangeEvent<HTMLInputElement>) => {
                       setSync(e.target.value);
                     }}
-                    label="Trust Anchor, Profile and Role ARNs"
+                    label={uiLabel('Trust Anchor, Profile and Role ARNs')}
                     placeholder={`:trust-anchor/\n:profile/\n:role/\n`}
                     rule={validTrustAnchorInput}
                   />
@@ -449,7 +476,7 @@ export function IamIntegration() {
                         testCfg.status == 'pending'
                       }
                     >
-                      Test Configuration
+                      {uiLabel('Test Configuration')}
                     </ButtonPrimary>
                   ) : (
                     <ButtonSecondary
@@ -463,7 +490,7 @@ export function IamIntegration() {
                         testCfg.status == 'pending'
                       }
                     >
-                      Test Configuration
+                      {uiLabel('Test Configuration')}
                     </ButtonSecondary>
                   )}
                   {alert && alert}
@@ -472,7 +499,7 @@ export function IamIntegration() {
             )}
             {create.error && (
               <Alerts.Danger details={create.error?.message}>
-                Error: {create.error.name}
+                {uiLabel('Error:')} {create.error.name}
               </Alerts.Danger>
             )}
             <Flex gap={3}>
@@ -486,10 +513,10 @@ export function IamIntegration() {
                   testCfg.status == 'pending'
                 }
               >
-                Next: Configure Access
+                {uiLabel('Next: Configure Access')}
               </ButtonPrimary>
               <ButtonSecondary onClick={history.goBack} width="100px">
-                Back
+                {uiLabel('Back')}
               </ButtonSecondary>
             </Flex>
           </Flex>

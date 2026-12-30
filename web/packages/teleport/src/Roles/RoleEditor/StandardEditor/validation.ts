@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Option } from 'shared/components/Select';
 import {
   arrayOf,
@@ -134,7 +135,7 @@ const mustBeFalse = (message: string) => (value: boolean) => () => ({
 });
 
 const metadataRules = {
-  name: requiredField('Role name is required'),
+  name: requiredField(uiLabel('Role name is required')),
   nameCollision: mustBeFalse('Role with this name already exists'),
   labels: nonEmptyLabels,
 };
@@ -275,9 +276,9 @@ const validKubernetesNamespace = (
   if (!supportsCrds) {
     return v7kubernetesClusterWideResourceKinds.includes(res.kind.value)
       ? { valid: true }
-      : requiredField('Namespace is required for resources of this kind')(
-          res.namespace
-        )();
+      : requiredField(
+          uiLabel('Namespace is required for resources of this kind')
+        )(res.namespace)();
   }
 
   // Otherwise we validate against the v8 namespaced values.
@@ -288,9 +289,9 @@ const validKubernetesNamespace = (
     !res.namespace &&
     v8kubernetesNamespacedResourceKinds.includes(kindGroup)
   ) {
-    return requiredField('Namespace is required for resources of this kind')(
-      res.namespace
-    )();
+    return requiredField(
+      uiLabel('Namespace is required for resources of this kind')
+    )(res.namespace)();
   }
 
   // If we didn't have a match, it doesn't mean it is valid, but we can't known about

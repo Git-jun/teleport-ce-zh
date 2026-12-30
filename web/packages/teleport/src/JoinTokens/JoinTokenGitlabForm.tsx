@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import Box from 'design/Box/Box';
@@ -90,7 +91,7 @@ export function JoinTokenGitlabForm(props: {
         >
           <Flex alignItems="center" justifyContent="space-between">
             <Text fontWeight={700} mb={2}>
-              GitLab Rule
+              {uiLabel('GitLab Rule')}
             </Text>
 
             {rules.length > 1 && ( // at least one rule is required, so lets not allow the user to remove it
@@ -104,7 +105,7 @@ export function JoinTokenGitlabForm(props: {
           </Flex>
 
           <FieldInput
-            label="Project path"
+            label={uiLabel('Project path')}
             placeholder="my-user/my-project"
             value={rule.project_path ?? ''}
             onChange={e =>
@@ -121,7 +122,7 @@ export function JoinTokenGitlabForm(props: {
           />
 
           <FieldInput
-            label="Namespace path"
+            label={uiLabel('Namespace path')}
             placeholder="my-user"
             value={rule.namespace_path ?? ''}
             onChange={e =>
@@ -138,7 +139,7 @@ export function JoinTokenGitlabForm(props: {
           />
 
           <FieldInput
-            label="Environment"
+            label={uiLabel('Environment')}
             placeholder="production"
             value={rule.environment ?? ''}
             onChange={e =>
@@ -150,7 +151,7 @@ export function JoinTokenGitlabForm(props: {
           <Flex fullWidth gap={2}>
             <FieldInput
               flex={2}
-              label="Git ref"
+              label={uiLabel('Git ref')}
               placeholder="main"
               value={rule.ref ?? ''}
               onChange={e => updateRuleField(index, 'ref', e.target.value)}
@@ -159,7 +160,7 @@ export function JoinTokenGitlabForm(props: {
 
             <FieldSelect
               flex={1}
-              label="Ref type"
+              label={uiLabel('Ref type')}
               options={refTypeOptions}
               value={
                 refTypeOptions.find(o => o.value === rule.ref_type) ??
@@ -181,7 +182,7 @@ export function JoinTokenGitlabForm(props: {
 
       <ButtonText onClick={addNewRule} compact mb={4}>
         <Plus size={16} mr={2} />
-        Add another GitLab rule
+        {uiLabel('Add another GitLab rule')}
       </ButtonText>
 
       {/* TODO(nicholasmarais1158): Make SectionBox a component instead of reusing it from Roles */}
@@ -193,7 +194,7 @@ export function JoinTokenGitlabForm(props: {
         }}
       >
         <FieldInput
-          label="Domain"
+          label={uiLabel('Domain')}
           placeholder="gitlab.example.com"
           toolTipContent="If you are using GitLab's cloud hosted offering, leave this field empty"
           value={domain ?? ''}
@@ -210,7 +211,7 @@ export function JoinTokenGitlabForm(props: {
         />
 
         <FieldInput
-          label="Static JWKS"
+          label={uiLabel('Static JWKS')}
           placeholder='{"keys":[--snip--]}'
           toolTipContent="JSON Web Key Set used to verify the token issued by GitLab"
           value={static_jwks ?? ''}
@@ -231,9 +232,9 @@ export function JoinTokenGitlabForm(props: {
 }
 
 const refTypeOptions = [
-  { value: 'any' as const, label: 'Any' },
-  { value: 'branch' as const, label: 'Branch' },
-  { value: 'tag' as const, label: 'Tag' },
+  { value: 'any' as const, label: uiLabel('Any') },
+  { value: 'branch' as const, label: uiLabel('Branch') },
+  { value: 'tag' as const, label: uiLabel('Tag') },
 ];
 
 const RuleBox = styled(Box)`

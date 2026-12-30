@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useRef, useState } from 'react';
 import { useTheme } from 'styled-components';
 
@@ -103,7 +104,7 @@ export function TextSelectCopy({
               fontSize: '10px',
             }}
           >
-            {isObfuscated ? 'Hide' : 'Show'}
+            {isObfuscated ? uiLabel('Hide') : uiLabel('Show')}
           </ButtonPrimary>
         )}
         <ButtonPrimary

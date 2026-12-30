@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { formatDistanceToNowStrict } from 'date-fns';
 import React, { useState } from 'react';
 import styled from 'styled-components';
@@ -178,13 +179,13 @@ export function Notification({
             )}
             {hideNotificationAttempt.status === 'error' && (
               <Text typography="body4" color="error.main">
-                Failed to hide notification:{' '}
+                {uiLabel('Failed to hide notification:')}{' '}
                 {hideNotificationAttempt.statusText}
               </Text>
             )}
             {markAsClickedAttempt.status === 'error' && (
               <P3 color="error.main">
-                Failed to mark notification as read:{' '}
+                {uiLabel('Failed to mark notification as read:')}{' '}
                 {markAsClickedAttempt.statusText}
               </P3>
             )}
@@ -206,14 +207,14 @@ export function Notification({
                   onClick={markAsClicked}
                   className={IGNORE_CLICK_CLASSNAME}
                 >
-                  Mark as read
+                  {uiLabel('Mark as read')}
                 </MenuItem>
               )}
               <MenuItem
                 onClick={hideNotification}
                 className={IGNORE_CLICK_CLASSNAME}
               >
-                Hide this notification
+                {uiLabel('Hide this notification')}
               </MenuItem>
             </MenuIcon>
           </SideContent>
@@ -267,7 +268,7 @@ function TextNotificationDialog({
           size="small"
           className={IGNORE_CLICK_CLASSNAME}
         >
-          Close
+          {uiLabel('Close')}
         </ButtonSecondary>
       </DialogFooter>
     </Dialog>

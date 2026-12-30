@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Box, Flex, H3, Indicator, Link, Text } from 'design';
 import * as Icons from 'design/Icon';
 import { P } from 'design/Text/Text';
@@ -48,21 +49,24 @@ export function IamPolicyView({
 }: State) {
   return (
     <>
-      <Header>Configure IAM Policy</Header>
+      <Header>{uiLabel('Configure IAM Policy')}</Header>
       <HeaderSubtitle>
-        Teleport needs AWS IAM permissions to be able to discover and register
-        RDS instances and configure IAM authentications.
+        {uiLabel(
+          'Teleport needs AWS IAM permissions to be able to discover and register RDS instances and configure IAM authentications.'
+        )}{' '}
         <br />
-        Optional if you already have an IAM policy configured.
+        {uiLabel('Optional if you already have an IAM policy configured.')}
       </HeaderSubtitle>
       {attempt.status === 'failed' ? (
         <>
           <Flex my={3}>
             <Icons.Warning size="medium" ml={1} mr={2} color="error.main" />
-            <Text>Encountered Error: {attempt.statusText}</Text>
+            <Text>
+              {uiLabel('Encountered Error:')} {attempt.statusText}
+            </Text>
           </Flex>
           <ButtonBlueText ml={1} onClick={fetchIamPolicy}>
-            Retry
+            {uiLabel('Retry')}
           </ButtonBlueText>
         </>
       ) : (
@@ -74,7 +78,9 @@ export function IamPolicyView({
           )}
           {attempt.status === 'success' && (
             <Box>
-              <H3>Run this AWS CLI command to create an IAM policy:</H3>
+              <H3>
+                {uiLabel('Run this AWS CLI command to create an IAM policy:')}
+              </H3>
               <Box mt={2} mb={2}>
                 <TextSelectCopyMulti
                   lines={[
@@ -92,21 +98,25 @@ export function IamPolicyView({
                   ]}
                 />
               </Box>
-              <H3>Then attach this policy to your AWS EC2 instance role.</H3>
+              <H3>
+                {uiLabel(
+                  'Then attach this policy to your AWS EC2 instance role.'
+                )}
+              </H3>
               <P>
-                See{' '}
+                {uiLabel('See')}{' '}
                 <Link
                   href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html#add-policies-console"
                   target="_blank"
                 >
-                  Attach policy to an IAM role
+                  {uiLabel('Attach policy to an IAM role')}
                 </Link>{' '}
-                and{' '}
+                {uiLabel('and')}{' '}
                 <Link
                   href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html#attach-iam-role"
                   target="_blank"
                 >
-                  Attach an IAM role to an instance
+                  {uiLabel('Attach an IAM role to an instance')}
                 </Link>
               </P>
             </Box>

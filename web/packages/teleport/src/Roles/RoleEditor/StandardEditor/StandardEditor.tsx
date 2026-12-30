@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useCallback, useId } from 'react';
 import styled from 'styled-components';
 
@@ -116,7 +117,12 @@ export const StandardEditor = ({
     [setCurrentTab, currentTab]
   );
 
-  const tabTitles = ['Overview', 'Resources', 'Admin Rules', 'Options'];
+  const tabTitles = [
+    uiLabel('Overview'),
+    uiLabel('Resources', '资源权限'),
+    uiLabel('Admin Rules'),
+    uiLabel('Options', '高级选项'),
+  ];
   const tabElementIDs = [
     `${idPrefix}-overview`,
     `${idPrefix}-resources`,
@@ -257,7 +263,7 @@ export const StandardEditor = ({
             width="50%"
             onClick={validateAndGoToNextTab}
           >
-            Next: {tabTitles[currentTab + 1]}
+            {uiLabel('Next:')} {tabTitles[currentTab + 1]}
           </ButtonPrimary>
         )}
         {!isEditing && (
@@ -267,7 +273,7 @@ export const StandardEditor = ({
             disabled={currentTab === StandardEditorTab.Overview}
             onClick={goToPreviousTab}
           >
-            Back
+            {uiLabel('Back')}
           </ButtonSecondary>
         )}
       </ActionButtonsContainer>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useTheme } from 'styled-components';
 
 import { Alert, Box, Flex } from 'design';
@@ -80,13 +81,16 @@ export function PolicyPlaceholder({
       {roleDiffProps?.roleDiffErrorMessage && !waitingForSync && (
         <Alert>{roleDiffProps.roleDiffErrorMessage}</Alert>
       )}
-      <H1 mb={2}>{FeatureName.IdentitySecurity} saves you from mistakes.</H1>
+      <H1 mb={2}>
+        {FeatureName.IdentitySecurity} {uiLabel('saves you from mistakes.')}
+      </H1>
       <Flex mb={4} gap={6} flexWrap="wrap" justifyContent="space-between">
         <Box flex="1" minWidth="30ch">
           <P>
-            {FeatureName.IdentitySecurity} will visualize resource access paths
-            as you create and edit roles so you can always see what you are
-            granting before you push a role into production.
+            {FeatureName.IdentitySecurity}{' '}
+            {uiLabel(
+              'will visualize resource access paths as you create and edit roles so you can always see what you are granting before you push a role into production.'
+            )}
           </P>
         </Box>
         <Flex flex="0 0 auto" alignItems="start">
@@ -101,13 +105,15 @@ export function PolicyPlaceholder({
                 disabled={loading}
                 style={{ textTransform: 'none' }}
               >
-                {loading ? 'Creating graph…' : 'Preview Identity Security'}
+                {loading
+                  ? uiLabel('Creating graph…')
+                  : uiLabel('Preview Identity Security')}
               </ButtonPrimary>
             )}
           {!hideSalesButton && ( // non-cloud must contact sales
             <>
               <ButtonLockedFeature noIcon py={0} width={undefined}>
-                Contact Sales
+                {uiLabel('Contact Sales')}
               </ButtonLockedFeature>
               <ButtonSecondary
                 as="a"
@@ -115,7 +121,7 @@ export function PolicyPlaceholder({
                 target="_blank"
                 ml={2}
               >
-                Learn More
+                {uiLabel('Learn More')}
               </ButtonSecondary>
             </>
           )}
@@ -147,12 +153,14 @@ function VisualizeAccessPathsPanel(props: StepComponentProps) {
   return (
     <PromoPanel
       {...props}
-      heading="Visualize access paths granted by your roles"
+      heading={uiLabel('Visualize access paths granted by your roles')}
       content={
         <>
-          See what you’re granting before pushing to prod.{' '}
-          {FeatureName.IdentitySecurity} will show resource access paths granted
-          by your role before you save changes.
+          {uiLabel('See what you’re granting before pushing to prod.')}{' '}
+          {FeatureName.IdentitySecurity}{' '}
+          {uiLabel(
+            'will show resource access paths granted by your role before you save changes.'
+          )}
         </>
       }
     />
@@ -163,12 +171,13 @@ function VisualizeDiffPanel(props: StepComponentProps) {
   return (
     <PromoPanel
       {...props}
-      heading="Visualize the diff in permissions as you edit roles"
+      heading={uiLabel('Visualize the diff in permissions as you edit roles')}
       content={
         <>
-          Prevent mistakes. {FeatureName.IdentitySecurity} shows you what access
-          is removed and what is added as you make edits to a role—all before
-          you save your changes.
+          {uiLabel('Prevent mistakes.')} {FeatureName.IdentitySecurity}{' '}
+          {uiLabel(
+            'shows you what access is removed and what is added as you make edits to a role—all before you save your changes.'
+          )}
         </>
       }
     />

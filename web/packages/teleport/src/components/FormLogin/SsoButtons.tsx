@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { forwardRef } from 'react';
 
 import { Flex, Text } from 'design';
@@ -47,7 +48,7 @@ const SSOBtnList = forwardRef<HTMLButtonElement, Props>(
     if ($btns.length === 0) {
       return (
         <Text textAlign="center" bold pt={3}>
-          You have no SSO providers configured
+          {uiLabel('You have no SSO providers configured')}
         </Text>
       );
     }

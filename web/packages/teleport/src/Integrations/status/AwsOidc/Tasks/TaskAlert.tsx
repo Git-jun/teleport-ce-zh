@@ -15,6 +15,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+import { uiLabel } from 'design/uiLabel';
 import { useHistory } from 'react-router';
 
 import { Alert } from 'design';
@@ -48,14 +49,13 @@ export function TaskAlert({
       primaryAction={{
         content: (
           <>
-            Resolve Now
-            <ArrowForward size={18} ml={2} />
+            {uiLabel('Resolve Now')} <ArrowForward size={18} ml={2} />
           </>
         ),
         onClick: () => history.push(cfg.getIntegrationTasksRoute(kind, name)),
       }}
     >
-      {pendingTasksCount} pending tasks
+      {pendingTasksCount} {uiLabel('pending tasks')}{' '}
       {taskType && ` are affecting ${taskType.toUpperCase()} rule`}
     </Alert>
   );

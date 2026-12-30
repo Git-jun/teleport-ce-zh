@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import { Box, Flex } from 'design';
@@ -54,7 +55,7 @@ export function PasswordBox({
         <Header
           title={
             <Flex gap={2} alignItems="center">
-              Password
+              {uiLabel('Password')}{' '}
               <StatePill
                 data-testid="password-state-pill"
                 state={passwordStateToPillState(passwordState)}
@@ -64,7 +65,7 @@ export function PasswordBox({
           icon={<Icon.Password />}
           actions={
             <ActionButtonSecondary onClick={() => setDialogOpen(true)}>
-              Change Password
+              {uiLabel('Change Password')}
             </ActionButtonSecondary>
           }
         />

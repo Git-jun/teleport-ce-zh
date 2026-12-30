@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Link } from 'react-router-dom';
 
 import { ButtonPrimary, ButtonSecondary } from 'design/Button';
@@ -45,20 +46,24 @@ export function Finish() {
     >
       <Image width="120px" height="120px" src={celebratePamPng} />
       <H2 mt={3} mb={2}>
-        Your Bot is Added to Teleport
+        {uiLabel('Your Bot is Added to Teleport')}
       </H2>
       <Text mb={3}>
-        Bot {createBotRequest.botName} has been successfully added to this
-        Teleport Cluster. You can see {createBotRequest.botName} in the Bots
-        page and you can always find the sample GitHub Actions workflow again
-        from the bot's options.
+        {uiLabel('Bot')} {createBotRequest.botName}{' '}
+        {uiLabel(
+          'has been successfully added to this Teleport Cluster. You can see'
+        )}{' '}
+        {createBotRequest.botName}{' '}
+        {uiLabel(
+          "in the Bots page and you can always find the sample GitHub Actions workflow again from the bot's options."
+        )}
       </Text>
       <Flex gap="4">
         <ButtonPrimary as={Link} to={cfg.getBotsRoute()} size="large">
-          View Bots
+          {uiLabel('View Bots')}
         </ButtonPrimary>
         <ButtonSecondary as={Link} to={cfg.getBotsNewRoute()} size="large">
-          Add Another Bot
+          {uiLabel('Add Another Bot')}
         </ButtonSecondary>
       </Flex>
     </Flex>

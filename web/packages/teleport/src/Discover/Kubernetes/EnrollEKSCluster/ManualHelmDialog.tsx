@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { Suspense, useEffect, useState } from 'react';
 
 import {
@@ -81,15 +82,15 @@ const DialogWrapper = ({
   return (
     <Dialog onClose={cancel} open={true}>
       <DialogContent width="850px" mb={0}>
-        <H2 mb={4}>Manual EKS Cluster Enrollment</H2>
+        <H2 mb={4}>{uiLabel('Manual EKS Cluster Enrollment')}</H2>
         {children}
       </DialogContent>
       <DialogFooter alignItems="center" as={Flex} gap={4}>
         <ButtonPrimary width="50%" onClick={next} disabled={!next}>
-          I ran these commands
+          {uiLabel('I ran these commands')}
         </ButtonPrimary>
         <ButtonSecondary width="50%" onClick={cancel}>
-          Cancel
+          {uiLabel('Cancel')}
         </ButtonSecondary>
       </DialogFooter>
     </Dialog>
@@ -112,7 +113,7 @@ const FallbackDialog = ({
         <Box mb={4}>
           <TextIcon mt={3}>
             <Icons.Warning size="medium" ml={1} mr={2} color="error.main" />
-            Encountered an error: {error.message}
+            {uiLabel('Encountered an error:')} {error.message}
           </TextIcon>
         </Box>
       )}
@@ -147,8 +148,10 @@ export function ManualHelmDialog({
   return (
     <DialogWrapper cancel={cancel} next={confirmedCommands}>
       <StyledBox mb={5}>
-        <H3>Step 1</H3>
-        <P mb={3}>Add teleport-agent chart to your charts repository</P>
+        <H3>{uiLabel('Step 1')}</H3>
+        <P mb={3}>
+          {uiLabel('Add teleport-agent chart to your charts repository')}
+        </P>
         <TextSelectCopyMulti
           lines={[
             {
@@ -160,11 +163,11 @@ export function ManualHelmDialog({
       <CommandBox
         header={
           <>
-            <H3>Step 2</H3>
+            <H3>{uiLabel('Step 2')}</H3>
             <P mb={3}>
-              Run the command below on the server your target EKS cluster is at.
-              It may take up to a minute for the Teleport Service to join after
-              running the command.
+              {uiLabel(
+                'Run the command below on the server your target EKS cluster is at. It may take up to a minute for the Teleport Service to join after running the command.'
+              )}
             </P>
           </>
         }

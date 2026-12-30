@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useCallback, useState, type MouseEvent } from 'react';
 
 import Box from 'design/Box';
@@ -71,11 +72,11 @@ const typeOptions: TypeOption[] = [
     value: 'k8s',
   },
   {
-    label: 'Desktop',
+    label: uiLabel('Desktop'),
     value: 'desktop',
   },
   {
-    label: 'Database',
+    label: uiLabel('Database'),
     value: 'database',
   },
 ];
@@ -103,8 +104,8 @@ export function RecordingFilters({
         options={typeOptions}
         selected={filters.types}
         onChange={createHandleChange('types')}
-        label="Types"
-        tooltip="Filter by session recording type"
+        label={uiLabel('Types')}
+        tooltip={uiLabel('Filter by session recording type')}
         buffered
       />
 
@@ -112,8 +113,8 @@ export function RecordingFilters({
         options={options.users}
         selected={filters.users}
         onChange={createHandleChange('users')}
-        label="Users"
-        tooltip={disabled ? 'No results' : 'Filter by user'}
+        label={uiLabel('Users')}
+        tooltip={disabled ? uiLabel('No results') : uiLabel('Filter by user')}
         buffered
         disabled={disabled}
       />
@@ -122,8 +123,10 @@ export function RecordingFilters({
         options={options.resources}
         selected={filters.resources}
         onChange={createHandleChange('resources')}
-        label="Resources"
-        tooltip={disabled ? 'No results' : 'Filter by resource'}
+        label={uiLabel('Resources')}
+        tooltip={
+          disabled ? uiLabel('No results') : uiLabel('Filter by resource')
+        }
         buffered
         disabled={disabled}
       />
@@ -159,14 +162,14 @@ function HideNonInteractive({ toggled, onToggle }: HideNonInteractiveProps) {
 
   return (
     <Flex textAlign="center" alignItems="center">
-      <HoverTooltip tipContent={'Filter by interactive sessions'}>
+      <HoverTooltip tipContent={uiLabel('Filter by interactive sessions')}>
         <ButtonSecondary
           px={2}
           textTransform="none"
           size="small"
           onClick={handleOpen}
         >
-          Interactivity
+          {uiLabel('Interactivity')}{' '}
           <ChevronDown ml={2} size="small" color="text.slightlyMuted" />
           {toggled && <FiltersExistIndicator />}
         </ButtonSecondary>
@@ -190,7 +193,7 @@ function HideNonInteractive({ toggled, onToggle }: HideNonInteractiveProps) {
       >
         <Box px={3} py={2}>
           <Toggle isToggled={toggled} onToggle={handleToggle}>
-            <Text ml={2}>Hide non-interactive sessions</Text>
+            <Text ml={2}>{uiLabel('Hide non-interactive sessions')}</Text>
           </Toggle>
         </Box>
       </Menu>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Flex, Text } from 'design';
@@ -34,7 +35,7 @@ export default function TabItem(props: Props) {
           {name}
         </Text>
       </StyledTabButton>
-      <StyledCloseButton title="Close" onClick={onClose}>
+      <StyledCloseButton title={uiLabel('Close')} onClick={onClose}>
         <CloseIcon
           size="small"
           css={`

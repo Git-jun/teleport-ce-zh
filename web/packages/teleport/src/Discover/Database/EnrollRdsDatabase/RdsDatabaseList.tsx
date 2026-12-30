@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import Table from 'design/DataTable';
 import { FetchStatus } from 'design/DataTable/types';
 
@@ -56,7 +57,7 @@ export const DatabaseList = ({
           ? [
               {
                 altKey: 'radio-select',
-                headerText: 'Select',
+                headerText: uiLabel('Select'),
                 render: item => {
                   const isChecked =
                     item.name === selectedDatabase?.name &&
@@ -77,14 +78,14 @@ export const DatabaseList = ({
           : []),
         {
           key: 'name',
-          headerText: 'Name',
+          headerText: uiLabel('Name'),
           render: item => (
             <Cell {...disabledStates(item, wantAutoDiscover)}>{item.name}</Cell>
           ),
         },
         {
           key: 'engine',
-          headerText: 'Engine',
+          headerText: uiLabel('Engine'),
           render: item => (
             <Cell {...disabledStates(item, wantAutoDiscover)}>
               {item.engine}
@@ -93,7 +94,7 @@ export const DatabaseList = ({
         },
         {
           key: 'labels',
-          headerText: 'Labels',
+          headerText: uiLabel('Labels'),
           render: item => (
             <Cell {...disabledStates(item, wantAutoDiscover)}>
               <Labels labels={item.labels} />
@@ -102,7 +103,7 @@ export const DatabaseList = ({
         },
         {
           key: 'status',
-          headerText: 'Status',
+          headerText: uiLabel('Status'),
           render: item => (
             <StatusCell
               status={getStatus(item)}
@@ -112,7 +113,7 @@ export const DatabaseList = ({
           ),
         },
       ]}
-      emptyText="No Results"
+      emptyText={uiLabel('No Results')}
       customSearchMatchers={[labelMatcher]}
       pagination={{ pageSize: 10 }}
       fetching={{ onFetchMore: fetchNextPage, fetchStatus }}

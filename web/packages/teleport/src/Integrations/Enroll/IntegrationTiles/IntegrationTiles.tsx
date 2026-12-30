@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   BadgeTitle,
   ToolTipNoPermBadge,
@@ -28,7 +29,9 @@ export function renderExternalAuditStorageBadge(
   if (!isEnterprise)
     return (
       <ToolTipNoPermBadge badgeTitle={BadgeTitle.LackingEnterpriseLicense}>
-        <div>Unlock External Audit Storage with Teleport Enterprise</div>
+        <div>
+          {uiLabel('Unlock External Audit Storage with Teleport Enterprise')}
+        </div>
       </ToolTipNoPermBadge>
     );
 
@@ -51,8 +54,10 @@ export function GenericNoPermBadge({
     return (
       <ToolTipNoPermBadge>
         <div>
-          You don’t have sufficient permissions to create an {kind}. Reach out
-          to your Teleport administrator to request additional permissions.
+          {uiLabel('You don’t have sufficient permissions to create an')} {kind}
+          {uiLabel(
+            '. Reach out to your Teleport administrator to request additional permissions.'
+          )}
         </div>
       </ToolTipNoPermBadge>
     );

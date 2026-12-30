@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ReactElement } from 'react';
 
 import { Cell, LabelCell } from 'design/DataTable/Cells';
@@ -73,7 +74,7 @@ export function WorkloadIdetitiesList({
       columns={[
         {
           key: 'name',
-          headerText: 'Name',
+          headerText: uiLabel('Name'),
           isSortable: true,
           // Scoped workload identities are shown as their scope-qualified
           // name, e.g. /staging::my-identity.
@@ -112,7 +113,7 @@ export function WorkloadIdetitiesList({
         },
         {
           key: 'labels',
-          headerText: 'Labels',
+          headerText: uiLabel('Labels'),
           isSortable: false,
           render: ({ labels: labelsMap }) => {
             const labels = labelsMap ? Object.entries(labelsMap) : undefined;
@@ -125,11 +126,11 @@ export function WorkloadIdetitiesList({
         },
         {
           key: 'spiffe_hint',
-          headerText: 'Hint',
+          headerText: uiLabel('Hint'),
           isSortable: false,
         },
       ]}
-      emptyText="No workload identities found"
+      emptyText={uiLabel('No workload identities found')}
     />
   );
 }

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect, useMemo, useState } from 'react';
 
 import { Flex } from 'design';
@@ -159,7 +160,7 @@ export function ServerSideSupportedList(props: CommonListProps) {
           <Flex>
             <StyledArrowBtn
               onClick={fetchPrev}
-              title="Previous page"
+              title={uiLabel('Previous page')}
               disabled={!fetchPrev || fetchStatus === 'loading'}
               mx={0}
             >
@@ -168,7 +169,7 @@ export function ServerSideSupportedList(props: CommonListProps) {
             <StyledArrowBtn
               ml={0}
               onClick={fetchNext}
-              title="Next page"
+              title={uiLabel('Next page')}
               disabled={!fetchNext || fetchStatus === 'loading'}
             >
               <CircleArrowRight />

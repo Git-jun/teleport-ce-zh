@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   resolveColorTokens,
   useDesignSystemContext,
@@ -89,21 +90,21 @@ interface RecordingsGridProps {
 
 const sortFieldOptions: SortItem[] = [
   {
-    label: 'Type',
+    label: uiLabel('Type'),
     key: 'type',
-    ascendingLabel: 'Type, A - Z',
-    descendingLabel: 'Type, Z - A',
-    ascendingOptionLabel: 'Alphabetical, A - Z',
-    descendingOptionLabel: 'Alphabetical, Z - A',
+    ascendingLabel: uiLabel('Type, A - Z'),
+    descendingLabel: uiLabel('Type, Z - A'),
+    ascendingOptionLabel: uiLabel('Alphabetical, A - Z'),
+    descendingOptionLabel: uiLabel('Alphabetical, Z - A'),
     defaultOrder: 'ASC',
   },
   {
-    label: 'Date',
+    label: uiLabel('Date'),
     key: 'date',
-    ascendingLabel: 'Oldest',
-    descendingLabel: 'Newest',
-    ascendingOptionLabel: 'Oldest',
-    descendingOptionLabel: 'Newest',
+    ascendingLabel: uiLabel('Oldest'),
+    descendingLabel: uiLabel('Newest'),
+    ascendingOptionLabel: uiLabel('Oldest'),
+    descendingOptionLabel: uiLabel('Newest'),
     defaultOrder: 'DESC',
   },
 ];
@@ -364,7 +365,7 @@ export function RecordingsList({
             minHeight={0}
           >
             <Text fontSize="large" color="text.secondary">
-              No Recordings Found
+              {uiLabel('No Recordings Found')}
             </Text>
           </Flex>
         ) : RecordingsDecorator ? (

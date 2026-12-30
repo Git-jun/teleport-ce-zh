@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useEffect, useState } from 'react';
 
 import { Box, Text } from 'design';
@@ -117,19 +118,19 @@ export function SetupAccess(props: State) {
     >
       {wantAutoDiscover && (
         <Text mb={3}>
-          Since auto-discovery is enabled, make sure to include all Kubernetes
-          users and groups that will be used to connect to the discovered
-          clusters.
+          {uiLabel(
+            'Since auto-discovery is enabled, make sure to include all Kubernetes users and groups that will be used to connect to the discovered clusters.'
+          )}
         </Text>
       )}
       <Box mb={4}>
-        Kubernetes Groups
+        {uiLabel('Kubernetes Groups')}{' '}
         <SelectCreatable
           inputValue={groupInputValue}
           isClearable={selectedGroups.some(v => !v.isFixed)}
           onInputChange={input => setGroupInputValue(input)}
           onKeyDown={handleGroupKeyDown}
-          placeholder="Start typing groups and press enter"
+          placeholder={uiLabel('Start typing groups and press enter')}
           value={selectedGroups}
           isDisabled={!canAddTraits}
           onChange={(value, action) => {
@@ -144,13 +145,13 @@ export function SetupAccess(props: State) {
         />
       </Box>
       <Box mb={2}>
-        Kubernetes Users
+        {uiLabel('Kubernetes Users')}{' '}
         <SelectCreatable
           inputValue={userInputValue}
           isClearable={selectedUsers.some(v => !v.isFixed)}
           onInputChange={setUserInputValue}
           onKeyDown={handleUserKeyDown}
-          placeholder="Start typing users and press enter"
+          placeholder={uiLabel('Start typing users and press enter')}
           value={selectedUsers}
           isDisabled={!canAddTraits}
           onChange={(value, action) => {

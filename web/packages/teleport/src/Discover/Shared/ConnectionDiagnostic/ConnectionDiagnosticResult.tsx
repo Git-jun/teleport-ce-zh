@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 import styled from 'styled-components';
 
@@ -53,21 +54,21 @@ export function ConnectionDiagnosticResult({
     $diagnosisStateComponent = (
       <TextIcon>
         <Icons.Restore size="medium" mr={2} />
-        Testing in-progress
+        {uiLabel('Testing in-progress')}
       </TextIcon>
     );
   } else if (attempt.status === 'failed' || (diagnosis && !diagnosis.success)) {
     $diagnosisStateComponent = (
       <TextIcon>
         <Icons.Warning size="medium" ml={1} mr={1} color="error.main" />
-        Testing failed
+        {uiLabel('Testing failed')}
       </TextIcon>
     );
   } else if (attempt.status === 'success' && diagnosis?.success) {
     $diagnosisStateComponent = (
       <TextIcon>
         <Icons.CircleCheck size="medium" ml={1} mr={1} color="success.main" />
-        Testing complete
+        {uiLabel('Testing complete')}
       </TextIcon>
     );
   }
@@ -76,11 +77,13 @@ export function ConnectionDiagnosticResult({
     <StyledBox mb={5}>
       {numberAndDescriptionOnSameLine ? (
         <H3 mb={3}>
-          Step {stepNumber}: {stepDescription}
+          {uiLabel('Step')} {stepNumber}: {stepDescription}
         </H3>
       ) : (
         <header>
-          <H3>Step {stepNumber}</H3>
+          <H3>
+            {uiLabel('Step')} {stepNumber}
+          </H3>
           <Subtitle3 mb={3}>{stepDescription}</Subtitle3>
         </header>
       )}
@@ -92,17 +95,18 @@ export function ConnectionDiagnosticResult({
               onClick={testConnection}
               disabled={attempt.status === 'processing'}
             >
-              {diagnosis ? 'Restart Test' : 'Test Connection'}
+              {diagnosis ? uiLabel('Restart Test') : uiLabel('Test Connection')}
             </ButtonSecondary>
             <Box ml={4}>{$diagnosisStateComponent}</Box>
           </>
         ) : (
           <Box>
             <Text>
-              You don't have permission to test connection.
-              <br />
-              Please ask your Teleport administrator to update your role and add
-              the <Mark>connection_diagnostic</Mark> rule:
+              {uiLabel("You don't have permission to test connection.")} <br />
+              {uiLabel(
+                'Please ask your Teleport administrator to update your role and add the'
+              )}{' '}
+              <Mark>connection_diagnostic</Mark> {uiLabel('rule:')}
             </Text>
             <YamlReader traitKind="ConnDiag" />
           </Box>
@@ -169,7 +173,8 @@ export const ErrorWithDetails = ({
         <TextWithLineBreaksPreserved>{details}</TextWithLineBreaksPreserved>
         <div>
           <ButtonShowMore onClick={() => setShowMore(p => !p)}>
-            {showMore ? 'Hide' : 'Click for extra'} details
+            {showMore ? uiLabel('Hide') : uiLabel('Click for extra')}{' '}
+            {uiLabel('details')}
           </ButtonShowMore>
           {showMore && (
             <TextWithLineBreaksPreserved>{error}</TextWithLineBreaksPreserved>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { components } from 'react-select';
 
 import { Box, ButtonIcon, Flex, LabelInput, Link } from 'design';
@@ -59,7 +60,7 @@ export function VpcSelector({
             value={selectedVpc}
             onChange={onSelectedVpc}
             options={options}
-            placeholder="Select a VPC ID"
+            placeholder={uiLabel('Select a VPC ID')}
             components={{ Option }}
             autoFocus
           />

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 import { Link as InternalLink } from 'react-router-dom';
 
@@ -118,7 +119,7 @@ export function ConfigureDiscoveryService({
 
   return (
     <>
-      <Header>Configure Teleport Discovery Service</Header>
+      <Header>{uiLabel('Configure Teleport Discovery Service')}</Header>
       <EnrollInfo kind={resourceSpec.kind} />
       <ConfigureDiscoveryServiceDirections
         showSubHeader={false}
@@ -145,8 +146,9 @@ function EnrollInfo({ kind }: { kind: ResourceKind }) {
   if (kind === ResourceKind.Database) {
     return (
       <Text mb={4}>
-        The Teleport Discovery Service can connect to Amazon RDS and
-        automatically discover and enroll RDS instances and clusters.
+        {uiLabel(
+          'The Teleport Discovery Service can connect to Amazon RDS and automatically discover and enroll RDS instances and clusters.'
+        )}
       </Text>
     );
   }
@@ -155,20 +157,23 @@ function EnrollInfo({ kind }: { kind: ResourceKind }) {
     return (
       <>
         <Text mb={4}>
-          The Teleport Discovery Service can connect to Amazon EC2 and
-          automatically discover and enroll EC2 instances.
+          {uiLabel(
+            'The Teleport Discovery Service can connect to Amazon EC2 and automatically discover and enroll EC2 instances.'
+          )}
         </Text>
         <Info mt={3} linkColor="buttons.link.default">
-          Auto discovery will enroll all EC2 instances found in a region. If you
-          want to enroll a <Mark>single</Mark> EC2 instance instead, consider
-          following{' '}
+          {uiLabel(
+            'Auto discovery will enroll all EC2 instances found in a region. If you want to enroll a'
+          )}{' '}
+          <Mark>{uiLabel('single')}</Mark>{' '}
+          {uiLabel('EC2 instance instead, consider following')}{' '}
           <InternalLink
             to={{
               pathname: cfg.routes.discover,
               state: { searchKeywords: 'linux' },
             }}
           >
-            the Teleport service installation flow
+            {uiLabel('the Teleport service installation flow')}
           </InternalLink>
           .
         </Info>

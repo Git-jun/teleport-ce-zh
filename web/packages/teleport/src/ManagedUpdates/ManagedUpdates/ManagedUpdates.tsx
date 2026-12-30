@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import React, { useEffect, useState } from 'react';
 
@@ -102,7 +103,7 @@ export function ManagedUpdates({
   useEffect(() => {
     if (selectedGroup && data?.rollout) {
       setInfoGuideConfig({
-        title: 'Progress Details',
+        title: uiLabel('Progress Details'),
         guide: (
           <GroupDetailsPanel
             group={selectedGroup}
@@ -164,7 +165,7 @@ export function ManagedUpdates({
     return (
       <FeatureBox px={6}>
         <FeatureHeader>
-          <FeatureHeaderTitle>Managed Updates</FeatureHeaderTitle>
+          <FeatureHeaderTitle>{uiLabel('Managed Updates')}</FeatureHeaderTitle>
         </FeatureHeader>
         <MissingPermissionsBanner missingPermissions={missingPermissions} />
         <Box>
@@ -191,7 +192,7 @@ export function ManagedUpdates({
     return (
       <FeatureBox px={6}>
         <FeatureHeader>
-          <FeatureHeaderTitle>Managed Updates</FeatureHeaderTitle>
+          <FeatureHeaderTitle>{uiLabel('Managed Updates')}</FeatureHeaderTitle>
         </FeatureHeader>
         <Box textAlign="center" m={10}>
           <Indicator />
@@ -204,10 +205,10 @@ export function ManagedUpdates({
     return (
       <FeatureBox px={6}>
         <FeatureHeader>
-          <FeatureHeaderTitle>Managed Updates</FeatureHeaderTitle>
+          <FeatureHeaderTitle>{uiLabel('Managed Updates')}</FeatureHeaderTitle>
         </FeatureHeader>
         <Alert kind="danger" details={error.message}>
-          Failed to load managed updates details
+          {uiLabel('Failed to load managed updates details')}
         </Alert>
       </FeatureBox>
     );
@@ -219,7 +220,7 @@ export function ManagedUpdates({
   return (
     <FeatureBox px={6}>
       <FeatureHeader>
-        <FeatureHeaderTitle>Managed Updates</FeatureHeaderTitle>
+        <FeatureHeaderTitle>{uiLabel('Managed Updates')}</FeatureHeaderTitle>
       </FeatureHeader>
 
       {hasPartialPermissions && (
@@ -235,10 +236,11 @@ export function ManagedUpdates({
             href: SUPPORT_URL,
           }}
         >
-          Could not detect configuration
+          {uiLabel('Could not detect configuration')}{' '}
           <Text typography="body2" mt={1}>
-            Open a Support ticket in the Teleport Customer Center to report this
-            view and request assistance for next steps.
+            {uiLabel(
+              'Open a Support ticket in the Teleport Customer Center to report this view and request assistance for next steps.'
+            )}
           </Text>
         </Alert>
       )}

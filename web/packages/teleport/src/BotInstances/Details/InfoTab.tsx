@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
@@ -75,10 +76,10 @@ export function InfoTab(props: {
 
   return (
     <Container>
-      <Panel title="Summary" isSubPanel>
+      <Panel title={uiLabel('Summary')} isSubPanel>
         <PanelContentContainer>
           <Grid>
-            <GridLabel>Bot name</GridLabel>
+            <GridLabel>{uiLabel('Bot name')}</GridLabel>
             {bot_name ? (
               <Flex inline alignItems={'center'} gap={1} overflow={'hidden'}>
                 <GridValue>
@@ -91,7 +92,7 @@ export function InfoTab(props: {
             ) : (
               '-'
             )}
-            <GridLabel>Up time</GridLabel>
+            <GridLabel>{uiLabel('Up time')}</GridLabel>
             {uptime?.seconds
               ? formatDuration(
                   { seconds: uptime.seconds },
@@ -100,7 +101,7 @@ export function InfoTab(props: {
                   }
                 )
               : '-'}
-            <GridLabel>Kind</GridLabel>
+            <GridLabel>{uiLabel('Kind')}</GridLabel>
             {kindLabel ? (
               <Flex inline alignItems={'center'} gap={1} overflow={'hidden'}>
                 <GridValue>{kindLabel}</GridValue>
@@ -111,11 +112,11 @@ export function InfoTab(props: {
             ) : (
               '-'
             )}
-            <GridLabel>Version</GridLabel>
+            <GridLabel>{uiLabel('Version')}</GridLabel>
             <GridValue>{version ? `v${version}` : '-'}</GridValue>
-            <GridLabel>OS</GridLabel>
+            <GridLabel>{uiLabel('OS')}</GridLabel>
             <GridValue>{os || '-'}</GridValue>
-            <GridLabel>Hostname</GridLabel>
+            <GridLabel>{uiLabel('Hostname')}</GridLabel>
             <GridValue>{hostname || '-'}</GridValue>
           </Grid>
         </PanelContentContainer>
@@ -124,17 +125,17 @@ export function InfoTab(props: {
       <PaddedDivider />
 
       <Panel
-        title="Health Status"
+        title={uiLabel('Health Status')}
         isSubPanel
         action={{
-          label: 'View Services',
+          label: uiLabel('View Services'),
           onClick: onGoToServicesClick,
         }}
       >
         <PanelContentContainer gap={3}>
           <div>
-            <AccentCountText as={'span'}>{healthyCount}</AccentCountText> of{' '}
-            {totalCount} services are healthy
+            <AccentCountText as={'span'}>{healthyCount}</AccentCountText>{' '}
+            {uiLabel('of')} {totalCount} {uiLabel('services are healthy')}
           </div>
 
           <HealthLabelsContainer>
@@ -165,10 +166,10 @@ export function InfoTab(props: {
 
       <PaddedDivider />
 
-      <Panel title="Join Token" isSubPanel>
+      <Panel title={uiLabel('Join Token')} isSubPanel>
         <PanelContentContainer>
           <Grid>
-            <GridLabel>Name</GridLabel>
+            <GridLabel>{uiLabel('Name')}</GridLabel>
             {join_token_name ? (
               <Flex inline alignItems={'center'} gap={1} overflow={'hidden'}>
                 <GridValue>
@@ -181,7 +182,7 @@ export function InfoTab(props: {
             ) : (
               '-'
             )}
-            <GridLabel>Method</GridLabel>
+            <GridLabel>{uiLabel('Method')}</GridLabel>
             <GridValue>{join_method || '-'}</GridValue>
 
             {joinExtras

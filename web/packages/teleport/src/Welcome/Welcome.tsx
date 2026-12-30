@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import type { JSX } from 'react';
 
 import { WelcomeWrapper } from 'teleport/components/Onboard';
@@ -63,7 +64,9 @@ export function Welcome({ NewCredentials }: WelcomeProps) {
         <WelcomeWrapper>
           <CardWelcome
             title={`Welcome to ${productName}`}
-            subTitle="Please click the button below to create an account"
+            subTitle={uiLabel(
+              'Please click the button below to create an account'
+            )}
             btnText="Get started"
             onClick={handleOnInviteContinue}
           />
@@ -72,8 +75,10 @@ export function Welcome({ NewCredentials }: WelcomeProps) {
       <Route exact path={cfg.routes.userReset}>
         <WelcomeWrapper>
           <CardWelcome
-            title="Reset Authentication"
-            subTitle="Please click the button below to begin recovery of your account"
+            title={uiLabel('Reset Authentication')}
+            subTitle={uiLabel(
+              'Please click the button below to begin recovery of your account'
+            )}
             btnText="Continue"
             onClick={handleOnResetContinue}
           />

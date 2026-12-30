@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ReactNode } from 'react';
 import styled, { useTheme } from 'styled-components';
 
@@ -212,7 +213,7 @@ export function DocsLink({ docsUrl }: { docsUrl: string }) {
         }
       `}
     >
-      See guide in Docs <ArrowSquareOut size="small" ml={1} />
+      {uiLabel('See guide in Docs')} <ArrowSquareOut size="small" ml={1} />
     </Link>
   );
 }
@@ -221,27 +222,27 @@ export function StatusBadge({ state }: { state: GroupState }) {
   const theme = useTheme();
   const config = {
     done: {
-      label: 'Done',
+      label: uiLabel('Done'),
       color: theme.colors.interactive.solid.success.default,
     },
     active: {
-      label: 'In progress',
+      label: uiLabel('In progress'),
       color: theme.colors.interactive.solid.accent.default,
     },
     canary: {
-      label: 'In progress',
+      label: uiLabel('In progress'),
       color: theme.colors.interactive.solid.accent.default,
     },
     rolledback: {
-      label: 'Rolled back',
+      label: uiLabel('Rolled back'),
       color: theme.colors.interactive.solid.alert.default,
     },
     unstarted: {
-      label: 'Scheduled',
+      label: uiLabel('Scheduled'),
       color: theme.colors.interactive.solid.primary.default,
     },
   }[state] || {
-    label: 'Scheduled',
+    label: uiLabel('Scheduled'),
     color: theme.colors.interactive.solid.primary.default,
   };
 
@@ -289,7 +290,7 @@ export function NotConfiguredText({ docsUrl }: { docsUrl: string }) {
           font-style: italic;
         `}
       >
-        Could not detect a configuration for this feature.
+        {uiLabel('Could not detect a configuration for this feature.')}
       </Text>
     );
   }
@@ -297,10 +298,10 @@ export function NotConfiguredText({ docsUrl }: { docsUrl: string }) {
   return (
     <>
       <Text color="text.slightlyMuted" mb={3}>
-        Follow the guide to set this up for your cluster.
+        {uiLabel('Follow the guide to set this up for your cluster.')}
       </Text>
       <Button as="a" href={docsUrl} target="_blank" px={3}>
-        View configuration guide in Docs
+        {uiLabel('View configuration guide in Docs')}{' '}
         <ArrowSquareOut size="small" ml={2} />
       </Button>
     </>
@@ -315,7 +316,7 @@ export function NoPermissionCardContent() {
         font-style: italic;
       `}
     >
-      Missing required permissions to view.
+      {uiLabel('Missing required permissions to view.')}
     </Text>
   );
 }
@@ -327,9 +328,9 @@ export function MissingPermissionsBanner({
 }) {
   return (
     <Alert kind="info" mb={3}>
-      You do not have all the required permissions.
+      {uiLabel('You do not have all the required permissions.')}{' '}
       <Text typography="body2">
-        Missing role permissions:{' '}
+        {uiLabel('Missing role permissions:')}{' '}
         {missingPermissions.map((p, i) => (
           <span key={p}>
             <code>{p}</code>

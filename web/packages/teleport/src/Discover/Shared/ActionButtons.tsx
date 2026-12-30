@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { PropsWithChildren } from 'react';
 
 import { Box, ButtonPrimary, ButtonSecondary, ButtonText } from 'design';
@@ -50,7 +51,7 @@ export const ActionButtons = ({
           mr={3}
           rel="noreferrer"
         >
-          View Documentation
+          {uiLabel('View Documentation')}
         </ButtonPrimary>
       )}
       {onProceed && (
@@ -61,17 +62,17 @@ export const ActionButtons = ({
           mr={3}
           disabled={disableProceed}
         >
-          {lastStep ? 'Finish' : 'Next'}
+          {lastStep ? uiLabel('Finish') : uiLabel('Next')}
         </ButtonPrimary>
       )}
       {allowSkip && (
         <ButtonSecondary width="165px" onClick={onSkip} mr={3}>
-          Skip
+          {uiLabel('Skip')}
         </ButtonSecondary>
       )}
       {onPrev && (
         <ButtonSecondary onClick={onPrev} mt={3} width="165px">
-          Back
+          {uiLabel('Back')}
         </ButtonSecondary>
       )}
     </Box>

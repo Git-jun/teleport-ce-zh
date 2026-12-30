@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Info } from 'design/Alert/Alert';
@@ -96,7 +97,7 @@ export const JoinTokenGithubForm = ({
         >
           <Flex alignItems="center" justifyContent="space-between">
             <Text fontWeight={700} mb={2}>
-              GitHub Rule
+              {uiLabel('GitHub Rule')}
             </Text>
 
             {rules.length > 1 && ( // at least one rule is required, so lets not allow the user to remove it
@@ -110,7 +111,7 @@ export const JoinTokenGithubForm = ({
           </Flex>
 
           <FieldInput
-            label="Repository"
+            label={uiLabel('Repository')}
             placeholder="gravitational/teleport"
             toolTipContent="Fully qualified name of a GitHub repository (i.e. including the owner)"
             value={rule.repository ?? ''}
@@ -124,7 +125,7 @@ export const JoinTokenGithubForm = ({
           />
 
           <FieldInput
-            label="Repository owner"
+            label={uiLabel('Repository owner')}
             placeholder="gravitational"
             toolTipContent="Name of an organization or user that a repository belongs to"
             value={rule.repository_owner ?? ''}
@@ -140,7 +141,7 @@ export const JoinTokenGithubForm = ({
           />
 
           <FieldInput
-            label="Workflow name"
+            label={uiLabel('Workflow name')}
             placeholder="my-workflow"
             value={rule.workflow ?? ''}
             onChange={e => updateRuleField(index, 'workflow', e.target.value)}
@@ -148,7 +149,7 @@ export const JoinTokenGithubForm = ({
           />
 
           <FieldInput
-            label="Environment"
+            label={uiLabel('Environment')}
             placeholder="production"
             value={rule.environment ?? ''}
             onChange={e =>
@@ -160,7 +161,7 @@ export const JoinTokenGithubForm = ({
           <Flex fullWidth gap={2}>
             <FieldInput
               flex={2}
-              label="Git ref"
+              label={uiLabel('Git ref')}
               placeholder="refs/heads/main"
               value={rule.ref ?? ''}
               onChange={e => updateRuleField(index, 'ref', e.target.value)}
@@ -169,7 +170,7 @@ export const JoinTokenGithubForm = ({
 
             <FieldSelect
               flex={1}
-              label="Ref type"
+              label={uiLabel('Ref type')}
               options={refTypeOptions}
               value={
                 refTypeOptions.find(o => o.value === rule.ref_type) ??
@@ -191,7 +192,7 @@ export const JoinTokenGithubForm = ({
 
       <ButtonText onClick={addNewRule} compact mb={4}>
         <Plus size={16} mr={2} />
-        Add another GitHub rule
+        {uiLabel('Add another GitHub rule')}
       </ButtonText>
 
       {/* TODO(nicholasmarais1158): Make SectionBox a component instead of reusing it from Roles */}
@@ -207,25 +208,26 @@ export const JoinTokenGithubForm = ({
         }}
       >
         <Text fontWeight="regular" mb={3}>
-          Additional settings for configuring GHES.
+          {uiLabel('Additional settings for configuring GHES.')}
         </Text>
 
         {cfg.edition !== 'ent' ? (
           <Info alignItems="flex-start">
-            GitHub Enterprise Server configuration requires Teleport Enterprise.
-            Please use a repository hosted at github.com or{' '}
+            {uiLabel(
+              'GitHub Enterprise Server configuration requires Teleport Enterprise. Please use a repository hosted at github.com or'
+            )}{' '}
             <Link
               target="_blank"
               href="https://goteleport.com/signup/enterprise/"
             >
-              contact us
+              {uiLabel('contact us')}
             </Link>
             .
           </Info>
         ) : undefined}
 
         <FieldInput
-          label="Server host"
+          label={uiLabel('Server host')}
           placeholder="github.example.com"
           value={github?.server_host ?? ''}
           onChange={e =>
@@ -241,7 +243,7 @@ export const JoinTokenGithubForm = ({
         />
 
         <FieldInput
-          label="Slug"
+          label={uiLabel('Slug')}
           placeholder="octo-enterprise"
           value={github?.enterprise_slug ?? ''}
           onChange={e =>
@@ -257,7 +259,7 @@ export const JoinTokenGithubForm = ({
         />
 
         <FieldInput
-          label="Static JWKS"
+          label={uiLabel('Static JWKS')}
           placeholder='{"keys":[--snip--]}'
           toolTipContent="JSON Web Key Set used to verify the token issued by GitHub Actions"
           value={github?.static_jwks ?? ''}
@@ -278,9 +280,9 @@ export const JoinTokenGithubForm = ({
 };
 
 const refTypeOptions = [
-  { value: 'any' as const, label: 'Any' },
-  { value: 'branch' as const, label: 'Branch' },
-  { value: 'tag' as const, label: 'Tag' },
+  { value: 'any' as const, label: uiLabel('Any') },
+  { value: 'branch' as const, label: uiLabel('Branch') },
+  { value: 'tag' as const, label: uiLabel('Tag') },
 ];
 
 const RuleBox = styled(Box)`

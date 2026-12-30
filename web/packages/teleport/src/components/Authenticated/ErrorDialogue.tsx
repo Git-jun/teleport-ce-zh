@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Alert, ButtonSecondary, Text } from 'design';
 import Dialog, {
   DialogContent,
@@ -33,11 +34,11 @@ export function ErrorDialog({ errMsg }: { errMsg: string }) {
       open={true}
     >
       <DialogHeader>
-        <DialogTitle>An error has occurred</DialogTitle>
+        <DialogTitle>{uiLabel('An error has occurred')}</DialogTitle>
       </DialogHeader>
       <DialogContent>
         <Alert kind="danger" children={errMsg} />
-        <Text mb={3}>Try again by refreshing the page.</Text>
+        <Text mb={3}>{uiLabel('Try again by refreshing the page.')}</Text>
       </DialogContent>
       <DialogFooter>
         <ButtonSecondary
@@ -47,7 +48,7 @@ export function ErrorDialog({ errMsg }: { errMsg: string }) {
             })
           }
         >
-          Go to Login
+          {uiLabel('Go to Login')}
         </ButtonSecondary>
       </DialogFooter>
     </Dialog>

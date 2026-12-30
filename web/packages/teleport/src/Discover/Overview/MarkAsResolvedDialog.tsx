@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Alert, Text } from 'design';
 import { ButtonPrimary, ButtonSecondary } from 'design/Button';
 import Dialog, {
@@ -36,15 +37,18 @@ export function MarkAsResolvedDialog(props: {
   return (
     <Dialog onClose={onCancel} open={true}>
       <DialogHeader>
-        <DialogTitle>Mark as Resolved</DialogTitle>
+        <DialogTitle>{uiLabel('Mark as Resolved')}</DialogTitle>
       </DialogHeader>
       <DialogContent width="450px">
         <Alert kind="warning" mb={3}>
-          These issues will reappear if the underlying problems are not fixed.
+          {uiLabel(
+            'These issues will reappear if the underlying problems are not fixed.'
+          )}
         </Alert>
         <Text typography="body3">
-          Teleport will automatically retry enrolling these resources in the
-          next discovery scan.
+          {uiLabel(
+            'Teleport will automatically retry enrolling these resources in the next discovery scan.'
+          )}
         </Text>
       </DialogContent>
       <DialogFooter>
@@ -53,10 +57,10 @@ export function MarkAsResolvedDialog(props: {
           disabled={isProcessing || confirmDisabled}
           onClick={onConfirm}
         >
-          Mark as Resolved
+          {uiLabel('Mark as Resolved')}
         </ButtonPrimary>
         <ButtonSecondary disabled={isProcessing} onClick={onCancel}>
-          Cancel
+          {uiLabel('Cancel')}
         </ButtonSecondary>
       </DialogFooter>
     </Dialog>

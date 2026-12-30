@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import {
@@ -70,15 +71,15 @@ function KubeExecDataDialog({ onClose, onExec }: Props) {
         {({ validator }) => (
           <form>
             <DialogHeader>
-              <DialogTitle>Exec into a pod</DialogTitle>
+              <DialogTitle>{uiLabel('Exec into a pod')}</DialogTitle>
             </DialogHeader>
             <DialogContent>
               <Box mb={4}>
                 <Flex gap={3}>
                   <FieldInput
                     value={namespace}
-                    placeholder="namespace"
-                    label="Namespace"
+                    placeholder={uiLabel('namespace')}
+                    label={uiLabel('Namespace')}
                     autoFocus
                     rule={requiredField('Namespace is required')}
                     width="33%"
@@ -94,8 +95,8 @@ function KubeExecDataDialog({ onClose, onExec }: Props) {
                   />
                   <FieldInput
                     value={container}
-                    placeholder="container"
-                    label="Container (optional)"
+                    placeholder={uiLabel('container')}
+                    label={uiLabel('Container (optional)')}
                     width="33%"
                     onChange={e => setContainer(e.target.value.trim())}
                   />
@@ -105,12 +106,14 @@ function KubeExecDataDialog({ onClose, onExec }: Props) {
                     rule={requiredField('Command to execute is required')}
                     value={execCommand}
                     placeholder="/bin/bash"
-                    label="Command to execute"
+                    label={uiLabel('Command to execute')}
                     width="66%"
                     onChange={e => setExecCommand(e.target.value)}
                     toolTipContent={
                       <Text>
-                        The command that will be executed inside the target pod.
+                        {uiLabel(
+                          'The command that will be executed inside the target pod.'
+                        )}
                       </Text>
                     }
                   />
@@ -121,12 +124,12 @@ function KubeExecDataDialog({ onClose, onExec }: Props) {
                     }}
                   >
                     <Box ml={2} mr={1}>
-                      Interactive shell
+                      {uiLabel('Interactive shell')}
                     </Box>
                     <IconTooltip>
-                      You can start an interactive shell and have a
-                      bidirectional communication with the target pod, or you
-                      can run a one-off command and see its output.
+                      {uiLabel(
+                        'You can start an interactive shell and have a bidirectional communication with the target pod, or you can run a one-off command and see its output.'
+                      )}
                     </IconTooltip>
                   </Toggle>
                 </Flex>
@@ -140,7 +143,7 @@ function KubeExecDataDialog({ onClose, onExec }: Props) {
                   size="large"
                   onClick={onClose}
                 >
-                  Close
+                  {uiLabel('Close')}
                 </ButtonSecondary>
                 <ButtonPrimary
                   type="submit"
@@ -151,7 +154,7 @@ function KubeExecDataDialog({ onClose, onExec }: Props) {
                     validator.validate() && podExec();
                   }}
                 >
-                  Exec
+                  {uiLabel('Exec')}
                 </ButtonPrimary>
               </Flex>
             </DialogFooter>

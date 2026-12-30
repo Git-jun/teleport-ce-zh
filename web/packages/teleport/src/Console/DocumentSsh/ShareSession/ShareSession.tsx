@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ButtonSecondary, Text } from 'design';
 import Dialog, {
   DialogContent,
@@ -35,18 +36,20 @@ export default function ShareSession({ closeShareSession }: Props) {
       open={true}
     >
       <DialogHeader>
-        <DialogTitle>Share Session</DialogTitle>
+        <DialogTitle>{uiLabel('Share Session')}</DialogTitle>
       </DialogHeader>
       <DialogContent>
         <Text mb={2} mt={1}>
-          Share this URL with the person you want to share your session with.
-          This person must have access to this server to be able to join your
-          session.
+          {uiLabel(
+            'Share this URL with the person you want to share your session with. This person must have access to this server to be able to join your session.'
+          )}
         </Text>
         <TextSelectCopy text={window.location.href} bash={false} />
       </DialogContent>
       <DialogFooter>
-        <ButtonSecondary onClick={closeShareSession}>Close</ButtonSecondary>
+        <ButtonSecondary onClick={closeShareSession}>
+          {uiLabel('Close')}
+        </ButtonSecondary>
       </DialogFooter>
     </Dialog>
   );

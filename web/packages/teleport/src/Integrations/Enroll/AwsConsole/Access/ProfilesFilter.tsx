@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Dispatch, SetStateAction } from 'react';
 import { components } from 'react-select';
 import { useTheme } from 'styled-components';
@@ -44,7 +45,7 @@ export function ProfilesFilter({
         <FieldSelectCreatable
           ariaLabel={`input-profiles`}
           autoFocus={true}
-          placeholder="* – Type a filter to restrict matches"
+          placeholder={uiLabel('* – Type a filter to restrict matches')}
           isMulti
           isClearable
           isSearchable
@@ -52,8 +53,10 @@ export function ProfilesFilter({
           onChange={(o: ProfilesFilterOption[]) => setFilters(o)}
           value={filters || []}
           noOptionsMessage={() => null}
-          label="Filter by Profile Name"
-          helperText="Regex and glob supported. Defaults to all(*) if no filters are defined"
+          label={uiLabel('Filter by Profile Name')}
+          helperText={uiLabel(
+            'Regex and glob supported. Defaults to all(*) if no filters are defined'
+          )}
           formatCreateLabel={userInput => `Apply filter: ${userInput}`}
           stylesConfig={filterCreateCss(theme)}
           components={{
@@ -94,7 +97,7 @@ const MultiValueContainer = (
   return (
     <>
       <components.MultiValueContainer {...props} />
-      {lastFilter && !isLastFilter && <P1 fontSize={0}>OR</P1>}
+      {lastFilter && !isLastFilter && <P1 fontSize={0}>{uiLabel('OR')}</P1>}
     </>
   );
 };

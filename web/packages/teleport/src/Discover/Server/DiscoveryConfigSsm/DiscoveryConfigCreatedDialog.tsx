@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Box, ButtonPrimary, Flex, Text } from 'design';
 import Dialog, { DialogContent } from 'design/DialogConfirmation';
 import * as Icons from 'design/Icon';
@@ -36,15 +37,18 @@ export function DiscoveryConfigCreatedDialog({
         <Flex mb={5}>
           <Icons.Check size="small" ml={1} mr={2} color="success.main" />
           <Box>
-            <Text>Discovery configuration successfully created.</Text>
             <Text>
-              The discovery service can take a few minutes to finish
-              auto-enrolling resources.
+              {uiLabel('Discovery configuration successfully created.')}
+            </Text>
+            <Text>
+              {uiLabel(
+                'The discovery service can take a few minutes to finish auto-enrolling resources.'
+              )}
             </Text>
           </Box>
         </Flex>
         <ButtonPrimary width="100%" onClick={() => toNextStep()}>
-          Next
+          {uiLabel('Next')}
         </ButtonPrimary>
       </DialogContent>
     </Dialog>

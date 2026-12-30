@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useRef, useState } from 'react';
 import { useHistory, useLocation, useParams } from 'react-router';
 import styled, { useTheme } from 'styled-components';
@@ -155,8 +156,8 @@ export function BotDetails() {
   return (
     <FeatureBox>
       <FeatureHeader gap={2} data-testid="page-header">
-        <HoverTooltip placement="bottom" tipContent={'Go back'}>
-          <ButtonIcon onClick={handleBackPress} aria-label="back">
+        <HoverTooltip placement="bottom" tipContent={uiLabel('Go back')}>
+          <ButtonIcon onClick={handleBackPress} aria-label={uiLabel('back')}>
             <ArrowLeft size="medium" />
           </ButtonIcon>
         </HoverTooltip>
@@ -178,7 +179,7 @@ export function BotDetails() {
 
               <Flex gap={2}>
                 <EditButton onClick={handleEdit} disabled={!hasEditPermission}>
-                  <Pencil size="medium" /> Edit Bot
+                  <Pencil size="medium" /> {uiLabel('Edit Bot')}
                 </EditButton>
 
                 <OverflowMenu
@@ -193,7 +194,7 @@ export function BotDetails() {
               </Flex>
             </>
           ) : (
-            <FeatureHeaderTitle>Bot details</FeatureHeaderTitle>
+            <FeatureHeaderTitle>{uiLabel('Bot details')}</FeatureHeaderTitle>
           )}
         </Flex>
         <InfoGuideButton config={{ guide: <InfoGuide /> }} />
@@ -207,23 +208,27 @@ export function BotDetails() {
 
       {isError ? (
         <Alert kind="danger" details={error.message}>
-          Failed to fetch bot
+          {uiLabel('Failed to fetch bot')}
         </Alert>
       ) : undefined}
 
       {lockError ? (
         <Alert kind="danger" details={lockError.message}>
-          Failed to get lock status
+          {uiLabel('Failed to get lock status')}
         </Alert>
       ) : undefined}
 
       {isSuccess && data === null ? (
-        <Alert kind="warning">Bot {params.botName} does not exist</Alert>
+        <Alert kind="warning">
+          {uiLabel('Bot')} {params.botName} {uiLabel('does not exist')}
+        </Alert>
       ) : undefined}
 
       {!hasReadPermission ? (
         <Alert kind="info">
-          You do not have permission to view this bot. Missing role permissions:{' '}
+          {uiLabel(
+            'You do not have permission to view this bot. Missing role permissions:'
+          )}{' '}
           <code>bots.read</code>
         </Alert>
       ) : undefined}
@@ -232,9 +237,9 @@ export function BotDetails() {
         <Container>
           <ColumnContainer>
             <Panel
-              title="Bot Details"
+              title={uiLabel('Bot Details')}
               action={{
-                label: 'Edit',
+                label: uiLabel('Edit'),
                 onClick: handleEdit,
                 iconLeft: <Pencil size={'medium'} />,
                 disabled: !hasEditPermission,
@@ -242,10 +247,10 @@ export function BotDetails() {
             />
             <Divider />
 
-            <Panel title="Metadata" isSubPanel>
+            <Panel title={uiLabel('Metadata')} isSubPanel>
               <PanelContentContainer>
                 <Grid>
-                  <GridLabel>Bot name</GridLabel>
+                  <GridLabel>{uiLabel('Bot name')}</GridLabel>
                   <Flex
                     inline
                     alignItems={'center'}
@@ -255,9 +260,9 @@ export function BotDetails() {
                     <MonoText>{data.name}</MonoText>
                     <CopyButton value={data.name} />
                   </Flex>
-                  <GridLabel>Description</GridLabel>
+                  <GridLabel>{uiLabel('Description')}</GridLabel>
                   <span>{data.description || '-'}</span>
-                  <GridLabel>Max session duration</GridLabel>
+                  <GridLabel>{uiLabel('Max session duration')}</GridLabel>
                   <span>
                     {data.max_session_ttl
                       ? formatDuration(data.max_session_ttl, {
@@ -271,7 +276,7 @@ export function BotDetails() {
 
             <PaddedDivider />
 
-            <Panel title="Roles" isSubPanel>
+            <Panel title={uiLabel('Roles')} isSubPanel>
               <PanelContentContainer>
                 {data.roles.length ? (
                   <LabelsContainer>
@@ -282,14 +287,14 @@ export function BotDetails() {
                     ))}
                   </LabelsContainer>
                 ) : (
-                  <EmptyText>No roles assigned</EmptyText>
+                  <EmptyText>{uiLabel('No roles assigned')}</EmptyText>
                 )}
               </PanelContentContainer>
             </Panel>
 
             <PaddedDivider />
 
-            <Panel title="Traits" isSubPanel>
+            <Panel title={uiLabel('Traits')} isSubPanel>
               <PanelContentContainer>
                 {data.traits.length ? (
                   <Grid>
@@ -307,13 +312,13 @@ export function BotDetails() {
                                     <LabelText>{v}</LabelText>
                                   </SecondaryOutlined>
                                 ))
-                              : 'no values'}
+                              : uiLabel('no values')}
                           </LabelsContainer>
                         </React.Fragment>
                       ))}
                   </Grid>
                 ) : (
-                  <EmptyText>No traits set</EmptyText>
+                  <EmptyText>{uiLabel('No traits set')}</EmptyText>
                 )}
               </PanelContentContainer>
             </Panel>
@@ -495,10 +500,10 @@ function JoinTokens(props: { botName: string; onViewAllClicked: () => void }) {
 
   return (
     <Panel
-      title="Join Tokens"
+      title={uiLabel('Join Tokens')}
       isSubPanel
       action={{
-        label: 'View All',
+        label: uiLabel('View All'),
         onClick: onViewAllClicked,
         iconRight: <NewTab size={'medium'} />,
         disabled: !hasListPermission,
@@ -513,25 +518,29 @@ function JoinTokens(props: { botName: string; onViewAllClicked: () => void }) {
 
         {!hasListPermission ? (
           <Alert kind="info">
-            You do not have permission to view join tokens. Missing role
-            permissions: <code>tokens.list</code>
+            {uiLabel(
+              'You do not have permission to view join tokens. Missing role permissions:'
+            )}{' '}
+            <code>tokens.list</code>
           </Alert>
         ) : undefined}
 
         {requiresMfa ? (
           <MfaContainer>
             <MfaText fontWeight={'regular'}>
-              Multi-factor authentication is required to view join tokens
+              {uiLabel(
+                'Multi-factor authentication is required to view join tokens'
+              )}
             </MfaText>
             <MfaVerifyButton onClick={handleVerifyClick}>
-              <FingerprintSimple size="medium" /> Authenticate
+              <FingerprintSimple size="medium" /> {uiLabel('Authenticate')}
             </MfaVerifyButton>
           </MfaContainer>
         ) : undefined}
 
         {isError && !requiresMfa ? (
           <Alert kind="danger" details={error.message}>
-            Failed to fetch join tokens
+            {uiLabel('Failed to fetch join tokens')}
           </Alert>
         ) : undefined}
 
@@ -568,7 +577,7 @@ function JoinTokens(props: { botName: string; onViewAllClicked: () => void }) {
                   })}
               </LabelsContainer>
             ) : (
-              <EmptyText>No join tokens</EmptyText>
+              <EmptyText>{uiLabel('No join tokens')}</EmptyText>
             )}
           </>
         ) : undefined}
@@ -668,14 +677,14 @@ function OverflowMenu(props: {
           <MenuItem disabled={!canUnlock} onClick={handleUnlock}>
             <Flex gap={2}>
               <Unlock size="small" />
-              Unlock Bot...
+              {uiLabel('Unlock Bot...')}
             </Flex>
           </MenuItem>
         ) : (
           <MenuItem disabled={!canLock} onClick={handleLock}>
             <Flex gap={2}>
               <LockKey size="small" />
-              Lock Bot...
+              {uiLabel('Lock Bot...')}
             </Flex>
           </MenuItem>
         )}
@@ -683,7 +692,7 @@ function OverflowMenu(props: {
         <MenuItem disabled={!canDelete} onClick={handleDelete}>
           <Flex gap={2}>
             <StyledTrashIcon size="small" />
-            Delete Bot...
+            {uiLabel('Delete Bot...')}
           </Flex>
         </MenuItem>
       </Menu>

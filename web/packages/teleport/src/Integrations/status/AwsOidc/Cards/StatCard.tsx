@@ -15,6 +15,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+import { uiLabel } from 'design/uiLabel';
 import { Link as InternalLink } from 'react-router-dom';
 
 import { Box, CardTile, Flex, H2, H3, P2, Text } from 'design';
@@ -78,25 +79,29 @@ export function StatCard({
             <H2>{resource.toUpperCase()}</H2>
           </Flex>
           <P2 mb={2}>
-            Auto enrolled {resource.toUpperCase()} {item} matching configured
-            labels
+            {uiLabel('Auto enrolled')} {resource.toUpperCase()} {item}{' '}
+            {uiLabel('matching configured labels')}
           </P2>
           <Flex justifyContent="space-between" data-testid="rules">
-            <Text>Enrollment Rules </Text>
+            <Text>{uiLabel('Enrollment Rules')}</Text>
             <Text>{summary?.rulesCount || 0}</Text>
           </Flex>
           {resource === AwsResource.rds && (
             <Flex justifyContent="space-between" data-testid="rds-agents">
-              <Text>Agents </Text>
+              <Text>{uiLabel('Agents')}</Text>
               <Text>{summary?.ecsDatabaseServiceCount || 0}</Text>
             </Flex>
           )}
           <Flex justifyContent="space-between" data-testid="enrolled">
-            <Text>Enrolled {term} </Text>
+            <Text>
+              {uiLabel('Enrolled')} {term}{' '}
+            </Text>
             <Text>{summary?.resourcesEnrollmentSuccess || 0}</Text>
           </Flex>
           <Flex justifyContent="space-between" data-testid="failed">
-            <Text ml={4}>Failed {term} </Text>
+            <Text ml={4}>
+              {uiLabel('Failed')} {term}{' '}
+            </Text>
             <Flex gap={1}>
               <Text>{summary?.resourcesEnrollmentFailed || 0}</Text>
               {summary?.resourcesEnrollmentFailed > 0 && (
@@ -135,11 +140,13 @@ function EnrollCard({
             <H2>{resource.toUpperCase()}</H2>
           </Flex>
           <P2 mb={2}>
-            Discover and enroll {resource.toUpperCase()} {item}
+            {uiLabel('Discover and enroll')} {resource.toUpperCase()} {item}
           </P2>
         </Box>
         <Flex alignItems="center" gap={2}>
-          <H3>Enroll {resource.toUpperCase()}</H3>
+          <H3>
+            {uiLabel('Enroll')} {resource.toUpperCase()}
+          </H3>
           <Icons.ArrowForward />
         </Flex>
       </Flex>

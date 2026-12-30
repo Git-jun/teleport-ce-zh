@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import { Box, Indicator } from 'design';
@@ -141,12 +142,14 @@ export function EnrollRdsDatabase() {
 
   return (
     <>
-      <Header>Enroll RDS Database</Header>
+      <Header>{uiLabel('Enroll RDS Database')}</Header>
       {fetchAttempt.status === 'failed' && !hasIamPermError && (
         <Danger mt={3}>{fetchAttempt.statusText}</Danger>
       )}
       <P mt={4}>
-        Select a AWS Region and a VPC ID you would like to see databases for:
+        {uiLabel(
+          'Select a AWS Region and a VPC ID you would like to see databases for:'
+        )}
       </P>
       <AwsRegionSelector
         onFetch={onNewRegion}
@@ -173,7 +176,9 @@ export function EnrollRdsDatabase() {
         // Refactor AwsRegionSelector so margins can be controlled
         // outside of the component (or use flex columns with gap prop)
         <P mt={-3}>
-          There are no VPCs defined in the selected region. Try another region.
+          {uiLabel(
+            'There are no VPCs defined in the selected region. Try another region.'
+          )}
         </P>
       )}
       {hasIamPermError && (

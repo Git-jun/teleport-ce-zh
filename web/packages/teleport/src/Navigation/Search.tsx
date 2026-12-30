@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useEffect, useRef, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import styled from 'styled-components';
@@ -128,15 +129,18 @@ function SearchContent({
   };
 
   const results = navigationSections.flatMap(section =>
-    section.subsections.filter(subsection =>
-      subsection.searchableTags?.some(
-        tag =>
-          searchInput.length > 0 &&
-          (tag.toLowerCase().includes(searchInput.toLocaleLowerCase()) ||
-            subsection?.title
-              ?.toLowerCase()
-              .includes(searchInput.toLocaleLowerCase()))
-      )
+    section.subsections.filter(
+      subsection =>
+        (searchInput.trim().length > 0 &&
+          uiLabel(subsection.title ?? '').includes(searchInput.trim())) ||
+        subsection.searchableTags?.some(
+          tag =>
+            searchInput.length > 0 &&
+            (tag.toLowerCase().includes(searchInput.toLocaleLowerCase()) ||
+              subsection?.title
+                ?.toLowerCase()
+                .includes(searchInput.toLocaleLowerCase()))
+        )
     )
   );
 
@@ -170,7 +174,7 @@ function SearchContent({
           onChange={handleSearch}
           value={searchInput}
           ref={inputRef}
-          placeholder="Search for a page..."
+          placeholder={uiLabel('Search for a page...')}
         />
         {results.length > 0 && (
           <Flex flexDirection="column" mt={3} width="100%" gap={1}>
@@ -218,10 +222,10 @@ function SearchResult({
         </Flex>
         <Flex flexDirection="column" alignItems="start">
           <Text typography="body2" color="text.slightlyMuted">
-            {subsection.title}
+            {uiLabel(subsection.title)}
           </Text>
           {subsection.category && (
-            <P3 color="text.muted">{subsection.category}</P3>
+            <P3 color="text.muted">{uiLabel(subsection.category)}</P3>
           )}
         </Flex>
       </Flex>

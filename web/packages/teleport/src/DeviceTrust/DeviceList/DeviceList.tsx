@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import Box from 'design/Box';
@@ -41,26 +42,26 @@ export const DeviceList = ({
       columns={[
         {
           key: 'osType',
-          headerText: 'OS Type',
+          headerText: uiLabel('OS Type'),
           render: ({ osType }) => <IconCell osType={osType} />,
         },
         {
           key: 'assetTag',
-          headerText: 'Asset Tag',
+          headerText: uiLabel('Asset Tag'),
         },
         {
           key: 'enrollStatus',
-          headerText: 'Enroll Status',
+          headerText: uiLabel('Enroll Status'),
           render: ({ enrollStatus }) => (
             <EnrollmentStatusCell status={enrollStatus} />
           ),
         },
         {
           key: 'owner',
-          headerText: 'Owner',
+          headerText: uiLabel('Owner'),
         },
       ]}
-      emptyText="No Devices Found"
+      emptyText={uiLabel('No Devices Found')}
       pagination={{ pageSize, pagerPosition }}
       fetching={{ onFetchMore: fetchData, fetchStatus }}
       isSearchable

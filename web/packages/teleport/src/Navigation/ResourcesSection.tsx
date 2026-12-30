@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { UiText } from 'shared/libs/webLocale';
 import { matchPath } from 'react-router';
 import styled from 'styled-components';
@@ -457,7 +458,7 @@ export function ResourcesSection({
             <Divider />
             <Flex py={verticalPadding} px={3}>
               <Text typography="h3" color="text.slightlyMuted">
-                Filtered Views
+                {uiLabel('Filtered Views')}
               </Text>
             </Flex>
 

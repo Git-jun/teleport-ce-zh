@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 
@@ -227,16 +228,18 @@ export function UserAddEdit({
           open={true}
         >
           <DialogHeader>
-            <DialogTitle>{isNew ? 'Create User' : 'Edit User'}</DialogTitle>
+            <DialogTitle>
+              {isNew ? uiLabel('Create User') : uiLabel('Edit User')}
+            </DialogTitle>
           </DialogHeader>
           <DialogContent overflow={'auto'}>
             {hasError && <Alert kind="danger" children={errorMessage} />}
             <Box maxWidth={690}>
               <FieldInput
                 mr={2}
-                label="Username"
-                rule={requiredField('Username is required')}
-                placeholder="Username"
+                label={uiLabel('Username')}
+                rule={requiredField(uiLabel('Username is required'))}
+                placeholder={uiLabel('Username')}
                 autoFocus
                 value={name}
                 onChange={e => onChangeName(e.target.value)}
@@ -246,15 +249,15 @@ export function UserAddEdit({
               <FieldSelectAsync
                 mr={2}
                 menuPosition="fixed"
-                label="User Roles"
-                rule={requiredField('At least one role is required')}
-                placeholder="Click to select roles"
+                label={uiLabel('User Roles')}
+                rule={requiredField(uiLabel('At least one role is required'))}
+                placeholder={uiLabel('Click to select roles')}
                 isSearchable
                 isMulti
                 isClearable={false}
                 value={selectedRoles}
                 onChange={values => onChangeRoles(values as Option[])}
-                noOptionsMessage={() => 'No roles found'}
+                noOptionsMessage={() => uiLabel('No roles found')}
                 loadOptions={async input => {
                   const roles = await fetchRoles(input);
                   return roles.map(r => ({ value: r, label: r }));
@@ -275,10 +278,10 @@ export function UserAddEdit({
               disabled={isLoading}
               onClick={() => save(validator)}
             >
-              Save
+              {uiLabel('Save')}
             </ButtonPrimary>
             <ButtonSecondary disabled={isLoading} onClick={onClose}>
-              Cancel
+              {uiLabel('Cancel')}
             </ButtonSecondary>
           </DialogFooter>
         </Dialog>

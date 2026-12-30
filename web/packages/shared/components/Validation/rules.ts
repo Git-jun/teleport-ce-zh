@@ -19,6 +19,7 @@
 /**
  * The result of validating a field.
  */
+import { uiLabel } from 'design/uiLabel';
 export interface ValidationResult {
   valid: boolean;
   message?: string;
@@ -54,7 +55,7 @@ const requiredToken: Rule = value => () => {
   if (!value || value.length === 0) {
     return {
       valid: false,
-      message: 'Token is required',
+      message: uiLabel('Token is required'),
     };
   }
 
@@ -67,7 +68,7 @@ const requiredPassword: Rule = value => () => {
   if (!value || value.length < 12) {
     return {
       valid: false,
-      message: 'Enter at least 12 characters',
+      message: uiLabel('Enter at least 12 characters'),
     };
   }
 
@@ -83,14 +84,14 @@ const requiredConfirmedPassword =
     if (!confirmedPassword) {
       return {
         valid: false,
-        message: 'Please confirm your password',
+        message: uiLabel('Please confirm your password'),
       };
     }
 
     if (confirmedPassword !== password) {
       return {
         valid: false,
-        message: 'Password does not match',
+        message: uiLabel('Password does not match'),
       };
     }
 
@@ -129,22 +130,23 @@ const validIntegrationName = (name: string): ValidationResult => {
   if (!name.match(RFC1035_LABEL_ALLOWED_CHARS)) {
     return {
       valid: false,
-      message:
-        "Name must only contain lowercase alphanumeric characters or '-'",
+      message: uiLabel(
+        "Name must only contain lowercase alphanumeric characters or '-'"
+      ),
     };
   }
 
   if (!name.match(RFC1035_LABEL_START)) {
     return {
       valid: false,
-      message: 'Name must start with an alphabetic character',
+      message: uiLabel('Name must start with an alphabetic character'),
     };
   }
 
   if (!name.match(RFC1035_LABEL_END)) {
     return {
       valid: false,
-      message: 'Name must end with an alphanumeric character',
+      message: uiLabel('Name must end with an alphanumeric character'),
     };
   }
 
@@ -176,8 +178,9 @@ const validAwsIAMRoleName = (name: string): ValidationResult => {
   if (!name.match(IAM_ROLE_NAME_REGEX)) {
     return {
       valid: false,
-      message:
-        'Name must only contain characters @ = , . + - and alphanumerics',
+      message: uiLabel(
+        'Name must only contain characters @ = , . + - and alphanumerics'
+      ),
     };
   }
 
@@ -209,15 +212,16 @@ const validAwsRaResourceName = (name: string): ValidationResult => {
   if (name !== name.trim()) {
     return {
       valid: false,
-      message: 'Name contains leading/trailing whitespace characters',
+      message: uiLabel('Name contains leading/trailing whitespace characters'),
     };
   }
 
   if (!name.match(ROLES_ANYWHERE_NAME_REGEX)) {
     return {
       valid: false,
-      message:
-        'Name must only contain characters [space] - _ and alphanumerics',
+      message: uiLabel(
+        'Name must only contain characters [space] - _ and alphanumerics'
+      ),
     };
   }
   return {
@@ -234,10 +238,13 @@ const AZURE_SUBSCRIPTION_ID_REGEX =
  */
 const requiredAzureSubscriptionId: Rule = id => (): ValidationResult => {
   if (!id) {
-    return { valid: false, message: 'Subscription ID is required' };
+    return { valid: false, message: uiLabel('Subscription ID is required') };
   }
   if (!AZURE_SUBSCRIPTION_ID_REGEX.test(id)) {
-    return { valid: false, message: 'Must be a valid Azure subscription ID' };
+    return {
+      valid: false,
+      message: uiLabel('Must be a valid Azure subscription ID'),
+    };
   }
 
   return { valid: true };
@@ -253,7 +260,7 @@ const requiredIntegrationName: Rule = name => (): ValidationResult => {
   if (!name) {
     return {
       valid: false,
-      message: 'Integration name is required',
+      message: uiLabel('Integration name is required'),
     };
   }
 
@@ -270,7 +277,7 @@ const requiredIamRoleName: Rule = name => (): ValidationResult => {
   if (!name) {
     return {
       valid: false,
-      message: 'IAM Role name is required',
+      message: uiLabel('IAM Role name is required'),
     };
   }
 
@@ -287,7 +294,7 @@ const requiredIamTrustAnchorName: Rule = name => (): ValidationResult => {
   if (!name) {
     return {
       valid: false,
-      message: 'IAM Trust Anchor name is required',
+      message: uiLabel('IAM Trust Anchor name is required'),
     };
   }
 
@@ -304,7 +311,7 @@ const requiredIamProfileName: Rule = name => (): ValidationResult => {
   if (!name) {
     return {
       valid: false,
-      message: 'IAM Profile name is required',
+      message: uiLabel('IAM Profile name is required'),
     };
   }
 
@@ -364,7 +371,7 @@ const requiredEmailLike: Rule<string, EmailValidationResult> = email => () => {
     return {
       valid: false,
       kind: 'empty',
-      message: 'Email address is required',
+      message: uiLabel('Email address is required'),
     };
   }
 
@@ -421,7 +428,7 @@ const requiredPort: Rule = port => () => {
   }
   return {
     valid: false,
-    message: 'Port required [1-65535]',
+    message: uiLabel('Port required [1-65535]'),
   };
 };
 

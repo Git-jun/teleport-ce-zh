@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { memo, useCallback, useEffect, useMemo } from 'react';
 import { useTheme } from 'styled-components';
 
@@ -83,12 +84,10 @@ export const MetadataSection = memo(
             type: ActionType.SetRoleNameCollision,
             payload: true,
           });
-        } else if (
-          !(
-            (err instanceof ApiError && err.response.status === 404) ||
-            err instanceof CanceledError
-          )
-        ) {
+        } else if (!(
+          (err instanceof ApiError && err.response.status === 404) ||
+          err instanceof CanceledError
+        )) {
           // If the exception we're getting is not the one we expect, print the
           // exception, since we don't show it in the UI anyway.
           console.error(err);
@@ -124,7 +123,9 @@ export const MetadataSection = memo(
 
     return (
       <Flex flexDirection="column" gap={3}>
-        <SectionPadding>Basic information about this role</SectionPadding>
+        <SectionPadding>
+          {uiLabel('Basic information about this role')}
+        </SectionPadding>
         <Box
           border={1}
           borderColor={theme.colors.interactive.tonal.neutral[0]}
@@ -132,9 +133,9 @@ export const MetadataSection = memo(
           p={3}
         >
           <FieldInput
-            label="Role Name"
+            label={uiLabel('Role Name')}
             required
-            placeholder="Enter Role Name"
+            placeholder={uiLabel('Enter Role Name')}
             value={value.name}
             disabled={isProcessing}
             readonly={isEditing}
@@ -145,8 +146,8 @@ export const MetadataSection = memo(
             onChange={handleNameChange}
           />
           <FieldTextArea
-            label="Description"
-            placeholder="Enter Role Description"
+            label={uiLabel('Description')}
+            placeholder={uiLabel('Enter Role Description')}
             value={value.description || ''}
             disabled={isProcessing}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
@@ -155,7 +156,7 @@ export const MetadataSection = memo(
           />
           <Box mb={3}>
             <Text typography="body3" mb={1}>
-              Labels
+              {uiLabel('Labels')}
             </Text>
             <LabelsInput
               atLeastOneRow
@@ -166,7 +167,7 @@ export const MetadataSection = memo(
             />
           </Box>
           <FieldSelect
-            label="Version"
+            label={uiLabel('Version')}
             isDisabled={isProcessing}
             options={roleVersionOptions}
             value={value.version}

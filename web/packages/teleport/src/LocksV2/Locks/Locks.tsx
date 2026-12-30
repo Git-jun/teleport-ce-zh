@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { formatRelative } from 'date-fns';
 import { Fragment, useEffect, useState } from 'react';
 import { useHistory, useLocation } from 'react-router';
@@ -85,7 +86,9 @@ export function Locks() {
     <>
       <FeatureBox>
         <FeatureHeader>
-          <FeatureHeaderTitle>Session & Identity Locks</FeatureHeaderTitle>
+          <FeatureHeaderTitle>
+            {uiLabel('Session & Identity Locks')}
+          </FeatureHeaderTitle>
           <Button
             intent="primary"
             fill={
@@ -100,10 +103,10 @@ export function Locks() {
             title={
               canCreate
                 ? ''
-                : 'You do not have access to create and update locks'
+                : uiLabel('You do not have access to create and update locks')
             }
           >
-            Add New Lock
+            {uiLabel('Add New Lock')}
           </Button>
         </FeatureHeader>
         {attempt.status === 'failed' && <Danger>{attempt.statusText}</Danger>}
@@ -112,7 +115,7 @@ export function Locks() {
           columns={[
             {
               key: 'targets',
-              headerText: 'Locked Items',
+              headerText: uiLabel('Locked Items'),
               render: ({ targets }) => (
                 <Cell>
                   <Pills targets={targets} />
@@ -121,12 +124,12 @@ export function Locks() {
             },
             {
               key: 'createdBy',
-              headerText: 'Locked By',
+              headerText: uiLabel('Locked By'),
               isSortable: true,
             },
             {
               key: 'createdAt',
-              headerText: 'Start Date',
+              headerText: uiLabel('Start Date'),
               isSortable: true,
               render: ({ createdAt }) => (
                 <Cell>{getFormattedDate(createdAt)}</Cell>
@@ -134,7 +137,7 @@ export function Locks() {
             },
             {
               key: 'expires',
-              headerText: 'Expiration',
+              headerText: uiLabel('Expiration'),
               isSortable: true,
               render: ({ expires }) => (
                 <Cell>{getFormattedDate(expires) || 'Never'}</Cell>
@@ -142,7 +145,7 @@ export function Locks() {
             },
             {
               key: 'message',
-              headerText: 'Message',
+              headerText: uiLabel('Message'),
               isSortable: true,
               render: ({ message }) => <Cell>{message}</Cell>,
             },
@@ -158,7 +161,7 @@ export function Locks() {
               ),
             },
           ]}
-          emptyText="No Locks Found"
+          emptyText={uiLabel('No Locks Found')}
           isSearchable
           customSearchMatchers={[lockTargetsMatcher]}
           pagination={{ pageSize: 20 }}

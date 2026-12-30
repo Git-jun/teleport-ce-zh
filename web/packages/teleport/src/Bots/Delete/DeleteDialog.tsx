@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useMutation } from '@tanstack/react-query';
 
 import { Alert } from 'design/Alert/Alert';
@@ -91,44 +92,50 @@ export function DeleteDialog(props: {
   return (
     <Dialog onClose={onCancel} open={true}>
       <DialogHeader>
-        <DialogTitle>Delete {botName}?</DialogTitle>
+        <DialogTitle>
+          {uiLabel('Delete')} {botName}?
+        </DialogTitle>
       </DialogHeader>
       <DialogContent maxWidth={540}>
         <div>
           <P>
-            Deleting a bot is permanent and cannot be undone. Bot instances
-            remain active until their issued credentials expire.
+            {uiLabel(
+              'Deleting a bot is permanent and cannot be undone. Bot instances remain active until their issued credentials expire.'
+            )}{' '}
             {showLockAlternative
               ? ''
-              : ' To terminate active instances immediately, lock the bot before deleting it.'}
+              : uiLabel(
+                  'To terminate active instances immediately, lock the bot before deleting it.'
+                )}
           </P>
           {showLockAlternative ? (
             <P>
-              Alternatively, you can lock a bot to stop all of its activity
-              immediately.
+              {uiLabel(
+                'Alternatively, you can lock a bot to stop all of its activity immediately.'
+              )}
             </P>
           ) : undefined}
         </div>
         {error ? (
           <Alert kind="danger" details={error.message} mt={3} mb={0}>
-            Failed to delete <code>{botName}</code>
+            {uiLabel('Failed to delete')} <code>{botName}</code>
           </Alert>
         ) : undefined}
       </DialogContent>
       <DialogFooter>
         <Flex gap={3}>
           <ButtonWarning disabled={isPending} onClick={handleDelete}>
-            Delete Bot
+            {uiLabel('Delete Bot')}
           </ButtonWarning>
           <ButtonSecondary disabled={isPending} onClick={onCancel} mr="auto">
-            Cancel
+            {uiLabel('Cancel')}
           </ButtonSecondary>
           {showLockAlternative ? (
             <ButtonWarningBorder
               disabled={!canLockBot || isPending}
               onClick={onLockRequest}
             >
-              Lock Bot
+              {uiLabel('Lock Bot')}
             </ButtonWarningBorder>
           ) : undefined}
         </Flex>

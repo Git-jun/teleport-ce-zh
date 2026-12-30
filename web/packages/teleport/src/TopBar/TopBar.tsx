@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { WebLanguageSwitch } from 'shared/libs/webLocale';
 import React from 'react';
 import { matchPath, useHistory } from 'react-router';
@@ -148,7 +149,10 @@ const TeleportLogo = ({
   );
 
   return withLink ? (
-    <HoverTooltip placement="bottom" tipContent="Teleport Resources Home">
+    <HoverTooltip
+      placement="bottom"
+      tipContent={uiLabel('Teleport Resources Home')}
+    >
       <LinkLogoWrapper to={cfg.routes.root}>{logoContent}</LinkLogoWrapper>
     </HoverTooltip>
   ) : (

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Link as RouterLink } from 'react-router-dom';
 
 import { Alert } from 'design/Alert';
@@ -98,13 +99,13 @@ export function AuthConnectorEditorContent({
             </Flex>
             <Box mt={3}>
               <ButtonPrimary disabled={isSaveDisabled} onClick={onSave} mr="3">
-                Save Changes
+                {uiLabel('Save Changes')}
               </ButtonPrimary>
               <ButtonSecondary
                 disabled={saveAttempt.status === 'processing'}
                 onClick={onCancel}
               >
-                Cancel
+                {uiLabel('Cancel')}
               </ButtonSecondary>
             </Box>
           </Flex>

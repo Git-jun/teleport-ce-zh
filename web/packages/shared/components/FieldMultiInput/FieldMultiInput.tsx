@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ReactNode, useRef } from 'react';
 import styled, { useTheme } from 'styled-components';
 
@@ -190,7 +191,7 @@ export function FieldMultiInput({
                 >
                   <ButtonIcon
                     size={0}
-                    title="Remove Item"
+                    title={uiLabel('Remove Item')}
                     onClick={() => removeItem(i)}
                     disabled={disabled}
                   >
@@ -210,7 +211,7 @@ export function FieldMultiInput({
             disabled={disabled}
           >
             <Icon.Plus size="small" mr={2} />
-            Add More
+            {uiLabel('Add More')}
           </ButtonSecondary>
         )}
       </Fieldset>

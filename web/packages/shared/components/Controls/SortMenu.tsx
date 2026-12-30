@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 import styled, { useTheme } from 'styled-components';
 
@@ -104,7 +105,7 @@ export function SortMenu(props: {
         size="small"
         px={2}
         onClick={handleOpen}
-        aria-label="Sort by"
+        aria-label={uiLabel('Sort by')}
         aria-haspopup="true"
         aria-expanded={!!anchorEl}
       >
@@ -143,7 +144,7 @@ export function SortMenu(props: {
         popoverCss={() => `margin-top: ${theme.space[5]}px; margin-left: 0;`}
         menuListCss={() => `padding-bottom: 8px;`}
       >
-        <MenuTitle>Sort by</MenuTitle>
+        <MenuTitle>{uiLabel('Sort by')}</MenuTitle>
         {items.map(({ key, label: optionLabel }) => (
           <StyledMenuItem key={key} onClick={() => handleItemSelected(key)}>
             <Tick
@@ -154,7 +155,7 @@ export function SortMenu(props: {
             {optionLabel}
           </StyledMenuItem>
         ))}
-        <MenuTitle>Order</MenuTitle>
+        <MenuTitle>{uiLabel('Order')}</MenuTitle>
         <StyledMenuItem
           onClick={() => handleOrderSelected('ASC')}
           disabled={disableSort}

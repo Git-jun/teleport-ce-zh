@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ResourceIconName } from 'design/ResourceIcon';
 
 import cfg from 'teleport/config';
@@ -42,8 +43,9 @@ const integrations: IntegrationTileSpec[] = [
   {
     type: 'integration',
     kind: IntegrationKind.ExternalAuditStorage,
-    description:
-      'Store audit events and session recordings on AWS infrastructure.',
+    description: uiLabel(
+      'Store audit events and session recordings on AWS infrastructure.'
+    ),
     icon: 'awssimplestorageservices3',
     name: 'AWS External Audit Storage',
     tags: ['resourceaccess'],
@@ -53,15 +55,17 @@ const integrations: IntegrationTileSpec[] = [
     kind: IntegrationKind.AwsOidc,
     icon: 'aws',
     name: 'AWS OIDC Identity Provider',
-    description:
-      'Set up Teleport as AWS OIDC IdP to support AWS resource enrollment.',
+    description: uiLabel(
+      'Set up Teleport as AWS OIDC IdP to support AWS resource enrollment.'
+    ),
     tags: ['idp'],
   },
   {
     type: 'integration',
     kind: IntegrationKind.AwsRa,
-    description:
-      'Use AWS Roles Anywhere to provide AWS Console and CLI access.',
+    description: uiLabel(
+      'Use AWS Roles Anywhere to provide AWS Console and CLI access.'
+    ),
     icon: 'awsidentityandaccessmanagementiam',
     name: 'AWS IAM Roles Anywhere',
     tags: ['resourceaccess'],
@@ -71,8 +75,9 @@ const integrations: IntegrationTileSpec[] = [
     kind: IntegrationKind.AwsCloud,
     icon: 'aws',
     name: 'AWS Discovery with Terraform',
-    description:
-      'Use Terraform to connect your AWS account to Teleport and automatically discover resources.',
+    description: uiLabel(
+      'Use Terraform to connect your AWS account to Teleport and automatically discover resources.'
+    ),
     tags: ['terraform', 'resourceaccess'],
   },
   {
@@ -80,8 +85,9 @@ const integrations: IntegrationTileSpec[] = [
     kind: IntegrationKind.AzureCloud,
     icon: 'azure',
     name: 'Azure Discovery with Terraform',
-    description:
-      'Use Terraform to connect your Azure account to Teleport and automatically discover resources.',
+    description: uiLabel(
+      'Use Terraform to connect your Azure account to Teleport and automatically discover resources.'
+    ),
     tags: ['terraform', 'resourceaccess'],
   },
   {
@@ -89,8 +95,9 @@ const integrations: IntegrationTileSpec[] = [
     kind: IntegrationKind.GoogleCloud,
     icon: 'google',
     name: 'Google Cloud Discovery with Terraform',
-    description:
-      'Use Terraform to connect your Google Cloud account to Teleport and automatically discover resources.',
+    description: uiLabel(
+      'Use Terraform to connect your Google Cloud account to Teleport and automatically discover resources.'
+    ),
     tags: ['terraform', 'resourceaccess'],
   },
 ];

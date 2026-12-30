@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import { Box, ButtonSecondary, H3, LabelInput, Subtitle3 } from 'design';
@@ -90,18 +91,19 @@ export function TestConnection(props: AgentStepProps) {
           challengeScope={MfaChallengeScope.USER_SESSION}
         />
       )}
-      <Header>Test Connection</Header>
+      <Header>{uiLabel('Test Connection')}</Header>
       <HeaderSubtitle>
-        Optionally verify that you can successfully connect to the server you
-        just added.
+        {uiLabel(
+          'Optionally verify that you can successfully connect to the server you just added.'
+        )}
       </HeaderSubtitle>
       <StyledBox mb={5}>
         <header>
-          <H3>Step 1</H3>
-          <Subtitle3 mb={3}>Pick the OS user to test</Subtitle3>
+          <H3>{uiLabel('Step 1')}</H3>
+          <Subtitle3 mb={3}>{uiLabel('Pick the OS user to test')}</Subtitle3>
         </header>
         <Box width="320px">
-          <LabelInput>Select Login</LabelInput>
+          <LabelInput>{uiLabel('Select Login')}</LabelInput>
           <Select
             value={selectedOpt}
             options={usernameOpts}
@@ -120,14 +122,14 @@ export function TestConnection(props: AgentStepProps) {
       />
       <StyledBox>
         <header>
-          <H3>Step 3</H3>
-          <Subtitle3 mb={3}>Connect to the server</Subtitle3>
+          <H3>{uiLabel('Step 3')}</H3>
+          <Subtitle3 mb={3}>{uiLabel('Connect to the server')}</Subtitle3>
         </header>
         <ButtonSecondary
           width="200px"
           onClick={() => startSshSession(selectedOpt.value)}
         >
-          Start Session
+          {uiLabel('Start Session')}
         </ButtonSecondary>
       </StyledBox>
       <ActionButtons onProceed={nextStep} lastStep={true} onPrev={prevStep} />

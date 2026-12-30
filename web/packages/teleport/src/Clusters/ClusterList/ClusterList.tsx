@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import styled from 'styled-components';
@@ -40,7 +41,7 @@ export default function ClustersList(props: Props) {
         },
         {
           key: 'clusterId',
-          headerText: 'Name',
+          headerText: uiLabel('Name'),
           isSortable: true,
         },
         {
@@ -48,7 +49,7 @@ export default function ClustersList(props: Props) {
           render: cluster => renderActionCell(cluster, menuFlags),
         },
       ]}
-      emptyText="No Clusters Found"
+      emptyText={uiLabel('No Clusters Found')}
       isSearchable
       showFirst={clusters =>
         clusters.find(c => c.clusterId === cfg.proxyCluster)
@@ -64,11 +65,11 @@ function renderRootLabelCell({ clusterId }: Cluster) {
     <Cell style={{ width: '40px' }}>
       {isRoot ? (
         <Status kind="primary" variant="filled" icon={false}>
-          ROOT
+          {uiLabel('ROOT')}
         </Status>
       ) : (
         <Status kind="neutral" variant="filled-subtle" icon={false}>
-          LEAF
+          {uiLabel('LEAF')}
         </Status>
       )}
     </Cell>

@@ -16,6 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { WebLanguageSwitch } from 'shared/libs/webLocale';
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 import styled from 'styled-components';
 
@@ -72,13 +74,16 @@ export function LoginComponent({
       <div>
         <Box pt={3}>
           <LogoHero />
+          <div style={{ textAlign: 'center' }}>
+            <WebLanguageSwitch />
+          </div>
         </Box>
       </div>
       {showMotd ? (
         <Motd message={motd} onClick={acknowledgeMotd} />
       ) : (
         <FormLogin
-          title={'Sign in to Teleport'}
+          title={uiLabel('Sign in to Teleport')}
           authProviders={authProviders}
           auth2faType={auth2faType}
           preferredMfaType={preferredMfaType}
@@ -116,19 +121,22 @@ function LicenseAcknowledgement({
   return (
     <>
       <LogoHero />
+      <div style={{ textAlign: 'center' }}>
+        <WebLanguageSwitch />
+      </div>
       <LicenseBox>
-        <H1 mb={2}>Welcome to Teleport</H1>
+        <H1 mb={2}>{uiLabel('Welcome to Teleport')}</H1>
         <InfoText>
-          Companies may use Teleport Community Edition on the condition they
-          have less than 100 employees and less than $10MM in annual revenue. If
-          your company exceeds these limits, please{' '}
+          {uiLabel(
+            'Companies may use Teleport Community Edition on the condition they have less than 100 employees and less than $10MM in annual revenue. If your company exceeds these limits, please'
+          )}{' '}
           <Link
             href="https://goteleport.com/signup/enterprise/?utm_campaign=CTA_terms_and_conditions&utm_source=oss&utm_medium=in-product"
             target="_blank"
           >
-            contact us
+            {uiLabel('contact us')}
           </Link>{' '}
-          to evaluate and use Teleport.
+          {uiLabel('to evaluate and use Teleport.')}
         </InfoText>
         <FieldCheckbox
           mt={3}
@@ -139,12 +147,12 @@ function LicenseAcknowledgement({
           }}
           label={
             <>
-              By clicking continue, you agree to our{' '}
+              {uiLabel('By clicking continue, you agree to our')}{' '}
               <Link
                 href="https://github.com/gravitational/teleport/blob/master/build.assets/LICENSE-community"
                 target="_blank"
               >
-                Terms and Conditions
+                {uiLabel('Terms and Conditions')}
               </Link>
               .
             </>
@@ -160,7 +168,7 @@ function LicenseAcknowledgement({
           block
           mt={3}
         >
-          Continue
+          {uiLabel('Continue')}
         </ButtonPrimary>
       </LicenseBox>
       <Footer>
@@ -170,14 +178,14 @@ function LicenseAcknowledgement({
           href="https://goteleport.com/legal/tos/"
           target="_blank"
         >
-          Terms of Service
+          {uiLabel('Terms of Service')}
         </FooterLink>
         <FooterLink
           as="a"
           href="https://goteleport.com/legal/privacy/"
           target="_blank"
         >
-          Privacy Policy
+          {uiLabel('Privacy Policy')}
         </FooterLink>
       </Footer>
     </>

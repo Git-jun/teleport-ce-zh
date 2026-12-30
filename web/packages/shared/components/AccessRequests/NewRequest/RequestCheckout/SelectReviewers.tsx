@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect, useRef, useState } from 'react';
 import { components } from 'react-select';
 import ReactSelectCreatable from 'react-select/creatable';
@@ -69,7 +70,7 @@ export function SelectReviewers({
       options: selectedReviewers,
     },
     {
-      label: 'Suggested Reviewers',
+      label: uiLabel('Suggested Reviewers'),
       options: suggestedReviewers,
     },
   ];
@@ -152,7 +153,7 @@ export function SelectReviewers({
           menuIsOpen={true}
           controlShouldRenderValue={false}
           hideSelectedOptions={false}
-          placeholder="Type or select a name"
+          placeholder={uiLabel('Type or select a name')}
           value={selectedReviewers}
           options={reviewerOptions}
           onChange={handleOnChange}
@@ -211,7 +212,7 @@ function Reviewers({
         </Text>
         <ButtonIcon
           size={0}
-          title="Remove reviewer"
+          title={uiLabel('Remove reviewer')}
           onClick={() =>
             updateReviewers(reviewers.filter(r => r.value != reviewer.value))
           }
@@ -244,7 +245,7 @@ function Reviewers({
         `}
       >
         <Flex alignItems="baseline" gap={2}>
-          <Text typography="body3">Reviewers (optional)</Text>
+          <Text typography="body3">{uiLabel('Reviewers (optional)')}</Text>
           <ButtonBorder
             onClick={e => {
               // By stopping propagation,
@@ -263,7 +264,7 @@ function Reviewers({
               size="small"
               width="50px"
             >
-              Clear
+              {uiLabel('Clear')}
             </ButtonBorder>
           ) : null}
         </Flex>

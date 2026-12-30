@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ButtonPrimary, ButtonSecondary, Text } from 'design';
 import { Danger } from 'design/Alert';
 import Dialog, {
@@ -35,7 +36,7 @@ export default function HeadlessRequestDialog({
     <Dialog dialogCss={() => ({ width: '400px' })} open={true}>
       <DialogHeader style={{ flexDirection: 'column' }}>
         <DialogTitle textAlign="center">
-          Host {ipAddress} wants to execute a command
+          {uiLabel('Host')} {ipAddress} {uiLabel('wants to execute a command')}
         </DialogTitle>
       </DialogHeader>
       <DialogContent mb={6}>
@@ -47,21 +48,24 @@ export default function HeadlessRequestDialog({
         <Text textAlign="center">
           {errorText ? (
             <>
-              The requested session doesn't exist or is invalid. Please generate
-              a new request.
+              {uiLabel(
+                "The requested session doesn't exist or is invalid. Please generate a new request."
+              )}{' '}
               <br />
               <br />
-              You can close this window.
+              {uiLabel('You can close this window.')}
             </>
           ) : (
             <>
-              Someone has initiated a command from {ipAddress}. If it was not
-              you, click Reject and contact your administrator.
+              {uiLabel('Someone has initiated a command from')} {ipAddress}
+              {uiLabel(
+                '. If it was not you, click Reject and contact your administrator.'
+              )}{' '}
               <br />
               <br />
-              If it was you, approve the request to continue. You will be
-              prompted to verify your identity in order to complete the
-              approval.
+              {uiLabel(
+                'If it was you, approve the request to continue. You will be prompted to verify your identity in order to complete the approval.'
+              )}
             </>
           )}
         </Text>
@@ -70,9 +74,11 @@ export default function HeadlessRequestDialog({
         {!errorText && (
           <>
             <ButtonPrimary onClick={onAccept} autoFocus mr={3} width="130px">
-              Approve
+              {uiLabel('Approve')}
             </ButtonPrimary>
-            <ButtonSecondary onClick={onReject}>Reject</ButtonSecondary>
+            <ButtonSecondary onClick={onReject}>
+              {uiLabel('Reject')}
+            </ButtonSecondary>
           </>
         )}
       </DialogFooter>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 
@@ -73,7 +74,7 @@ function LabelSelector({ onChange }: LabelSelectorProps) {
       <Heading>
         <Flex justifyContent="space-between">
           <Flex>
-            <Text>Assign Labels (optional)</Text>
+            <Text>{uiLabel('Assign Labels (optional)')}</Text>
             <div ref={infoIconRef} style={{ marginLeft: '12px' }}>
               <Info
                 style={{
@@ -99,26 +100,22 @@ function LabelSelector({ onChange }: LabelSelectorProps) {
               onClose={() => setShowTooltip(false)}
             >
               <Box bg="levels.elevated" width={362} p={4}>
-                Teleport provides users the ability to add labels (in the form
-                of key:value pairs) to resources. Some valid example labels are
-                “env: prod” and “arch: x86_64”. Labels, used in conjunction with
-                roles, define access in Teleport. For example, you can specify
-                that users with the “on-call” role can access resources labeled
-                “env: prod”. For more information, check out our documentation
-                on{' '}
+                {uiLabel(
+                  'Teleport provides users the ability to add labels (in the form of key:value pairs) to resources. Some valid example labels are “env: prod” and “arch: x86_64”. Labels, used in conjunction with roles, define access in Teleport. For example, you can specify that users with the “on-call” role can access resources labeled “env: prod”. For more information, check out our documentation on'
+                )}{' '}
                 <Link
                   href="https://goteleport.com/docs/admin-guides/management/admin/trustedclusters/"
                   target="_blank"
                 >
                   RBAC
                 </Link>{' '}
-                and{' '}
+                {uiLabel('and')}{' '}
                 <Link
                   href="https://goteleport.com/docs/admin-guides/management/admin/labels/"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  labels
+                  {uiLabel('labels')}
                 </Link>
                 .
               </Box>
@@ -129,7 +126,7 @@ function LabelSelector({ onChange }: LabelSelectorProps) {
               href="https://goteleport.com/docs/admin-guides/management/admin/labels/"
               target="_blank"
             >
-              View Documentation
+              {uiLabel('View Documentation')}
             </Link>
           </Text>
         </Flex>
@@ -139,7 +136,7 @@ function LabelSelector({ onChange }: LabelSelectorProps) {
         data-testid="label-container"
       >
         {labels.length === 0 && (
-          <Text color="text.muted">Click to add new labels.</Text>
+          <Text color="text.muted">{uiLabel('Click to add new labels.')}</Text>
         )}
         {labelList({ labels, onDismiss: handleLabelDismiss })}
       </LabelContainer>
@@ -167,7 +164,8 @@ function LabelSelector({ onChange }: LabelSelectorProps) {
               onClick={handleAddLabel}
               data-testid="create-label-msg"
             >
-              + Create new label "{newLabel}"
+              {uiLabel('+ Create new label "')}
+              {newLabel}"
             </CreateLabel>
           ) : (
             <CreateLabelError data-testid="create-label-error">
@@ -176,9 +174,11 @@ function LabelSelector({ onChange }: LabelSelectorProps) {
               </WarningIconWrapper>
               <WarningText>
                 <Text color="error.main" style={{ fontWeight: 700 }}>
-                  Invalid label format
+                  {uiLabel('Invalid label format')}
                 </Text>
-                <Text>Follow `key:pair` format to add a new label</Text>
+                <Text>
+                  {uiLabel('Follow `key:pair` format to add a new label')}
+                </Text>
               </WarningText>
             </CreateLabelError>
           )}

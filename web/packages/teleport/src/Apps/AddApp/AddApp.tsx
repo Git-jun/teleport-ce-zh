@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Flex } from 'design';
 import Dialog, { DialogTitle } from 'design/Dialog';
 import * as Icons from 'design/Icon';
@@ -60,18 +61,18 @@ export function AddApp({
     >
       <Flex flex="1" flexDirection="column">
         <Flex alignItems="center" justifyContent="space-between" mb="4">
-          <DialogTitle mr="auto">Add Application</DialogTitle>
+          <DialogTitle mr="auto">{uiLabel('Add Application')}</DialogTitle>
           {isEnterprise && (
             <>
               <TabIcon
                 Icon={Icons.Wand}
-                title="Automatically"
+                title={uiLabel('Automatically')}
                 active={automatic}
                 onClick={() => setAutomatic(true)}
               />
               <TabIcon
                 Icon={Icons.Cog}
-                title="Manually"
+                title={uiLabel('Manually')}
                 active={!automatic}
                 onClick={() => setAutomatic(false)}
               />

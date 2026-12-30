@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ReactNode, useEffect, useState } from 'react';
 import styled from 'styled-components';
 
@@ -73,7 +74,7 @@ function TerraformInfoGuide({
         />
         {validator.state.validating && !validator.state.valid && (
           <Text color="error.main" mt={2} fontSize={1}>
-            Please complete the required fields
+            {uiLabel('Please complete the required fields')}
           </Text>
         )}
       </Box>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import { Box, Flex, Link, Mark, Text } from 'design';
@@ -53,20 +54,21 @@ export function MutualTlsView({
 
   return (
     <>
-      <Header>Configure Mutual TLS</Header>
+      <Header>{uiLabel('Configure Mutual TLS')}</Header>
       <HeaderSubtitle>
-        Self-hosted databases must be configured with Teleport's certificate
-        authority to be able to verify client certificates. They also need a
-        certificate/key pair that Teleport can verify.
+        {uiLabel(
+          "Self-hosted databases must be configured with Teleport's certificate authority to be able to verify client certificates. They also need a certificate/key pair that Teleport can verify."
+        )}
       </HeaderSubtitle>
       {attempt.status === 'failed' && <Danger children={attempt.statusText} />}
       {!canUpdateDatabase && (
         <Box>
           <Text>
-            You don't have permission to update a database.
-            <br />
-            Please ask your Teleport administrator to update your role and add
-            the <Mark>db</Mark> rule:
+            {uiLabel("You don't have permission to update a database.")} <br />
+            {uiLabel(
+              'Please ask your Teleport administrator to update your role and add the'
+            )}{' '}
+            <Mark>db</Mark> {uiLabel('rule:')}
           </Text>
           <Flex minHeight="195px" mt={3}>
             <TextEditor
@@ -81,8 +83,9 @@ export function MutualTlsView({
         <>
           <Box mb={3}>
             <Text bold>
-              Run the command below to download Teleport's CA and generate
-              cert/key pair.
+              {uiLabel(
+                "Run the command below to download Teleport's CA and generate cert/key pair."
+              )}
             </Text>
             <Box mt={2} mb={1}>
               <TextSelectCopyMulti lines={[{ text: curlCmd }]} />
@@ -91,21 +94,21 @@ export function MutualTlsView({
           <StyledBox mb={6}>
             <Flex mb={2}>
               <Info size="medium" mr={1} />
-              <Text bold>After Running the Command</Text>
+              <Text bold>{uiLabel('After Running the Command')}</Text>
             </Flex>
             <DbEngineInstructions dbEngine={dbEngine} />
           </StyledBox>
           <Box mb={5}>
-            <Text bold>Add a copy of your CA certificate*</Text>
+            <Text bold>{uiLabel('Add a copy of your CA certificate*')}</Text>
             <Text mb={2}>
-              *Only required if your database is configured with a certificate
-              signed by a third-party CA. Adding a copy allows Teleport to trust
-              it.
+              {uiLabel(
+                '*Only required if your database is configured with a certificate signed by a third-party CA. Adding a copy allows Teleport to trust it.'
+              )}
             </Text>
             <Validation>
               <FieldTextArea
                 mt={2}
-                placeholder="Copy and paste your CA certificate"
+                placeholder={uiLabel('Copy and paste your CA certificate')}
                 value={caCert}
                 onChange={e => setCaCert(e.target.value)}
                 resizable={true}
@@ -131,13 +134,14 @@ function DbEngineInstructions({ dbEngine }: { dbEngine: DatabaseEngine }) {
     return (
       <Box>
         <Text mb={1}>
-          Add the following to the PostgreSQL configuration file{' '}
-          <Mark>postgresql.conf</Mark>, to have your server accept{' '}
+          {uiLabel('Add the following to the PostgreSQL configuration file')}{' '}
+          <Mark>postgresql.conf</Mark>
+          {uiLabel(', to have your server accept')}{' '}
           <Link
             href="https://www.postgresql.org/docs/current/ssl-tcp.html"
             target="_blank"
           >
-            TLS connections
+            {uiLabel('TLS connections')}
           </Link>
           :
         </Text>
@@ -162,15 +166,15 @@ function DbEngineInstructions({ dbEngine }: { dbEngine: DatabaseEngine }) {
     return (
       <Box>
         <Text mb={3}>
-          Use the generated secrets to{' '}
+          {uiLabel('Use the generated secrets to')}{' '}
           <Link
             href="https://www.mongodb.com/docs/manual/tutorial/configure-ssl/"
             target="_blank"
           >
-            enable mutual TLS
+            {uiLabel('enable mutual TLS')}
           </Link>{' '}
-          in your
-          <Mark>mongod.conf</Mark> configuration file and restart the database:
+          {uiLabel('in your')} <Mark>mongod.conf</Mark>{' '}
+          {uiLabel('configuration file and restart the database:')}
         </Text>
         <Tabs
           tabs={[
@@ -220,8 +224,10 @@ function DbEngineInstructions({ dbEngine }: { dbEngine: DatabaseEngine }) {
     return (
       <Box>
         <Text mb={3}>
-          To configure this database to accept TLS connections, add the
-          following to your configuration file, <Mark>mysql.cnf</Mark>:
+          {uiLabel(
+            'To configure this database to accept TLS connections, add the following to your configuration file,'
+          )}{' '}
+          <Mark>mysql.cnf</Mark>:
         </Text>
         <Tabs
           tabs={[
@@ -244,14 +250,16 @@ function DbEngineInstructions({ dbEngine }: { dbEngine: DatabaseEngine }) {
                   />
                   <RestartDatabaseText link="https://goteleport.com/docs/enroll-resources/database-access/enroll-self-hosted-databases/mysql-self-hosted/#step-24-create-a-certificatekey-pair" />
                   <Text mt={2}>
-                    See{' '}
+                    {uiLabel('See')}{' '}
                     <Link
                       href="https://dev.mysql.com/doc/refman/8.0/en/using-encrypted-connections.html"
                       target="_blank"
                     >
-                      Configuring MySQL to Use Encrypted Connections
+                      {uiLabel(
+                        'Configuring MySQL to Use Encrypted Connections'
+                      )}
                     </Link>{' '}
-                    for more details.
+                    {uiLabel('for more details.')}
                   </Text>
                 </>
               ),
@@ -275,14 +283,14 @@ function DbEngineInstructions({ dbEngine }: { dbEngine: DatabaseEngine }) {
                   />
                   <RestartDatabaseText link="https://goteleport.com/docs/enroll-resources/database-access/enroll-self-hosted-databases/mysql-self-hosted/#step-24-create-a-certificatekey-pair" />
                   <Text mt={2}>
-                    See{' '}
+                    {uiLabel('See')}{' '}
                     <Link
                       href="https://mariadb.com/docs/server/security/data-in-transit-encryption/enterprise-server/enable-tls/"
                       target="_blank"
                     >
-                      Enabling TLS on MariaDB Server
+                      {uiLabel('Enabling TLS on MariaDB Server')}
                     </Link>{' '}
-                    for more details.
+                    {uiLabel('for more details.')}
                   </Text>
                 </>
               ),
@@ -296,11 +304,14 @@ function DbEngineInstructions({ dbEngine }: { dbEngine: DatabaseEngine }) {
 
 const RestartDatabaseText = ({ link }: { link: string }) => (
   <Text mt={1}>
-    Restart the database server to apply the configuration. The certificate is
-    valid for 90 days so this will require installing an{' '}
+    {uiLabel(
+      'Restart the database server to apply the configuration. The certificate is valid for 90 days so this will require installing an'
+    )}{' '}
     <Link href={link} target="_blank">
-      updated certificate
+      {uiLabel('updated certificate')}
     </Link>{' '}
-    and restarting the database server before that to continue access.
+    {uiLabel(
+      'and restarting the database server before that to continue access.'
+    )}
   </Text>
 );

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Location } from 'history';
 import React from 'react';
 import { useLocation } from 'react-router';
@@ -51,7 +52,9 @@ export function FinishDialog({
       </DialogHeader>
       <DialogContent>
         <Text textAlign="center">
-          AWS integration "{integration.name}" successfully added
+          {uiLabel('AWS integration "')}
+          {integration.name}
+          {uiLabel('" successfully added')}
         </Text>
       </DialogContent>
       <DialogFooter css={{ margin: '0 auto' }}>
@@ -81,7 +84,7 @@ function FooterButton({
           },
         }}
       >
-        Begin AWS Resource Enrollment
+        {uiLabel('Begin AWS Resource Enrollment')}
       </ButtonPrimary>
     );
   }
@@ -101,14 +104,14 @@ function FooterButton({
   return (
     <Flex gap="3">
       <ButtonPrimary as={Link} to={cfg.routes.integrations} size="large">
-        Go to Integration List
+        {uiLabel('Go to Integration List')}
       </ButtonPrimary>
       <ButtonSecondary
         as={Link}
         to={cfg.getIntegrationEnrollRoute(null)}
         size="large"
       >
-        Add Another Integration
+        {uiLabel('Add Another Integration')}
       </ButtonSecondary>
     </Flex>
   );

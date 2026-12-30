@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useCallback, useEffect, useState } from 'react';
 
 import { Box, ButtonPrimary, ButtonSecondary, Flex, Indicator } from 'design';
@@ -81,7 +82,7 @@ export function ConnectDialog(props: {
       open={true}
     >
       <DialogHeader mb={4}>
-        <DialogTitle>Connect To Database</DialogTitle>
+        <DialogTitle>{uiLabel('Connect To Database')}</DialogTitle>
       </DialogHeader>
 
       {attempt.status === 'error' && <Danger children={attempt.statusText} />}
@@ -140,7 +141,7 @@ function ConnectForm(props: {
                 allowCreatableSelect={
                   dbNameHasWildcard || dbNameReq === 'optional'
                 }
-                label="Database name"
+                label={uiLabel('Database name')}
                 menuPosition="fixed"
                 onChange={option => setSelectedName(option as Option)}
                 value={selectedName}
@@ -161,7 +162,7 @@ function ConnectForm(props: {
             )}
             <ConnectionField
               allowCreatableSelect={dbUserHasWildcard}
-              label="Database user"
+              label={uiLabel('Database user')}
               menuPosition="fixed"
               onChange={option => setSelectedUser(option as Option)}
               value={selectedUser}
@@ -176,14 +177,16 @@ function ConnectForm(props: {
               isDisabled={props.db.autoUsersEnabled}
               helperText={
                 props.db.autoUsersEnabled
-                  ? 'Using an auto provisioned user, you cannot change the database user.'
+                  ? uiLabel(
+                      'Using an auto provisioned user, you cannot change the database user.'
+                    )
                   : null
               }
             />
             {(dbRolesOpts?.length > 0 || dbRoleHasWildcard) && (
               <ConnectionField
                 allowCreatableSelect={dbRoleHasWildcard}
-                label="Database roles"
+                label={uiLabel('Database roles')}
                 menuPosition="fixed"
                 isMulti={true}
                 onChange={setSelectedRoles}
@@ -207,7 +210,7 @@ function ConnectForm(props: {
                 size="large"
                 onClick={props.onClose}
               >
-                Close
+                {uiLabel('Close')}
               </ButtonSecondary>
               <ButtonPrimary
                 type="submit"
@@ -218,7 +221,7 @@ function ConnectForm(props: {
                   validator.validate() && dbConnect();
                 }}
               >
-                Connect
+                {uiLabel('Connect')}
               </ButtonPrimary>
             </Flex>
           </DialogFooter>

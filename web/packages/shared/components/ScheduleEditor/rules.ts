@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Rule } from 'shared/components/Validation/rules';
 
 import { timeOptionsAll } from './const';
@@ -35,7 +36,7 @@ export const validSchedule: Rule<Schedule> = (schedule: Schedule) => () => {
   if (enabledShifts.length === 0) {
     return {
       valid: false,
-      message: `At least one shift is required.`,
+      message: uiLabel('At least one shift is required.'),
     };
   }
 
@@ -44,7 +45,7 @@ export const validSchedule: Rule<Schedule> = (schedule: Schedule) => () => {
     if (error) {
       return {
         valid: false,
-        message: `Shift must be between 12:00AM and 11:59PM.`,
+        message: uiLabel('Shift must be between 12:00AM and 11:59PM.'),
       };
     }
   }

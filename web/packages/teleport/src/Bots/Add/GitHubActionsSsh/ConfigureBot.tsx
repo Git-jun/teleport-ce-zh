@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 import styled from 'styled-components';
 
@@ -78,40 +79,39 @@ export function ConfigureBot({ nextStep, prevStep }: FlowStepProps) {
       {!hasAccess && (
         <Alert kind="danger">
           <Text>
-            Insufficient permissions. In order to create a bot, you need
-            permissions to create roles, bots and join tokens.
+            {uiLabel(
+              'Insufficient permissions. In order to create a bot, you need permissions to create roles, bots and join tokens.'
+            )}
           </Text>
         </Alert>
       )}
       <Box maxWidth="1080px">
         <Text>
-          GitHub Actions is a popular CI/CD platform that works as a part of the
-          larger GitHub ecosystem. Teleport Machine ID allows GitHub Actions to
-          securely interact with Teleport protected resources without the need
-          for long-lived credentials. Through this integration, Teleport will
-          create a bot-specific role that scopes its permissions in your
-          Teleport instance to the necessary resources and provide inputs for
-          your GitHub Actions YAML configuration.
+          {uiLabel(
+            'GitHub Actions is a popular CI/CD platform that works as a part of the larger GitHub ecosystem. Teleport Machine ID allows GitHub Actions to securely interact with Teleport protected resources without the need for long-lived credentials. Through this integration, Teleport will create a bot-specific role that scopes its permissions in your Teleport instance to the necessary resources and provide inputs for your GitHub Actions YAML configuration.'
+          )}
         </Text>
       </Box>
       <Text my="3">
-        Teleport supports secure joining on both GitHub-hosted and self-hosted
-        GitHub Actions runners as well as GitHub Enterprise Server.
+        {uiLabel(
+          'Teleport supports secure joining on both GitHub-hosted and self-hosted GitHub Actions runners as well as GitHub Enterprise Server.'
+        )}
       </Text>
 
-      <H2 mb="2">Step 1: Scope the Permissions for Your Bot</H2>
+      <H2 mb="2">{uiLabel('Step 1: Scope the Permissions for Your Bot')}</H2>
       <Validation>
         {({ validator }) => (
           <>
             <Box mb="2">
               <Text>
-                These first fields will enable Teleport to scope access to only
-                what is needed by your GitHub Actions workflow.
+                {uiLabel(
+                  'These first fields will enable Teleport to scope access to only what is needed by your GitHub Actions workflow.'
+                )}
               </Text>
             </Box>
 
             <FormItem>
-              <Text>Create a Name for Your Bot Integration*</Text>
+              <Text>{uiLabel('Create a Name for Your Bot Integration*')}</Text>
               <FieldInput
                 rule={requireValidBotName}
                 mb={3}
@@ -129,14 +129,14 @@ export function ConfigureBot({ nextStep, prevStep }: FlowStepProps) {
                 `}
               />
               <Text color="text.slightlyMuted" fontSize="small">
-                Allowed characters: A-z, 0-9, and -.+
+                {uiLabel('Allowed characters: A-z, 0-9, and -.+')}
               </Text>
             </FormItem>
 
             <Box mb="4" width={760}>
               {missingLabels && (
                 <Text mt="1" color="error.main">
-                  At least one label is required
+                  {uiLabel('At least one label is required')}
                 </Text>
               )}
               <LabelsInput
@@ -147,20 +147,20 @@ export function ConfigureBot({ nextStep, prevStep }: FlowStepProps) {
                 disableBtns={isLoading}
                 required={true}
                 labelKey={{
-                  fieldName: 'Label for Resources the User Can Access',
+                  fieldName: uiLabel('Label for Resources the User Can Access'),
                   placeholder: 'label key',
                 }}
               />
             </Box>
             <FormItem>
               <Text>
-                SSH User that Your Bot User Can Access{' '}
+                {uiLabel('SSH User that Your Bot User Can Access')}{' '}
                 <Text
                   style={{ display: 'inline' }}
                   fontWeight="lighter"
                   fontSize="1"
                 >
-                  (required field)
+                  {uiLabel('(required field)')}
                 </Text>
               </Text>
               <FieldInput
@@ -180,8 +180,9 @@ export function ConfigureBot({ nextStep, prevStep }: FlowStepProps) {
             {attempt.status === 'failed' && <Alert>{attempt.statusText}</Alert>}
             {alreadyExistErr && (
               <Alert>
-                A bot with this name already exists, please use a different
-                name.
+                {uiLabel(
+                  'A bot with this name already exists, please use a different name.'
+                )}
               </Alert>
             )}
 
@@ -209,7 +210,10 @@ const validBotNameRegExp = new RegExp('^[0-9A-Za-z./+-]*$');
 
 const requireValidBotName = (value: string) => () => {
   if (!value || !value.trim()) {
-    return { valid: false, message: 'Name for the Bot Workflow is required' };
+    return {
+      valid: false,
+      message: uiLabel('Name for the Bot Workflow is required'),
+    };
   }
 
   if (!validBotNameRegExp.test(value)) {

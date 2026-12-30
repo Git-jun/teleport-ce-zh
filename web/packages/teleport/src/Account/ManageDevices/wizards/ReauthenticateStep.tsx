@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { FormEvent, useState } from 'react';
 
 import { OutlineDanger } from 'design/Alert/Alert';
@@ -68,13 +69,13 @@ export function ReauthenticateStep({
         <StepHeader
           stepIndex={stepIndex}
           flowLength={flowLength}
-          title="Verify Identity"
+          title={uiLabel('Verify Identity')}
         />
       </Box>
       {submitAttempt.status === 'error' && (
         <OutlineDanger>{submitAttempt.statusText}</OutlineDanger>
       )}
-      {mfaOption && <Box mb={2}>Multi-factor type</Box>}
+      {mfaOption && <Box mb={2}>{uiLabel('Multi-factor type')}</Box>}
       <Validation>
         {({ validator }) => (
           <form onSubmit={e => onReauthenticate(e, validator)}>
@@ -93,8 +94,8 @@ export function ReauthenticateStep({
             />
             {mfaOption === 'totp' && (
               <FieldInput
-                label="Authenticator Code"
-                rule={requiredField('Authenticator code is required')}
+                label={uiLabel('Authenticator Code')}
+                rule={requiredField(uiLabel('Authenticator code is required'))}
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 value={otpCode}
@@ -106,7 +107,7 @@ export function ReauthenticateStep({
             <Flex gap={2}>
               {mfaOption && (
                 <ButtonPrimary type="submit" block={true} size="large">
-                  Verify my identity
+                  {uiLabel('Verify my identity')}
                 </ButtonPrimary>
               )}
               <ButtonSecondary
@@ -115,7 +116,7 @@ export function ReauthenticateStep({
                 onClick={onClose}
                 size="large"
               >
-                Cancel
+                {uiLabel('Cancel')}
               </ButtonSecondary>
             </Flex>
           </form>

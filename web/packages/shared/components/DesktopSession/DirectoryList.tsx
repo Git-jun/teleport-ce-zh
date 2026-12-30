@@ -15,6 +15,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Flex, Stack, P2, H3 } from 'design';
@@ -83,7 +84,7 @@ export function SharedDirectoryList({
           </Flex>
 
           {!!sharedDirectories.length && (
-            <DirectoryEntries aria-label="Shared directories">
+            <DirectoryEntries aria-label={uiLabel('Shared directories')}>
               {sharedDirectories.map(dir => (
                 <DirectoryEntry name={dir.name} id={dir.id} key={dir.id} />
               ))}

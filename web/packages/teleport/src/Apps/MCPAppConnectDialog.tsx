@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   Box,
   ButtonSecondary,
@@ -68,7 +69,9 @@ export function MCPAppConnectDialog(props: { app: App; onClose: () => void }) {
       open={true}
     >
       <DialogHeader mb={4}>
-        <DialogTitle>Connect to: {app.name}</DialogTitle>
+        <DialogTitle>
+          {uiLabel('Connect to:')} {app.name}
+        </DialogTitle>
       </DialogHeader>
 
       <DialogContent>
@@ -76,9 +79,9 @@ export function MCPAppConnectDialog(props: { app: App; onClose: () => void }) {
           <Stack fullWidth gap={2}>
             <Text>
               <Text bold as="span">
-                Step 1
+                {uiLabel('Step 1')}
               </Text>
-              {' - Log in to Teleport'}
+              {uiLabel('- Log in to Teleport')}
             </Text>
             <TextSelectCopy
               text={generateTshLoginCommand({
@@ -93,9 +96,9 @@ export function MCPAppConnectDialog(props: { app: App; onClose: () => void }) {
           <Stack fullWidth gap={2}>
             <Text>
               <Text bold as="span">
-                Step 2
+                {uiLabel('Step 2')}
               </Text>
-              {' - Configure your MCP client'}
+              {uiLabel('- Configure your MCP client')}
             </Text>
             <Flex alignItems="center" justifyContent="left" columnGap={2}>
               <Link href={links.cursor} target="_blank">
@@ -109,8 +112,9 @@ export function MCPAppConnectDialog(props: { app: App; onClose: () => void }) {
               </Link>
             </Flex>
             <Box>
-              Here is a sample Claude Desktop config to connect to this MCP
-              server:
+              {uiLabel(
+                'Here is a sample Claude Desktop config to connect to this MCP server:'
+              )}
             </Box>
             <TextSelectCopyMulti
               bash={false}
@@ -121,20 +125,24 @@ export function MCPAppConnectDialog(props: { app: App; onClose: () => void }) {
               ]}
             />
             <Box>
-              Alternatively, run the following to generate the config from the
-              command line.
+              {uiLabel(
+                'Alternatively, run the following to generate the config from the command line.'
+              )}
             </Box>
             <TextSelectCopy text={`tsh mcp config ${app.name}`} />
             <Box>
-              Note: You might need to restart your MCP client to load the
-              updated configuration.
+              {uiLabel(
+                'Note: You might need to restart your MCP client to load the updated configuration.'
+              )}
             </Box>
           </Stack>
         </Stack>
       </DialogContent>
 
       <DialogFooter>
-        <ButtonSecondary onClick={props.onClose}>Close</ButtonSecondary>
+        <ButtonSecondary onClick={props.onClose}>
+          {uiLabel('Close')}
+        </ButtonSecondary>
       </DialogFooter>
     </Dialog>
   );

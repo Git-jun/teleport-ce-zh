@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Button, Flex, Label, Text } from 'design';
@@ -39,7 +40,7 @@ export function UserTraits({ user, onEdit }: UserDetailsSectionProps) {
     <>
       <SectionTitle>
         <Flex justifyContent="space-between">
-          <span>Traits</span>
+          <span>{uiLabel('Traits')}</span>
           {onEdit && (
             <Button
               size="small"
@@ -49,14 +50,14 @@ export function UserTraits({ user, onEdit }: UserDetailsSectionProps) {
               gap={1}
             >
               <Icons.Edit size="small" />
-              Edit
+              {uiLabel('Edit')}
             </Button>
           )}
         </Flex>
       </SectionTitle>
       <SectionParagraph>
         {traitsWithValues.length === 0 ? (
-          <Text color="text.muted">No traits assigned.</Text>
+          <Text color="text.muted">{uiLabel('No traits assigned.')}</Text>
         ) : (
           <Flex flexWrap="wrap" gap={2}>
             {traitsWithValues.map(key => (

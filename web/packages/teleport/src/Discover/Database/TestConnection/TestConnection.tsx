@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import { Box, H3, LabelInput, Subtitle3 } from 'design';
@@ -120,26 +121,29 @@ export function TestConnection() {
               challengeScope={MfaChallengeScope.USER_SESSION}
             />
           )}
-          <Header>Test Connection</Header>
+          <Header>{uiLabel('Test Connection')}</Header>
           <HeaderSubtitle>
-            Optionally verify that you can successfully connect to the Database
-            you just added.
+            {uiLabel(
+              'Optionally verify that you can successfully connect to the Database you just added.'
+            )}
           </HeaderSubtitle>
           <StyledBox mb={5}>
             <header>
-              <H3>Step 1</H3>
+              <H3>{uiLabel('Step 1')}</H3>
               <Subtitle3 mb={3}>
-                Select a user and a database name to test
+                {uiLabel('Select a user and a database name to test')}
               </Subtitle3>
             </header>
             <Box width="500px" mb={4}>
-              <LabelInput htmlFor={'select'}>Database User</LabelInput>
+              <LabelInput htmlFor={'select'}>
+                {uiLabel('Database User')}
+              </LabelInput>
               <Select
                 data-testid="select-db-user"
                 placeholder={
                   userOpts.length === 0
-                    ? 'No database users defined'
-                    : 'Click to select a database user'
+                    ? uiLabel('No database users defined')
+                    : uiLabel('Click to select a database user')
                 }
                 isSearchable
                 value={selectedDbUser}
@@ -163,13 +167,15 @@ export function TestConnection() {
               />
             </Box>
             <Box width="500px" mb={3}>
-              <LabelInput htmlFor={'select'}>Database Name</LabelInput>
+              <LabelInput htmlFor={'select'}>
+                {uiLabel('Database Name')}
+              </LabelInput>
               <Select
                 data-testid="select-db-name"
                 placeholder={
                   nameOpts.length === 0
-                    ? 'No database names defined'
-                    : 'Click to select a database name'
+                    ? uiLabel('No database names defined')
+                    : uiLabel('Click to select a database name')
                 }
                 isSearchable
                 value={selectedDbName}
@@ -204,9 +210,9 @@ export function TestConnection() {
           />
           <StyledBox>
             <H3 bold mb={3}>
-              To Access your Database
+              {uiLabel('To Access your Database')}
             </H3>
-            <P>Log into your Teleport cluster:</P>
+            <P>{uiLabel('Log into your Teleport cluster:')}</P>
             <TextSelectCopy
               my="3"
               text={generateTshLoginCommand({
@@ -215,7 +221,7 @@ export function TestConnection() {
                 clusterId,
               })}
             />
-            <P mb={2}>Connect to your database:</P>
+            <P mb={2}>{uiLabel('Connect to your database:')}</P>
             <TextSelectCopy mt="3" text={tshDbCmd} />
           </StyledBox>
           <ActionButtons

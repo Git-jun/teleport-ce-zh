@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   InfiniteData,
   keepPreviousData,
@@ -168,7 +169,9 @@ export function Bots() {
       <FeatureBox>
         {!canListBots && (
           <Alert kind="info" mt={4}>
-            You do not have permission to access Bots. Missing role permissions:{' '}
+            {uiLabel(
+              'You do not have permission to access Bots. Missing role permissions:'
+            )}{' '}
             <code>bot.list</code>
           </Alert>
         )}
@@ -180,15 +183,16 @@ export function Bots() {
   return (
     <FeatureBox>
       <FeatureHeader>
-        <FeatureHeaderTitle>Bots</FeatureHeaderTitle>
+        <FeatureHeaderTitle>{uiLabel('Bots')}</FeatureHeaderTitle>
         <Box ml="auto">
           <InfoGuideButton config={{ guide: <InfoGuide /> }}>
             <HoverTooltip
               tipContent={
                 hasAddBotPermissions
                   ? ''
-                  : `Insufficient permissions. Reach out to your Teleport administrator
-    to request bot creation permissions.`
+                  : uiLabel(
+                      'Insufficient permissions. Reach out to your Teleport administrator to request bot creation permissions.'
+                    )
               }
             >
               <Button
@@ -200,7 +204,7 @@ export function Bots() {
                 to={cfg.getBotsNewRoute()}
                 disabled={!hasAddBotPermissions}
               >
-                Enroll New Bot
+                {uiLabel('Enroll New Bot')}
               </Button>
             </HoverTooltip>
           </InfoGuideButton>

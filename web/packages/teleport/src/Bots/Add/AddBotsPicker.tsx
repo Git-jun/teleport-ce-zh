@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ReactNode } from 'react';
 import styled from 'styled-components';
 
@@ -124,7 +125,7 @@ export const integrations: BotIntegration[] = [
     tags: ['bot', 'cicd'],
   },
   {
-    title: 'Spacelift',
+    title: uiLabel('Spacelift'),
     description:
       'Use Machine & Workload Identity (MWI) to authenticate Spacelift runs with Teleport.',
     link: 'https://goteleport.com/docs/admin-guides/infrastructure-as-code/terraform-provider/spacelift/',
@@ -146,7 +147,7 @@ export const integrations: BotIntegration[] = [
     tags: ['bot', 'resourceaccess'],
   },
   {
-    title: 'Google Cloud',
+    title: uiLabel('Google Cloud'),
     description:
       'Use Machine & Workload Identity (MWI) to eliminate long-lived credentials on GCE VMs.',
     link: 'https://goteleport.com/docs/enroll-resources/machine-id/deployment/gcp/',
@@ -179,7 +180,7 @@ export const integrations: BotIntegration[] = [
     tags: ['bot', 'resourceaccess'],
   },
   {
-    title: 'Argo CD',
+    title: uiLabel('Argo CD'),
     description:
       'Use Machine & Workload Identity (MWI) to enable Argo CD to connect to external Kubernetes clusters.',
     link: 'https://goteleport.com/docs/machine-workload-identity/machine-id/access-guides/argocd/',
@@ -190,7 +191,7 @@ export const integrations: BotIntegration[] = [
     tags: ['bot', 'cicd'],
   },
   {
-    title: 'Generic Linux',
+    title: uiLabel('Generic Linux'),
     description:
       'Use Machine & Workload Identity (MWI) to eliminate long-lived credentials on Linux servers.',
     link: 'https://goteleport.com/docs/machine-workload-identity/deployment/linux/',
@@ -266,8 +267,9 @@ function GuidedTile({
   const Badge = hasCreateBotPermission ? undefined : (
     <ToolTipNoPermBadge>
       <div>
-        You don’t have sufficient permissions to create bots. Reach out to your
-        Teleport administrator to request additional permissions.
+        {uiLabel(
+          'You don’t have sufficient permissions to create bots. Reach out to your Teleport administrator to request additional permissions.'
+        )}
       </div>
     </ToolTipNoPermBadge>
   );

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { memo, useCallback, useEffect, useRef } from 'react';
 import styled from 'styled-components';
 
@@ -64,7 +65,7 @@ export default function ProgressBar(props: ProgressBarProps) {
     >
       <Flex gap={3}>
         {props.onToggleSidebar && (
-          <HoverTooltip tipContent="Toggle Sidebar">
+          <HoverTooltip tipContent={uiLabel('Toggle Sidebar')}>
             <ActionButton onClick={props.onToggleSidebar}>
               <Layout />
             </ActionButton>
@@ -95,7 +96,7 @@ export default function ProgressBar(props: ProgressBarProps) {
       </SliderContainer>
       <Restart onRestart={props.onRestart} />
       {onToggleTimeline && (
-        <HoverTooltip tipContent="Toggle Timeline">
+        <HoverTooltip tipContent={uiLabel('Toggle Timeline')}>
           <ActionButton
             style={{
               marginLeft: '16px',

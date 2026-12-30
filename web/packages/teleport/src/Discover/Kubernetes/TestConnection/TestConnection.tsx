@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import { Box, H3, Subtitle3 } from 'design';
@@ -106,39 +107,44 @@ export function TestConnection({
               challengeScope={MfaChallengeScope.USER_SESSION}
             />
           )}
-          <Header>Test Connection</Header>
+          <Header>{uiLabel('Test Connection')}</Header>
           <HeaderSubtitle>
-            Optionally verify that you can successfully connect to the
-            Kubernetes cluster you just added.
+            {uiLabel(
+              'Optionally verify that you can successfully connect to the Kubernetes cluster you just added.'
+            )}
           </HeaderSubtitle>
           <StyledBox mb={5}>
             <header>
-              <H3>Step 1</H3>
-              <Subtitle3 mb={3}>Define the namespace to test.</Subtitle3>
+              <H3>{uiLabel('Step 1')}</H3>
+              <Subtitle3 mb={3}>
+                {uiLabel('Define the namespace to test.')}
+              </Subtitle3>
             </header>
             <Box width="500px">
               <FieldInput
-                label="Namespace"
+                label={uiLabel('Namespace')}
                 rule={requiredField('Namespace is required')}
                 autoFocus
                 value={namespace}
-                placeholder="Enter namespace"
+                placeholder={uiLabel('Enter namespace')}
                 onChange={e => setNamespace(e.target.value)}
               />
             </Box>
           </StyledBox>
           <StyledBox mb={5}>
             <header>
-              <H3>Step 2</H3>
-              <Subtitle3 mb={3}>Select groups and a user to test.</Subtitle3>
+              <H3>{uiLabel('Step 2')}</H3>
+              <Subtitle3 mb={3}>
+                {uiLabel('Select groups and a user to test.')}
+              </Subtitle3>
             </header>
             <Box width="500px">
               <FieldSelect
-                label="Kubernetes Groups"
+                label={uiLabel('Kubernetes Groups')}
                 placeholder={
                   groupOpts.length === 0
-                    ? 'No groups defined'
-                    : 'Click to select groups'
+                    ? uiLabel('No groups defined')
+                    : uiLabel('Click to select groups')
                 }
                 isSearchable
                 isMulti
@@ -153,15 +159,15 @@ export function TestConnection({
             </Box>
             <Box width="500px">
               <FieldSelect
-                label={'Kubernetes User'}
+                label={uiLabel('Kubernetes User')}
                 helperText={
                   userOpts.length === 0
-                    ? 'Defaulted to your teleport username'
+                    ? uiLabel('Defaulted to your teleport username')
                     : ''
                 }
                 isSearchable
                 isClearable={true}
-                placeholder="Select a user"
+                placeholder={uiLabel('Select a user')}
                 value={selectedUser}
                 onChange={(o: Option) => setSelectedUser(o)}
                 options={userOpts}
@@ -180,9 +186,9 @@ export function TestConnection({
             stepDescription="Verify that the Kubernetes cluster is accessible"
           />
           <StyledBox>
-            <H3 mb={3}>To Access your Kubernetes cluster</H3>
+            <H3 mb={3}>{uiLabel('To Access your Kubernetes cluster')}</H3>
             <Box mb={2}>
-              Log into your Teleport cluster
+              {uiLabel('Log into your Teleport cluster')}{' '}
               <TextSelectCopy
                 mt="1"
                 text={generateTshLoginCommand({
@@ -193,11 +199,11 @@ export function TestConnection({
               />
             </Box>
             <Box mb={2}>
-              Log into your Kubernetes cluster
+              {uiLabel('Log into your Kubernetes cluster')}{' '}
               <TextSelectCopy mt="1" text={`tsh kube login ${kube.name}`} />
             </Box>
             <Box>
-              Use kubectl
+              {uiLabel('Use kubectl')}{' '}
               <TextSelectCopy mt="1" text="kubectl get pods" />
             </Box>
           </StyledBox>

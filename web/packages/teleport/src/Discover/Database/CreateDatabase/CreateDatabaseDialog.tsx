@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import type { JSX } from 'react';
 
 import {
@@ -86,15 +87,15 @@ export function CreateDatabaseDialog({
           </Flex>
           <Flex gap={3} width="100%">
             <ButtonPrimary onClick={retry} style={{ flex: 1 }}>
-              Retry
+              {uiLabel('Retry')}
             </ButtonPrimary>
             {canOverwriteDb && (
               <ButtonWarning onClick={onOverwrite} style={{ flex: 1 }}>
-                Overwrite
+                {uiLabel('Overwrite')}
               </ButtonWarning>
             )}
             <ButtonSecondary onClick={close} style={{ flex: 1 }}>
-              Close
+              {uiLabel('Close')}
             </ButtonSecondary>
           </Flex>
         </>
@@ -118,7 +119,7 @@ export function CreateDatabaseDialog({
           />
         </TextIcon>
         <ButtonPrimary width="100%" disabled>
-          Next
+          {uiLabel('Next')}
         </ButtonPrimary>
       </>
     );
@@ -134,7 +135,7 @@ export function CreateDatabaseDialog({
         mb={0}
         textAlign="center"
       >
-        <H2 mb={4}>Database Register</H2>
+        <H2 mb={4}>{uiLabel('Database Register')}</H2>
         {content}
       </DialogContent>
     </Dialog>
@@ -145,10 +146,12 @@ const SuccessContent = ({ dbName, onClick }) => (
   <>
     <Text mb={5}>
       <Icons.Check size="small" ml={1} mr={2} color="success.main" />
-      Database &quot;{dbName}&quot; successfully registered
+      {uiLabel('Database "')}
+      {dbName}
+      {uiLabel('" successfully registered')}
     </Text>
     <ButtonPrimary width="100%" onClick={onClick}>
-      Next
+      {uiLabel('Next')}
     </ButtonPrimary>
   </>
 );

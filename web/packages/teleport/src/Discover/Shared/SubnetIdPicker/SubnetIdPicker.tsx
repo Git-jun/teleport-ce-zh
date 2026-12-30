@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React from 'react';
 
 import { ButtonIcon, Flex, Link } from 'design';
@@ -58,7 +59,7 @@ export function SubnetIdPicker({
       columns={[
         {
           altKey: 'checkbox-select',
-          headerText: 'Select',
+          headerText: uiLabel('Select'),
           render: item => {
             const isChecked = selectedSubnets.includes(item.id);
             return (
@@ -73,7 +74,7 @@ export function SubnetIdPicker({
         },
         {
           key: 'name',
-          headerText: 'Name',
+          headerText: uiLabel('Name'),
         },
         {
           key: 'id',
@@ -81,7 +82,7 @@ export function SubnetIdPicker({
         },
         {
           key: 'availabilityZone',
-          headerText: 'Availability Zone',
+          headerText: uiLabel('Availability Zone'),
         },
         {
           altKey: 'link-out',
@@ -100,7 +101,7 @@ export function SubnetIdPicker({
           },
         },
       ]}
-      emptyText="No Subnets Found"
+      emptyText={uiLabel('No Subnets Found')}
       pagination={{ pageSize: 5 }}
       fetching={{ onFetchMore: fetchNextPage, fetchStatus }}
       isSearchable

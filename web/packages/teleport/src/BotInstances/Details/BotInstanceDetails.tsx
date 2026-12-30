@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Alert } from 'design/Alert/Alert';
@@ -68,8 +69,8 @@ export function BotInstanceDetails(props: {
         <TitleText>
           {botName}/{instanceId}
         </TitleText>
-        <HoverTooltip placement="top" tipContent={'Close'}>
-          <ButtonIcon onClick={() => onClose()} aria-label="close">
+        <HoverTooltip placement="top" tipContent={uiLabel('Close')}>
+          <ButtonIcon onClick={() => onClose()} aria-label={uiLabel('close')}>
             <Cross size="medium" />
           </ButtonIcon>
         </HoverTooltip>
@@ -90,8 +91,10 @@ export function BotInstanceDetails(props: {
 
         {!hasReadPermission ? (
           <Alert kind="info" m={3}>
-            You do not have permission to read Bot instances. Missing role
-            permissions: <code>bot_instance.read</code>
+            {uiLabel(
+              'You do not have permission to read Bot instances. Missing role permissions:'
+            )}{' '}
+            <code>bot_instance.read</code>
           </Alert>
         ) : undefined}
 
@@ -180,11 +183,11 @@ const TabContentContainer = styled(Flex)`
 const tabs = [
   {
     id: 'info',
-    label: 'Overview',
+    label: uiLabel('Overview'),
   },
   {
     id: 'health',
-    label: 'Services',
+    label: uiLabel('Services'),
   },
   { id: 'yaml', label: 'YAML' },
 ] as const;

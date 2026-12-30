@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useState } from 'react';
 
 import { Box, ButtonSecondary, Flex, LabelInput } from 'design';
@@ -47,14 +48,14 @@ export function AwsRegionSelector({
     <Box>
       <Flex alignItems="center" gap={3} mt={2} mb={3}>
         <Box width="320px" mb={4}>
-          <LabelInput htmlFor={'select'}>AWS Region</LabelInput>
+          <LabelInput htmlFor={'select'}>{uiLabel('AWS Region')}</LabelInput>
           <Select
             inputId="select"
             isSearchable
             value={selectedRegion}
             onChange={handleRegionSelect}
             options={options}
-            placeholder="Select a region"
+            placeholder={uiLabel('Select a region')}
             autoFocus
             isDisabled={disableSelector}
           />
@@ -63,7 +64,7 @@ export function AwsRegionSelector({
           <ButtonSecondary
             onClick={onRefresh}
             mt={1}
-            title="Refresh"
+            title={uiLabel('Refresh')}
             height="40px"
             width="40px"
             p={0}

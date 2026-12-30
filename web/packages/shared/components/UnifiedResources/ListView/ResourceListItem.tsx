@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { UiText } from 'shared/libs/webLocale';
 import { useEffect, useState } from 'react';
 import styled, { css } from 'styled-components';
@@ -123,7 +124,9 @@ export function ResourceListItem({
       >
         {/* checkbox */}
         {visibleInputFields.checkbox && (
-          <HoverTooltip tipContent={selected ? 'Deselect' : 'Select'}>
+          <HoverTooltip
+            tipContent={selected ? uiLabel('Deselect') : uiLabel('Select')}
+          >
             <CheckboxInput
               checked={selected}
               onChange={selectResource}
@@ -279,7 +282,11 @@ export function ResourceListItem({
 
         {/* show labels button */}
         {showLabelsButton && (
-          <HoverTooltip tipContent={showLabels ? 'Hide labels' : 'Show labels'}>
+          <HoverTooltip
+            tipContent={
+              showLabels ? uiLabel('Hide labels') : uiLabel('Show labels')
+            }
+          >
             <HoverIconButton
               size={1}
               onClick={() => setShowLabels(prevState => !prevState)}
@@ -295,7 +302,7 @@ export function ResourceListItem({
 
         {/* warning icon if status is unhealthy */}
         {shouldDisplayStatusWarning && (
-          <HoverTooltip tipContent={'Show Connection Issue'}>
+          <HoverTooltip tipContent={uiLabel('Show Connection Issue')}>
             <HoverIconButton
               size={1}
               onClick={onShowStatusInfo}

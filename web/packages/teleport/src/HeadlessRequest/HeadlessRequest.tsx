@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 
@@ -99,16 +100,16 @@ export function HeadlessRequest() {
 
   if (state.status == 'success') {
     return (
-      <CardAccept title="Command has been approved">
-        You can now return to your terminal.
+      <CardAccept title={uiLabel('Command has been approved')}>
+        {uiLabel('You can now return to your terminal.')}
       </CardAccept>
     );
   }
 
   if (state.status == 'rejected') {
     return (
-      <CardDenied title="Request has been rejected">
-        The request has been rejected.
+      <CardDenied title={uiLabel('Request has been rejected')}>
+        {uiLabel('The request has been rejected.')}
       </CardDenied>
     );
   }

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
@@ -77,21 +78,21 @@ export function UserDetails({
   return (
     <Box>
       <UserDetailsSection>
-        <InfoTitle>User details</InfoTitle>
+        <InfoTitle>{uiLabel('User details')}</InfoTitle>
         <InfoParagraph>
           <UserDetailsGrid>
             <UserDetailField>
-              <Text fontWeight="medium">Username</Text>
+              <Text fontWeight="medium">{uiLabel('Username')}</Text>
               <Text color="text.muted">{user.name}</Text>
             </UserDetailField>
             <UserDetailField>
-              <Text fontWeight="medium">Auth Type</Text>
+              <Text fontWeight="medium">{uiLabel('Auth Type')}</Text>
               <Text color="text.muted" style={{ textTransform: 'capitalize' }}>
                 {renderAuthType(user).text}
               </Text>
             </UserDetailField>
             <UserDetailField>
-              <Text fontWeight="medium">Status</Text>
+              <Text fontWeight="medium">{uiLabel('Status')}</Text>
               <Flex flexDirection="column" alignItems="flex-start" gap={1}>
                 <Flex alignItems="center" gap={2}>
                   <Box
@@ -108,10 +109,10 @@ export function UserDetails({
                   />
                   <Text color="text.muted">
                     {isLoadingLocks
-                      ? 'Unknown'
+                      ? uiLabel('Unknown')
                       : isLocked
-                        ? 'Locked'
-                        : 'Active'}
+                        ? uiLabel('Locked')
+                        : uiLabel('Active')}
                   </Text>
                 </Flex>
                 {isLocked && (
@@ -122,7 +123,7 @@ export function UserDetails({
                     intent="neutral"
                     gap={1}
                   >
-                    <Text color="text.muted">View Locks</Text>
+                    <Text color="text.muted">{uiLabel('View Locks')}</Text>
                     <Icons.ArrowRight color="text.muted" size="small" />
                   </Button>
                 )}
@@ -174,9 +175,11 @@ const UserDetailsActions = ({
         },
       }}
     >
-      {onEdit && <MenuItem onClick={onEdit}>Edit</MenuItem>}
-      {onReset && <MenuItem onClick={onReset}>Reset Authentication</MenuItem>}
-      {onDelete && <MenuItem onClick={onDelete}>Delete</MenuItem>}
+      {onEdit && <MenuItem onClick={onEdit}>{uiLabel('Edit')}</MenuItem>}
+      {onReset && (
+        <MenuItem onClick={onReset}>{uiLabel('Reset Authentication')}</MenuItem>
+      )}
+      {onDelete && <MenuItem onClick={onDelete}>{uiLabel('Delete')}</MenuItem>}
     </MenuIcon>
   );
 };
@@ -227,7 +230,7 @@ export function UserDetailsTitle({
               style={{ textTransform: 'capitalize' }}
             >
               {authType}
-              {user.isBot ? ' (Bot)' : ''}
+              {user.isBot ? uiLabel('(Bot)') : ''}
             </Text>
           </Flex>
         </Box>

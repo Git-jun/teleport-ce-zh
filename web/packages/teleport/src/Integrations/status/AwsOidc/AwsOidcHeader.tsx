@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Link as InternalLink } from 'react-router-dom';
 
 import { ButtonText, Flex, Text } from 'design';
@@ -52,7 +53,10 @@ export function AwsOidcHeader({
       gap={1}
       data-testid="aws-oidc-header"
     >
-      <HoverTooltip placement="bottom" tipContent="Back to Integrations">
+      <HoverTooltip
+        placement="bottom"
+        tipContent={uiLabel('Back to Integrations')}
+      >
         <ButtonText
           size="small"
           as={InternalLink}
@@ -97,7 +101,7 @@ export function AwsOidcHeader({
         <>
           {divider}
           <Text typography="body3" color="text.slightlyMuted" ml={2}>
-            Pending Tasks
+            {uiLabel('Pending Tasks')}
           </Text>
         </>
       )}

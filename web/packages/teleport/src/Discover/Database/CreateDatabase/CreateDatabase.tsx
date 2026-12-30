@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect, useState } from 'react';
 
 import { Box, Flex, Mark, Text } from 'design';
@@ -104,16 +105,20 @@ export function CreateDatabaseView({
     <Validation>
       {({ validator }) => (
         <>
-          <Header>Register a Database</Header>
+          <Header>{uiLabel('Register a Database')}</Header>
           <HeaderSubtitle>
-            Create a new database resource for the database server.
+            {uiLabel('Create a new database resource for the database server.')}
           </HeaderSubtitle>
           {!canCreateDatabase && (
             <Box>
-              <P>You don't have permission to register a database.</P>
               <P>
-                Please ask your Teleport administrator to update your role and
-                add the <Mark>db</Mark> rule:
+                {uiLabel("You don't have permission to register a database.")}
+              </P>
+              <P>
+                {uiLabel(
+                  'Please ask your Teleport administrator to update your role and add the'
+                )}{' '}
+                <Mark>db</Mark> {uiLabel('rule:')}
               </P>
               <Flex minHeight="195px" mt={3}>
                 <TextEditor
@@ -129,11 +134,11 @@ export function CreateDatabaseView({
               {!finishedFirstStep && (
                 <Box width="500px">
                   <FieldInput
-                    label="Database Name"
+                    label={uiLabel('Database Name')}
                     rule={requiredField('database name is required')}
                     autoFocus
                     value={dbName}
-                    placeholder="Enter database name"
+                    placeholder={uiLabel('Enter database name')}
                     onChange={e => setDbName(e.target.value)}
                     toolTipContent="An identifier name for this new database for Teleport."
                   />
@@ -144,7 +149,7 @@ export function CreateDatabaseView({
                   <Flex width="500px">
                     <FieldInput
                       autoFocus
-                      label="Database Connection Endpoint"
+                      label={uiLabel('Database Connection Endpoint')}
                       rule={requiredField('connection endpoint is required')}
                       value={dbUri}
                       placeholder="db.example.com"
@@ -154,7 +159,7 @@ export function CreateDatabaseView({
                       toolTipContent="Database location and connection information."
                     />
                     <FieldInput
-                      label="Endpoint Port"
+                      label={uiLabel('Endpoint Port')}
                       rule={requirePort}
                       value={dbPort}
                       placeholder="5432"
@@ -164,7 +169,7 @@ export function CreateDatabaseView({
                   </Flex>
                   <Box mt={3}>
                     <Flex alignItems="center" gap={1} mb={2}>
-                      <Text bold>Labels (optional)</Text>
+                      <Text bold>{uiLabel('Labels (optional)')}</Text>
                       <ResourceLabelTooltip
                         toolTipPosition="top"
                         resourceKind="db"

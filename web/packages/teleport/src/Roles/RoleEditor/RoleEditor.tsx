@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useCallback, useEffect, useId, useState } from 'react';
 import styled from 'styled-components';
 
@@ -336,9 +337,9 @@ export const RoleEditor = ({
                   editor without keeping this state in the editor model. */}
               <ShowHide hidden={selectedEditorTab !== EditorTab.Yaml}>
                 <Info dismissible mx={3} mb={3} alignItems="flex-start">
-                  Not all YAML edits can be represented in the standard editor.
-                  You may have to revert changes in the YAML if you return to
-                  using the standard editor.
+                  {uiLabel(
+                    'Not all YAML edits can be represented in the standard editor. You may have to revert changes in the YAML if you return to using the standard editor.'
+                  )}
                 </Info>
               </ShowHide>
               {selectedEditorTab === EditorTab.Yaml && (
@@ -362,17 +363,20 @@ export const RoleEditor = ({
 
       <Dialog open={confirmingExit} onClose={closeExitConfirmation}>
         <DialogHeader mb={4}>
-          <DialogTitle>Are you sure you want to close the editor?</DialogTitle>
+          <DialogTitle>
+            {uiLabel('Are you sure you want to close the editor?')}
+          </DialogTitle>
         </DialogHeader>
         <DialogContent mb={3}>
           <P2>
-            The role you are editing contains unsaved changes. If you close the
-            editor, these changes will be lost.
+            {uiLabel(
+              'The role you are editing contains unsaved changes. If you close the editor, these changes will be lost.'
+            )}
           </P2>
         </DialogContent>
         <Flex gap={3}>
           <ButtonWarning block size="large" onClick={handleExit}>
-            Discard Changes and Close
+            {uiLabel('Discard Changes and Close')}
           </ButtonWarning>
           <ButtonSecondary
             block
@@ -380,7 +384,7 @@ export const RoleEditor = ({
             autoFocus
             onClick={closeExitConfirmation}
           >
-            Keep Editing
+            {uiLabel('Keep Editing')}
           </ButtonSecondary>
         </Flex>
       </Dialog>
@@ -401,8 +405,9 @@ const yamlModelToRole = ({ content }: YamlEditorModel) =>
 /** A custom  fallback component for {@link CatchError}. */
 const StandardEditorRenderingError = ({ error }: { error: Error }) => (
   <Alert mx={3} details={error.message}>
-    Unable to render the standard editor. Please switch to the YAML editor
-    above.
+    {uiLabel(
+      'Unable to render the standard editor. Please switch to the YAML editor above.'
+    )}
   </Alert>
 );
 

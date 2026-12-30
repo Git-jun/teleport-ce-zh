@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { UiText } from 'shared/libs/webLocale';
 import { Flex, H2, Link, Text, Toggle } from 'design';
 import { P } from 'design/Text/Text';
@@ -55,8 +56,9 @@ function PredicateDocumentation() {
   return (
     <>
       <P id="predicate-documentation">
-        Advanced search allows you to perform more sophisticated searches using
-        the predicate language. The language supports the basic operators:{' '}
+        {uiLabel(
+          'Advanced search allows you to perform more sophisticated searches using the predicate language. The language supports the basic operators:'
+        )}{' '}
         <Text as="span" bold>
           <code>==</code>{' '}
         </Text>
@@ -68,14 +70,14 @@ function PredicateDocumentation() {
         <Text as="span" bold>
           <code>&&</code>
         </Text>
-        , and{' '}
+        {uiLabel(', and')}{' '}
         <Text as="span" bold>
           <code>||</code>
         </Text>
       </P>
-      <H2 my={2}>Usage Examples</H2>
+      <H2 my={2}>{uiLabel('Usage Examples')}</H2>
       <P>
-        Label Matching:{' '}
+        {uiLabel('Label Matching:')}{' '}
         <Text ml={1} as="span" bold>
           <code>
             labels["key"] == "value" && labels["key2"] != "value2"
@@ -83,23 +85,23 @@ function PredicateDocumentation() {
         </Text>{' '}
       </P>
       <P>
-        Fuzzy Searching:{' '}
+        {uiLabel('Fuzzy Searching:')}{' '}
         <Text ml={1} as="span" bold>
           <code>search("foo", "bar", "some phrase")</code>
         </Text>
       </P>
       <P>
-        Combination:{' '}
+        {uiLabel('Combination:')}{' '}
         <Text ml={1} as="span" bold>
           <code>labels["key1"] == "value1" && search("foo")</code>
         </Text>
       </P>
       <P>
-        Check out our{' '}
+        {uiLabel('Check out our')}{' '}
         <Link href={GUIDE_URL} target="_blank">
-          predicate language guide
+          {uiLabel('predicate language guide')}
         </Link>{' '}
-        for a more in-depth explanation of the language.
+        {uiLabel('for a more in-depth explanation of the language.')}
       </P>
     </>
   );

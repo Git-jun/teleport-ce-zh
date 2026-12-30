@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { ButtonSecondary, H2, Text } from 'design';
@@ -42,18 +43,20 @@ export function SecurityGroupRulesDialog({
         textAlign="center"
       >
         <H2 mb={4}>
-          {ruleType === 'inbound' ? 'Inbound' : 'Outbound'} Rules for [{name}]
+          {ruleType === 'inbound' ? uiLabel('Inbound') : uiLabel('Outbound')}{' '}
+          {uiLabel('Rules for [')}
+          {name}]
         </H2>
         <StyledTable
           data={rules}
           columns={[
             {
               key: 'ipProtocol',
-              headerText: 'Type',
+              headerText: uiLabel('Type'),
             },
             {
               altKey: 'portRange',
-              headerText: 'Port Range',
+              headerText: uiLabel('Port Range'),
               render: ({ ipProtocol, fromPort, toPort }) => {
                 return (
                   <Cell>{getPortRange(ipProtocol, fromPort, toPort)}</Cell>
@@ -62,7 +65,7 @@ export function SecurityGroupRulesDialog({
             },
             {
               altKey: 'source',
-              headerText: 'Source',
+              headerText: uiLabel('Source'),
               render: ({ source }) => {
                 if (source) {
                   return (
@@ -76,7 +79,7 @@ export function SecurityGroupRulesDialog({
             },
             {
               altKey: 'description',
-              headerText: 'Description',
+              headerText: uiLabel('Description'),
               render: ({ description }) => {
                 if (description) {
                   return (
@@ -89,7 +92,7 @@ export function SecurityGroupRulesDialog({
               },
             },
           ]}
-          emptyText="No Rules Found"
+          emptyText={uiLabel('No Rules Found')}
         />
       </DialogContent>
       <DialogFooter
@@ -99,7 +102,7 @@ export function SecurityGroupRulesDialog({
         `}
       >
         <ButtonSecondary mt={3} onClick={onClose}>
-          Close
+          {uiLabel('Close')}
         </ButtonSecondary>
       </DialogFooter>
     </Dialog>

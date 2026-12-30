@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import { ReactNode, useEffect, useMemo, useState } from 'react';
 import styled from 'styled-components';
@@ -95,21 +96,23 @@ export function KubernetesLabelsSelect(
 
   return (
     <Box {...styles}>
-      <LabelInput mb={0} aria-label="Teleport Labels">
-        <LabelContent>Teleport Labels</LabelContent>
+      <LabelInput mb={0} aria-label={uiLabel('Teleport Labels')}>
+        <LabelContent>{uiLabel('Teleport Labels')}</LabelContent>
 
         <LabelsContainer aria-describedby={'labels-select-helper-text'} mt={1}>
           {selected.map(l => (
             <Label key={l.name} label={formatLabel(l)} style="secondary" />
           ))}
 
-          {selected.length === 0 && <EmptyText>No labels selected.</EmptyText>}
+          {selected.length === 0 && (
+            <EmptyText>{uiLabel('No labels selected.')}</EmptyText>
+          )}
 
           <ButtonIcon
             onClick={() => {
               setShowPicker(true);
             }}
-            aria-label="edit"
+            aria-label={uiLabel('edit')}
           >
             <Pencil size="medium" />
           </ButtonIcon>
@@ -282,20 +285,23 @@ function Picker(props: {
     <Dialog open onClose={onCancel}>
       <DialogHeader>
         <Box width={'100%'}>
-          <DialogTitle>Teleport Labels</DialogTitle>
-          <Text>Select one or more labels to configure access.</Text>
+          <DialogTitle>{uiLabel('Teleport Labels')}</DialogTitle>
+          <Text>
+            {uiLabel('Select one or more labels to configure access.')}
+          </Text>
 
           {!hasListPermission ? (
             <Alert mt={3} mb={0} kind="info">
-              You do not have permission to view resources. Missing role
-              permissions: <code>kube_server.read</code>,{' '}
-              <code>kube_server.list</code>
+              {uiLabel(
+                'You do not have permission to view resources. Missing role permissions:'
+              )}{' '}
+              <code>kube_server.read</code>, <code>kube_server.list</code>
             </Alert>
           ) : undefined}
 
           {error ? (
             <Alert mt={3} mb={0} kind="danger" details={error.message}>
-              Failed to fetch resources
+              {uiLabel('Failed to fetch resources')}
             </Alert>
           ) : undefined}
         </Box>
@@ -309,7 +315,7 @@ function Picker(props: {
       >
         <PickerContainer>
           <ColumnContainer>
-            <ColumnHeading>Enrolled clusters</ColumnHeading>
+            <ColumnHeading>{uiLabel('Enrolled clusters')}</ColumnHeading>
 
             {isLoading ? (
               <Box data-testid="loading-resources" textAlign="center" m={10}>
@@ -319,7 +325,7 @@ function Picker(props: {
 
             {!isLoading && !kubeClusters?.length && (
               <Box p={3}>
-                <EmptyText>No clusters found</EmptyText>
+                <EmptyText>{uiLabel('No clusters found')}</EmptyText>
               </Box>
             )}
 
@@ -341,14 +347,17 @@ function Picker(props: {
                     onClick={() => fetchNextPage()}
                     disabled={!hasNextPage || isFetchingNextPage}
                   >
-                    Load More
+                    {uiLabel('Load More')}
                   </ButtonSecondary>
                 </LoadMoreContainer>
               )}
             </Flex>
           </ColumnContainer>
           <ColumnContainer>
-            <ColumnHeading>Selected Labels ({selected.length})</ColumnHeading>
+            <ColumnHeading>
+              {uiLabel('Selected Labels (')}
+              {selected.length})
+            </ColumnHeading>
 
             <Flex
               overflow={'auto'}
@@ -384,7 +393,7 @@ function Picker(props: {
                         m={0}
                         size="small"
                         rule={requireValidLabelName}
-                        label="Name"
+                        label={uiLabel('Name')}
                         placeholder="e.g. env"
                         value={manualName}
                         onChange={e => setManualName(e.target.value)}
@@ -394,13 +403,16 @@ function Picker(props: {
                         m={0}
                         size="small"
                         rule={requireValidLabelValue}
-                        label="Value"
+                        label={uiLabel('Value')}
                         placeholder="e.g. prod"
                         value={manualValue}
                         onChange={e => setManualValue(e.target.value)}
                         toolTipContent="e.g. prod, us-*, ^kube-(a|b).+$"
                       />
-                      <ButtonIcon type="submit" aria-label="add label">
+                      <ButtonIcon
+                        type="submit"
+                        aria-label={uiLabel('add label')}
+                      >
                         <Plus size="small" />
                       </ButtonIcon>
                     </ManualInputContainer>
@@ -414,8 +426,12 @@ function Picker(props: {
 
       <DialogFooter>
         <Flex gap={3}>
-          <ButtonPrimary onClick={() => onChange(selected)}>Done</ButtonPrimary>
-          <ButtonSecondary onClick={onCancel}>Cancel</ButtonSecondary>
+          <ButtonPrimary onClick={() => onChange(selected)}>
+            {uiLabel('Done')}
+          </ButtonPrimary>
+          <ButtonSecondary onClick={onCancel}>
+            {uiLabel('Cancel')}
+          </ButtonSecondary>
         </Flex>
       </DialogFooter>
     </Dialog>
@@ -555,7 +571,9 @@ function ClusterItem(props: {
             );
           })}
 
-          {resource.labels.length === 0 && <EmptyText>No labels</EmptyText>}
+          {resource.labels.length === 0 && (
+            <EmptyText>{uiLabel('No labels')}</EmptyText>
+          )}
         </ClusterItemLabelsContainer>
       </ClusterItemInnerContainer>
     </ClusterItemContainer>

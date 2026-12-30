@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { FC, PropsWithChildren, useEffect } from 'react';
 import styled from 'styled-components';
 
@@ -53,13 +54,13 @@ export function FileListItem(props: FileListItemProps) {
               ml={2}
               size="medium"
               color="progressBarColor"
-              title="Transfer completed"
+              title={uiLabel('Transfer completed')}
             />
           )}
         </Flex>
         {transferState.type === 'processing' && (
           <ButtonIcon
-            title="Cancel"
+            title={uiLabel('Cancel')}
             size={0}
             // prevents the icon from changing the height of the line
             mt="-4px"

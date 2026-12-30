@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect, useState } from 'react';
 
 import { Text } from 'design';
@@ -231,7 +232,9 @@ export function AutoEnrollment({
               {tableData.oneOfError}
             </Alert>
           )}
-          <Text mt={3}>List of databases that will be auto enrolled:</Text>
+          <Text mt={3}>
+            {uiLabel('List of databases that will be auto enrolled:')}
+          </Text>
           <DatabaseList
             wantAutoDiscover={true}
             items={tableData?.items || []}

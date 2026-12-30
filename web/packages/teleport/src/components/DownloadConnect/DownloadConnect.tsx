@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ButtonSecondary } from 'design/Button';
 import { Platform } from 'design/platform';
 import { MenuButton, MenuItem } from 'shared/components/MenuAction';
@@ -29,13 +30,13 @@ export const DownloadConnect = (props: {
     const downloadLink = props.downloadLinks[0];
     return (
       <ButtonSecondary as="a" href={downloadLink.url}>
-        Download Teleport Connect
+        {uiLabel('Download Teleport Connect')}
       </ButtonSecondary>
     );
   }
 
   return (
-    <MenuButton buttonText="Download Teleport Connect">
+    <MenuButton buttonText={uiLabel('Download Teleport Connect')}>
       {props.downloadLinks.map(link => (
         <MenuItem key={link.url} as="a" href={link.url}>
           {link.text}

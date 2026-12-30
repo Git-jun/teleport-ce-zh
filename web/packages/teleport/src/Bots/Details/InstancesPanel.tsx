@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
@@ -96,10 +97,10 @@ export function InstancesPanel(props: {
   return (
     <Container>
       <TitleContainer>
-        <PanelTitleText>Active Instances</PanelTitleText>
+        <PanelTitleText>{uiLabel('Active Instances')}</PanelTitleText>
         {isSuccess ? (
           <ActionButton onClick={handleToggleSort}>
-            Recent
+            {uiLabel('Recent')}{' '}
             {sortDir === 'DESC' ? (
               <SortDescending size={'medium'} />
             ) : (
@@ -119,14 +120,16 @@ export function InstancesPanel(props: {
 
       {!hasListPermission ? (
         <Alert m={3} kind="info">
-          You do not have permission to view bot instances. Missing role
-          permissions: <code>botInstances.list</code>
+          {uiLabel(
+            'You do not have permission to view bot instances. Missing role permissions:'
+          )}{' '}
+          <code>botInstances.list</code>
         </Alert>
       ) : undefined}
 
       {isError ? (
         <Alert m={3} kind="danger" details={error.message}>
-          Failed to fetch instances
+          {uiLabel('Failed to fetch instances')}
         </Alert>
       ) : undefined}
 
@@ -161,13 +164,13 @@ export function InstancesPanel(props: {
                   onClick={() => fetchNextPage()}
                   disabled={!hasNextPage || isFetchingNextPage}
                 >
-                  Load More
+                  {uiLabel('Load More')}
                 </ButtonSecondary>
               </LoadMoreContainer>
             </ContentContainer>
           ) : (
             <Box p={3}>
-              <EmptyText>No active instances</EmptyText>
+              <EmptyText>{uiLabel('No active instances')}</EmptyText>
             </Box>
           )}
         </>

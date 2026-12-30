@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Box, Link, Text } from 'design';
 
 import { TextSelectCopyMulti } from 'teleport/components/TextSelectCopy';
@@ -31,17 +32,16 @@ export function ShowConfigurationScript({
     <>
       {description || (
         <Text>
-          Open{' '}
+          {uiLabel('Open')}{' '}
           <Link
             href="https://console.aws.amazon.com/cloudshell/home"
             target="_blank"
           >
-            AWS CloudShell
+            {uiLabel('AWS CloudShell')}
           </Link>{' '}
-          and copy and paste the command provided below. Upon executing in the
-          AWS Shell, the command will download and execute Teleport binary that
-          configures Teleport as an OIDC identity provider for AWS and creates
-          an IAM role required for the integration.
+          {uiLabel(
+            'and copy and paste the command provided below. Upon executing in the AWS Shell, the command will download and execute Teleport binary that configures Teleport as an OIDC identity provider for AWS and creates an IAM role required for the integration.'
+          )}
         </Text>
       )}
       <Box mb={2} mt={3}>

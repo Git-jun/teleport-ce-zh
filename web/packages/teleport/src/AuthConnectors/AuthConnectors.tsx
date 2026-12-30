@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useHistory } from 'react-router';
 
@@ -140,7 +141,7 @@ export function AuthConnectors() {
   return (
     <FeatureBox>
       <ResponsiveFeatureHeader>
-        <FeatureHeaderTitle>Auth Connectors</FeatureHeaderTitle>
+        <FeatureHeaderTitle>{uiLabel('Auth Connectors')}</FeatureHeaderTitle>
         <InfoGuideButton config={{ guide: <InfoGuide isGitHub={true} /> }}>
           <ResponsiveAddButton
             fill="border"
@@ -148,7 +149,7 @@ export function AuthConnectors() {
               history.push(cfg.getCreateAuthConnectorRoute('github'))
             }
           >
-            New GitHub Connector
+            {uiLabel('New GitHub Connector')}
           </ResponsiveAddButton>
         </InfoGuideButton>
       </ResponsiveFeatureHeader>
@@ -164,10 +165,10 @@ export function AuthConnectors() {
         <Flex alignItems="start">
           <Flex flexDirection="column" width="100%" gap={5}>
             <Box>
-              <H2 mb={4}>Your Connectors</H2>
+              <H2 mb={4}>{uiLabel('Your Connectors')}</H2>
               {setDefaultAttempt.status === 'error' && (
                 <Alert>
-                  Failed to set connector as default:{' '}
+                  {uiLabel('Failed to set connector as default:')}{' '}
                   {setDefaultAttempt.statusText}
                 </Alert>
               )}
@@ -208,19 +209,19 @@ export function AuthConnectors() {
 export const InfoGuide = ({ isGitHub = false }) => (
   <Box>
     <InfoParagraph>
-      Auth connectors allow Teleport to authenticate users via an external
-      identity source such as Okta, Microsoft Entra ID, GitHub, etc. This
-      authentication method is commonly known as single sign-on (SSO).
+      {uiLabel(
+        'Auth connectors allow Teleport to authenticate users via an external identity source such as Okta, Microsoft Entra ID, GitHub, etc. This authentication method is commonly known as single sign-on (SSO).'
+      )}
     </InfoParagraph>
     <ReferenceLinks
       links={[
         isGitHub
           ? {
-              title: 'Configure GitHub connector',
+              title: uiLabel('Configure GitHub connector'),
               href: 'https://goteleport.com/docs/admin-guides/access-controls/sso/github-sso/',
             }
           : {
-              title: 'Samples of different connectors',
+              title: uiLabel('Samples of different connectors'),
               href: 'https://goteleport.com/docs/admin-guides/access-controls/sso/',
             },
       ]}

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useEffect, useRef, useState } from 'react';
 import styled, { useTheme } from 'styled-components';
 
@@ -138,7 +139,7 @@ export function ToastNotification(props: ToastNotificationProps) {
         style={{
           visibility: isHovered ? 'visible' : 'hidden',
         }}
-        title="Close Notification"
+        title={uiLabel('Close Notification')}
         onClick={e => {
           e.stopPropagation();
           onRemove();
@@ -164,15 +165,19 @@ const NotificationIcon = ({
   }
   switch (severity) {
     case 'success':
-      return <Icon.Checks aria-label="Success" {...commonProps} />;
+      return <Icon.Checks aria-label={uiLabel('Success')} {...commonProps} />;
     case 'error':
-      return <Icon.WarningCircle aria-label="Danger" {...commonProps} />;
+      return (
+        <Icon.WarningCircle aria-label={uiLabel('Danger')} {...commonProps} />
+      );
     case 'info':
-      return <Icon.Info aria-label="Info" {...commonProps} />;
+      return <Icon.Info aria-label={uiLabel('Info')} {...commonProps} />;
     case 'warn':
-      return <Icon.Warning aria-label="Warning" {...commonProps} />;
+      return <Icon.Warning aria-label={uiLabel('Warning')} {...commonProps} />;
     case 'neutral':
-      return <Icon.Notification aria-label="Note" {...commonProps} />;
+      return (
+        <Icon.Notification aria-label={uiLabel('Note')} {...commonProps} />
+      );
     default:
       severity satisfies never;
   }

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Flex, Text } from 'design';
 import { IconTooltip } from 'design/Tooltip';
 import { AccessRequest } from 'shared/services/accessRequests';
@@ -32,14 +33,14 @@ export function AccessDurationReview({
   return (
     <Flex alignItems="center">
       <Text mr={1}>
-        <b>Access Duration: </b>
+        <b>{uiLabel('Access Duration:')}</b>
         {getFormattedDurationTxt({
           start: assumeStartTime || accessRequest.assumeStartTime || new Date(),
           end: accessRequest.expires,
         })}
       </Text>
       <IconTooltip>
-        How long the access will be granted for after approval.
+        {uiLabel('How long the access will be granted for after approval.')}
       </IconTooltip>
     </Flex>
   );

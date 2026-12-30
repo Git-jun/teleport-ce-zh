@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React from 'react';
 import styled from 'styled-components';
 
@@ -42,7 +43,7 @@ export function CommandBox({
 }: React.PropsWithChildren<CommandBoxProps>) {
   return (
     <Container p={3} borderRadius={3} mb={3}>
-      {header || <Text bold>Command</Text>}
+      {header || <Text bold>{uiLabel('Command')}</Text>}
       <Box mt={3} mb={3}>
         {children}
       </Box>

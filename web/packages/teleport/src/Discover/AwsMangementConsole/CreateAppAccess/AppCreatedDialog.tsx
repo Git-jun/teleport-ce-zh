@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ButtonPrimary, Flex, Text } from 'design';
 import Dialog, { DialogContent } from 'design/DialogConfirmation';
 import * as Icons from 'design/Icon';
@@ -38,11 +39,12 @@ export function AppCreatedDialog({
         <Flex mb={5}>
           <Icons.Check size="small" ml={1} mr={2} color="success.main" />
           <Text>
-            Successfully created an application server named "{appName}".
+            {uiLabel('Successfully created an application server named "')}
+            {appName}".
           </Text>
         </Flex>
         <ButtonPrimary width="100%" onClick={() => toNextStep()}>
-          Next
+          {uiLabel('Next')}
         </ButtonPrimary>
       </DialogContent>
     </Dialog>

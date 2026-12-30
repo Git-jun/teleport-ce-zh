@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import { Button, Flex, Label, Text } from 'design';
@@ -41,7 +42,10 @@ export function UserRoles({ user, onEdit }: UserDetailsSectionProps) {
     <>
       <SectionTitle>
         <Flex justifyContent="space-between">
-          <span>Roles ({roles.length})</span>
+          <span>
+            {uiLabel('Roles (')}
+            {roles.length})
+          </span>
           {onEdit && (
             <Button
               fill="minimal"
@@ -51,14 +55,14 @@ export function UserRoles({ user, onEdit }: UserDetailsSectionProps) {
               gap={1}
             >
               <Icons.Edit size="small" />
-              Edit
+              {uiLabel('Edit')}
             </Button>
           )}
         </Flex>
       </SectionTitle>
       <SectionParagraph>
         {roles.length === 0 ? (
-          <Text color="text.muted">No roles assigned.</Text>
+          <Text color="text.muted">{uiLabel('No roles assigned.')}</Text>
         ) : (
           <>
             <ExpandableContainer isExpanded={isExpanded}>
@@ -76,7 +80,7 @@ export function UserRoles({ user, onEdit }: UserDetailsSectionProps) {
                     kind="secondary"
                     onClick={() => setIsExpanded(!isExpanded)}
                   >
-                    + {roles.length - initialItemCount} more
+                    + {roles.length - initialItemCount} {uiLabel('more')}
                   </ClickableLabel>
                 )}
               </Flex>
@@ -87,7 +91,7 @@ export function UserRoles({ user, onEdit }: UserDetailsSectionProps) {
                   kind="secondary"
                   onClick={() => setIsExpanded(!isExpanded)}
                 >
-                  Show less
+                  {uiLabel('Show less')}
                 </ClickableLabel>
               </Flex>
             )}

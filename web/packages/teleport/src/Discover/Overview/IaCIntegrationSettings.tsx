@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router';
 import { Link as RouterLink } from 'react-router-dom';
@@ -60,13 +61,14 @@ export function IaCIntegrationSettings() {
   );
   const header = (
     <Flex alignItems="center" mb={3}>
-      <HoverTooltip placement="bottom" tipContent="Back to Overview">
+      <HoverTooltip placement="bottom" tipContent={uiLabel('Back to Overview')}>
         <ButtonIcon as={RouterLink} to={overviewPath} mr={2}>
           <ArrowLeft size="medium" />
         </ButtonIcon>
       </HoverTooltip>
       <Text bold fontSize={6} mr={2}>
-        {name}: Edit configuration
+        {name}
+        {uiLabel(': Edit configuration')}
       </Text>
     </Flex>
   );

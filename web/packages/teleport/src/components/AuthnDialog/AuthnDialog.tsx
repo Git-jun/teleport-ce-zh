@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ButtonIcon, ButtonSecondary, Flex, H2, Text } from 'design';
 import { Danger } from 'design/Alert';
 import Dialog, { DialogContent } from 'design/Dialog';
@@ -46,7 +47,7 @@ export default function AuthnDialog({
   return (
     <Dialog dialogCss={() => ({ width: '400px' })} open={true}>
       <Flex justifyContent="space-between" alignItems="center" mb={4}>
-        <H2>Verify Your Identity</H2>
+        <H2>{uiLabel('Verify Your Identity')}</H2>
         <ButtonIcon
           data-testid="close-dialog"
           onClick={() => {
@@ -60,9 +61,9 @@ export default function AuthnDialog({
       <DialogContent mb={5}>
         {onlyTotpAvailable && (
           <Danger data-testid="danger-alert" mt={2} width="100%">
-            {
+            {uiLabel(
               'Authenticator app is not currently supported for this action, please register a passkey or a security key to continue.'
-            }
+            )}
           </Danger>
         )}
         {attempt.status === 'error' && (
@@ -72,8 +73,10 @@ export default function AuthnDialog({
         )}
         <Text color="text.slightlyMuted">
           {options?.length > 1
-            ? 'Select one of the following methods to verify your identity:'
-            : 'Select the method below to verify your identity:'}
+            ? uiLabel(
+                'Select one of the following methods to verify your identity:'
+              )
+            : uiLabel('Select the method below to verify your identity:')}
         </Text>
       </DialogContent>
       {challenge && (
@@ -104,7 +107,7 @@ export default function AuthnDialog({
               block
             >
               <FingerprintSimple />
-              Passkey or MFA Device
+              {uiLabel('Passkey or MFA Device')}
             </ButtonSecondary>
           )}
         </Flex>

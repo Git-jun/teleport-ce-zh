@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useLocation, useParams } from 'react-router';
 
 import {
@@ -63,7 +64,7 @@ export function Rds() {
             resourceKind
           )}?tab=${RdsTab.Rules}`}
         >
-          Enrollment Rules
+          {uiLabel('Enrollment Rules')}
         </TabContainerNavLink>
         <TabContainerNavLink
           data-tab-id={RdsTab.Agents}
@@ -74,7 +75,7 @@ export function Rds() {
             resourceKind
           )}?tab=${RdsTab.Agents}`}
         >
-          Agents
+          {uiLabel('Agents')}
         </TabContainerNavLink>
         <TabBorder ref={borderRef} />
       </TabsContainer>

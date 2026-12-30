@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useCallback, useEffect, useRef, useState, type JSX } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -112,8 +113,9 @@ export function SetupConnect(
     const details = (
       <Flex flexDirection="column" gap={3}>
         <P>
-          There are a couple of possible reasons for why we haven&apos;t been
-          able to detect your computer.
+          {uiLabel(
+            "There are a couple of possible reasons for why we haven't been able to detect your computer."
+          )}
         </P>
 
         <ul
@@ -124,32 +126,35 @@ export function SetupConnect(
         >
           <li>
             <Text>
-              You did not start Connect My Computer in Teleport Connect yet.
+              {uiLabel(
+                'You did not start Connect My Computer in Teleport Connect yet.'
+              )}
             </Text>
           </li>
           <li>
             <Text>
-              The Teleport agent started by Teleport Connect could not join this
-              Teleport cluster. Check if the Connect My Computer tab in Teleport
-              Connect shows any error messages.
+              {uiLabel(
+                'The Teleport agent started by Teleport Connect could not join this Teleport cluster. Check if the Connect My Computer tab in Teleport Connect shows any error messages.'
+              )}
             </Text>
           </li>
           <li>
             <Text>
-              The computer you are trying to add has already joined the Teleport
-              cluster before you entered this page. If that&apos;s the case, you
-              can go back to the{' '}
+              {uiLabel(
+                "The computer you are trying to add has already joined the Teleport cluster before you entered this page. If that's the case, you can go back to the"
+              )}{' '}
               <Link to={cfg.getUnifiedResourcesRoute(clusterId)}>
-                resources page
+                {uiLabel('resources page')}
               </Link>{' '}
-              and connect to it.
+              {uiLabel('and connect to it.')}
             </Text>
           </li>
         </ul>
 
         <P>
-          We&apos;ll continue to look for the computer while you diagnose the
-          issue.
+          {uiLabel(
+            "We'll continue to look for the computer while you diagnose the issue."
+          )}
         </P>
       </Flex>
     );
@@ -160,63 +165,73 @@ export function SetupConnect(
         dismissible={false}
         details={details}
       >
-        We&apos;re still looking for your computer
+        {uiLabel("We're still looking for your computer")}
       </Alert>
     );
   } else if (node) {
     pollingStatus = (
       <Alert kind="success" dismissible={false}>
-        Your computer, <strong>{node.hostname}</strong>, has been detected!
+        {uiLabel('Your computer,')} <strong>{node.hostname}</strong>
+        {uiLabel(', has been detected!')}
       </Alert>
     );
   } else {
     pollingStatus = (
       <Alert kind="neutral" icon={Icons.Restore} dismissible={false}>
-        After your computer is connected to the cluster, we’ll automatically
-        detect it.
+        {uiLabel(
+          'After your computer is connected to the cluster, we’ll automatically detect it.'
+        )}
       </Alert>
     );
   }
 
   return (
     <Flex flexDirection="column" alignItems="flex-start" mb={2} gap={4}>
-      <Header>Set Up Teleport Connect</Header>
+      <Header>{uiLabel('Set Up Teleport Connect')}</Header>
 
       <StyledBox>
         <header>
-          <H3>Step 1</H3>
-          <Subtitle3 mb={3}>Download and Install Teleport Connect</Subtitle3>
+          <H3>{uiLabel('Step 1')}</H3>
+          <Subtitle3 mb={3}>
+            {uiLabel('Download and Install Teleport Connect')}
+          </Subtitle3>
         </header>
 
         <P>
-          Teleport Connect is a native desktop application for browsing and
-          accessing your resources. It can also connect your computer to the
-          cluster as an SSH resource.
+          {uiLabel(
+            'Teleport Connect is a native desktop application for browsing and accessing your resources. It can also connect your computer to the cluster as an SSH resource.'
+          )}
         </P>
         <P mb={3}>
-          Once you’ve downloaded Teleport Connect, run the installer to add it
-          to your computer’s applications.
+          {uiLabel(
+            'Once you’ve downloaded Teleport Connect, run the installer to add it to your computer’s applications.'
+          )}
         </P>
 
         <Flex flexWrap="wrap" alignItems="baseline" gap={2}>
           <DownloadConnect downloadLinks={downloadLinks} />
-          <P>Already have Teleport Connect? Skip to the next step.</P>
+          <P>
+            {uiLabel('Already have Teleport Connect? Skip to the next step.')}
+          </P>
         </Flex>
       </StyledBox>
 
       <StyledBox>
         <header>
-          <H3>Step 2</H3>
-          <Subtitle3 mb={3}>Sign In and Connect My Computer</Subtitle3>
+          <H3>{uiLabel('Step 2')}</H3>
+          <Subtitle3 mb={3}>
+            {uiLabel('Sign In and Connect My Computer')}
+          </Subtitle3>
         </header>
 
         <P mb={3}>
-          The button below will open Teleport Connect. Once you are logged in,
-          Teleport Connect will prompt you to connect your computer.
+          {uiLabel(
+            'The button below will open Teleport Connect. Once you are logged in, Teleport Connect will prompt you to connect your computer.'
+          )}
         </P>
 
         <ButtonSecondary as="a" href={connectMyComputerDeepLink}>
-          Sign In & Connect My Computer
+          {uiLabel('Sign In & Connect My Computer')}
         </ButtonSecondary>
       </StyledBox>
 

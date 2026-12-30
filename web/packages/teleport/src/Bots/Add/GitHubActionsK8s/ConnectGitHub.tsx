@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Box, H2, Link, Text } from 'design';
@@ -85,11 +86,13 @@ export function ConnectGitHub(props: FlowStepProps) {
       <FormContainer>
         <Box>
           <H2 mb={3} mt={3}>
-            Connect to GitHub
+            {uiLabel('Connect to GitHub')}
           </H2>
 
           <Text mb={3}>
-            Provide details for the GitHub repository you would like to connect.
+            {uiLabel(
+              'Provide details for the GitHub repository you would like to connect.'
+            )}
           </Text>
         </Box>
 
@@ -98,7 +101,7 @@ export function ConnectGitHub(props: FlowStepProps) {
             <div>
               <FieldInput
                 rule={requireValidRepository}
-                label="Repository URL"
+                label={uiLabel('Repository URL')}
                 placeholder="https://github.com/gravitational/teleport"
                 value={state.gitHubUrl}
                 onChange={e => {
@@ -121,7 +124,7 @@ export function ConnectGitHub(props: FlowStepProps) {
                     : requiredField('A branch is required')
                 }
                 disabled={state.isBranchDisabled}
-                label="Branch"
+                label={uiLabel('Branch')}
                 placeholder="main"
                 value={state.branch}
                 onChange={e => {
@@ -137,7 +140,7 @@ export function ConnectGitHub(props: FlowStepProps) {
                 }}
               />
               <FieldCheckbox
-                label="Allow any branch"
+                label={uiLabel('Allow any branch')}
                 checked={state.allowAnyBranch}
                 disabled={state.isBranchDisabled}
                 onChange={e =>
@@ -155,7 +158,7 @@ export function ConnectGitHub(props: FlowStepProps) {
                   alignItems="flex-start"
                   details="Specifying a branch is recommended to prevent workflows running from unintended branches (such as PR branches) from accessing your Teleport resources."
                 >
-                  Recommended restriction
+                  {uiLabel('Recommended restriction')}
                 </Info>
               )}
 
@@ -181,11 +184,12 @@ export function ConnectGitHub(props: FlowStepProps) {
                 }}
               >
                 <Text mb={3}>
-                  Use the options below to further restrict which workflows can
-                  access your Teleport resources.
+                  {uiLabel(
+                    'Use the options below to further restrict which workflows can access your Teleport resources.'
+                  )}
                 </Text>
                 <FieldInput
-                  label="Workflow"
+                  label={uiLabel('Workflow')}
                   placeholder="my-workflow"
                   value={state.workflow}
                   onChange={e => {
@@ -202,7 +206,7 @@ export function ConnectGitHub(props: FlowStepProps) {
                 />
 
                 <FieldInput
-                  label="Environment"
+                  label={uiLabel('Environment')}
                   placeholder="production"
                   value={state.environment}
                   onChange={e => {
@@ -221,7 +225,7 @@ export function ConnectGitHub(props: FlowStepProps) {
                 <Flex mb={3} gap={2}>
                   <FieldInput
                     flex={1}
-                    label={'Git Ref'}
+                    label={uiLabel('Git Ref')}
                     placeholder={refPlaceholder}
                     value={state.ref}
                     onChange={e => {
@@ -240,7 +244,7 @@ export function ConnectGitHub(props: FlowStepProps) {
                   />
                   <FieldSelect
                     width={160}
-                    label="Ref Type"
+                    label={uiLabel('Ref Type')}
                     isMulti={false}
                     value={refTypeValue}
                     onChange={o => {
@@ -265,14 +269,14 @@ export function ConnectGitHub(props: FlowStepProps) {
                     alignItems="flex-start"
                     details={
                       <>
-                        GitHub Enterprise Server configuration requires Teleport
-                        Enterprise. Please use a repository hosted at github.com
-                        or{' '}
+                        {uiLabel(
+                          'GitHub Enterprise Server configuration requires Teleport Enterprise. Please use a repository hosted at github.com or'
+                        )}{' '}
                         <Link
                           target="_blank"
                           href="https://goteleport.com/signup/enterprise/"
                         >
-                          contact us
+                          {uiLabel('contact us')}
                         </Link>
                         .
                       </>
@@ -283,7 +287,7 @@ export function ConnectGitHub(props: FlowStepProps) {
                 ) : undefined}
 
                 <FieldInput
-                  label="Enterprise slug"
+                  label={uiLabel('Enterprise slug')}
                   disabled={cfg.edition !== 'ent' || hasGHEHost}
                   placeholder="octo-enterprise"
                   value={state.enterpriseSlug}
@@ -307,7 +311,7 @@ export function ConnectGitHub(props: FlowStepProps) {
                 />
 
                 <FieldInput
-                  label="Enterprise JWKS"
+                  label={uiLabel('Enterprise JWKS')}
                   disabled={cfg.edition !== 'ent' || !hasGHEHost}
                   placeholder='{"keys":[ --snip-- ]}'
                   value={state.enterpriseJwks}
@@ -326,16 +330,20 @@ export function ConnectGitHub(props: FlowStepProps) {
                   helperText={
                     hasGHEHost
                       ? undefined
-                      : 'Used only with GitHub Enterprise Server (GHES).'
+                      : uiLabel(
+                          'Used only with GitHub Enterprise Server (GHES).'
+                        )
                   }
                 />
               </SectionBox>
 
               <Flex gap={2} pt={5}>
                 <ButtonPrimary onClick={() => handleNext(validator)}>
-                  Next
+                  {uiLabel('Next')}
                 </ButtonPrimary>
-                <ButtonSecondary onClick={prevStep}>Back</ButtonSecondary>
+                <ButtonSecondary onClick={prevStep}>
+                  {uiLabel('Back')}
+                </ButtonSecondary>
               </Flex>
             </div>
           )}

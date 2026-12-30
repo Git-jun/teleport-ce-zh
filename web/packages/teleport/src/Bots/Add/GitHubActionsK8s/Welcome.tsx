@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useHistory, useLocation } from 'react-router';
 import styled, { useTheme } from 'styled-components';
 
@@ -80,16 +81,16 @@ export function Welcome(props: FlowStepProps) {
           </H2>
 
           <P2>
-            Use <code>kubectl</code> and other tools from your GitHub Actions
-            workflows.
+            {uiLabel('Use')} <code>kubectl</code>{' '}
+            {uiLabel('and other tools from your GitHub Actions workflows.')}
           </P2>
 
           <Image py={4} width={420} src={welcomeImage[theme.type]} />
 
-          <P2>You’ll need:</P2>
+          <P2>{uiLabel('You’ll need:')}</P2>
           <ul>
-            <li>A GitHub repository</li>
-            <li>An enrolled Kubernetes cluster</li>
+            <li>{uiLabel('A GitHub repository')}</li>
+            <li>{uiLabel('An enrolled Kubernetes cluster')}</li>
           </ul>
 
           <Info
@@ -97,8 +98,9 @@ export function Welcome(props: FlowStepProps) {
             mt={4}
             details={
               <>
-                This guide uses Infrastructure as Code (IaC) to create the
-                resources required to complete the setup. See the{' '}
+                {uiLabel(
+                  'This guide uses Infrastructure as Code (IaC) to create the resources required to complete the setup. See the'
+                )}{' '}
                 <Link
                   target="_blank"
                   href={IAC_LINK}
@@ -109,19 +111,24 @@ export function Welcome(props: FlowStepProps) {
                     );
                   }}
                 >
-                  Infrastructure as Code
+                  {uiLabel('Infrastructure as Code')}
                 </Link>{' '}
-                docs for information about setting up and using IaC with
-                Teleport.
+                {uiLabel(
+                  'docs for information about setting up and using IaC with Teleport.'
+                )}
               </>
             }
           >
-            Infrastructure as Code required
+            {uiLabel('Infrastructure as Code required')}
           </Info>
 
           <Flex gap={2} pt={1}>
-            <ButtonPrimary onClick={handleNext}>Start</ButtonPrimary>
-            <ButtonSecondary onClick={handlePrevious}>Back</ButtonSecondary>
+            <ButtonPrimary onClick={handleNext}>
+              {uiLabel('Start')}
+            </ButtonPrimary>
+            <ButtonSecondary onClick={handlePrevious}>
+              {uiLabel('Back')}
+            </ButtonSecondary>
           </Flex>
         </Box>
       </FormContainer>

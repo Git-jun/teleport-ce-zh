@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { WebLanguageProvider } from 'shared/libs/webLocale';
 import { createRoot } from 'react-dom/client';
 
 import history from 'teleport/services/history';
@@ -38,5 +39,7 @@ if (localStorage.getItem(KeysEnum.ENABLE_TELEMETRY) === 'true') {
 const teleportContext = new TeleportContext();
 
 createRoot(document.getElementById('app')).render(
-  <Teleport history={history.original()} ctx={teleportContext} />
+  <WebLanguageProvider>
+    <Teleport history={history.original()} ctx={teleportContext} />
+  </WebLanguageProvider>
 );

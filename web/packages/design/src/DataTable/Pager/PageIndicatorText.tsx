@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Text } from 'design';
 
 export function PageIndicatorText({
@@ -39,8 +40,8 @@ export function PageIndicatorText({
         whiteSpace: 'nowrap',
       }}
     >
-      Showing <strong>{from}</strong> - <strong>{to}</strong> of{' '}
-      <strong>{count}</strong>
+      {uiLabel('Showing')} <strong>{from}</strong> - <strong>{to}</strong>{' '}
+      {uiLabel('of')} <strong>{count}</strong>
     </Text>
   );
 }

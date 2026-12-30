@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Box, ButtonBorder, ButtonPrimary } from 'design';
@@ -82,11 +83,11 @@ export function renderActionCell(
           size="small"
           onClick={toggleResourceSelect}
         >
-          Remove
+          {uiLabel('Remove')}
         </ButtonPrimary>
       ) : (
         <ButtonBorder width="123px" size="small" onClick={toggleResourceSelect}>
-          + Add Target
+          {uiLabel('+ Add Target')}
         </ButtonBorder>
       )}
     </Cell>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect } from 'react';
 import { useParams } from 'react-router';
 import { Link as InternalLink } from 'react-router-dom';
@@ -61,11 +62,11 @@ export function Rules() {
       columns={[
         {
           key: 'region',
-          headerText: 'Region',
+          headerText: uiLabel('Region'),
         },
         {
           key: 'labelMatcher',
-          headerText: 'Labels',
+          headerText: uiLabel('Labels'),
           render: ({ labelMatcher }) => (
             <LabelCell data={labelMatcher.map(l => `${l.name}:${l.value}`)} />
           ),
@@ -84,7 +85,7 @@ export function Rules() {
             state: { searchKeywords: resourceKind },
           }}
         >
-          Add Enrollment Rule
+          {uiLabel('Add Enrollment Rule')}
         </ButtonPrimary>
       }
       pagination={{ pageSize: serverSidePagination.pageSize }}

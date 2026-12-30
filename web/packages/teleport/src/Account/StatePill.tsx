@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled, { css } from 'styled-components';
 
 /** State of an authentication method (password, MFA method, or passkey). */
@@ -37,7 +38,7 @@ export function StatePill({ state, 'data-testid': testId }: StatePillProps) {
   if (!state) return <span data-testid={testId}></span>;
   return (
     <StatePillBody state={state} data-testid={testId}>
-      {state}
+      {uiLabel(state)}
     </StatePillBody>
   );
 }

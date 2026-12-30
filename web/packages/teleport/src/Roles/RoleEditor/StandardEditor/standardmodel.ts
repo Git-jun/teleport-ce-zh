@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Option } from 'shared/components/Select';
 import { equalsDeep } from 'shared/utils/highbar';
 
@@ -224,7 +225,7 @@ type KubernetesResourceKindOption = Option<string, string>;
  */
 export const kubernetesResourceKindOptionsV7: KubernetesResourceKindOption[] = [
   // The "any kind" option goes first.
-  { value: '*', label: 'Any kind' },
+  { value: '*', label: uiLabel('Any kind') },
 
   // The rest is sorted by label.
   ...(
@@ -232,7 +233,7 @@ export const kubernetesResourceKindOptionsV7: KubernetesResourceKindOption[] = [
       { value: 'pod', label: 'Pod' },
       { value: 'secret', label: 'Secret' },
       { value: 'configmap', label: 'ConfigMap' },
-      { value: 'namespace', label: 'Namespace' },
+      { value: 'namespace', label: uiLabel('Namespace') },
       { value: 'service', label: 'Service' },
       { value: 'serviceaccount', label: 'ServiceAccount' },
       { value: 'kube_node', label: 'Node' },
@@ -243,7 +244,7 @@ export const kubernetesResourceKindOptionsV7: KubernetesResourceKindOption[] = [
       { value: 'statefulset', label: 'Statefulset' },
       { value: 'daemonset', label: 'DaemonSet' },
       { value: 'clusterrole', label: 'ClusterRole' },
-      { value: 'kube_role', label: 'Role' },
+      { value: 'kube_role', label: uiLabel('Role') },
       { value: 'clusterrolebinding', label: 'ClusterRoleBinding' },
       { value: 'rolebinding', label: 'RoleBinding' },
       { value: 'cronjob', label: 'Cronjob' },
@@ -305,7 +306,7 @@ export const kubernetesResourceKindV7Groups: Record<
  */
 export const kubernetesResourceKindOptionsV8: KubernetesResourceKindOption[] = [
   // The "any kind" option goes first.
-  { value: '*', label: 'Any kind' },
+  { value: '*', label: uiLabel('Any kind') },
 
   // The rest is sorted by label.
   ...(
@@ -352,7 +353,7 @@ export type KubernetesVerbOption = Option<KubernetesVerb, string>;
  */
 export const kubernetesVerbOptions: KubernetesVerbOption[] = [
   // The "any kind" option goes first.
-  { value: '*', label: 'All verbs' },
+  { value: '*', label: uiLabel('All verbs') },
 
   // The rest is sorted.
   ...(
@@ -541,23 +542,23 @@ export type OptionsModel = {
 
 type RequireMFATypeOption = Option<RequireMFAType>;
 export const requireMFATypeOptions: RequireMFATypeOption[] = [
-  { value: false, label: 'No' },
-  { value: true, label: 'Yes' },
-  { value: 'hardware_key', label: 'Hardware Key' },
-  { value: 'hardware_key_touch', label: 'Hardware Key (touch)' },
+  { value: false, label: uiLabel('No') },
+  { value: true, label: uiLabel('Yes') },
+  { value: 'hardware_key', label: uiLabel('Hardware Key') },
+  { value: 'hardware_key_touch', label: uiLabel('Hardware Key (touch)') },
   {
     value: 'hardware_key_touch_and_pin',
-    label: 'Hardware Key (touch and PIN)',
+    label: uiLabel('Hardware Key (touch and PIN)'),
   },
 ];
 export const requireMFATypeOptionsMap = optionsToMap(requireMFATypeOptions);
 
 type CreateHostUserModeOption = Option<CreateHostUserMode>;
 export const createHostUserModeOptions: CreateHostUserModeOption[] = [
-  { value: '', label: 'Unspecified' },
-  { value: 'off', label: 'Off' },
-  { value: 'keep', label: 'Keep' },
-  { value: 'insecure-drop', label: 'Drop (insecure)' },
+  { value: '', label: uiLabel('Unspecified') },
+  { value: 'off', label: uiLabel('Off') },
+  { value: 'keep', label: uiLabel('Keep') },
+  { value: 'insecure-drop', label: uiLabel('Drop (insecure)') },
 ];
 export const createHostUserModeOptionsMap = optionsToMap(
   createHostUserModeOptions
@@ -565,18 +566,18 @@ export const createHostUserModeOptionsMap = optionsToMap(
 
 type CreateDBUserModeOption = Option<CreateDBUserMode>;
 export const createDBUserModeOptions: CreateDBUserModeOption[] = [
-  { value: '', label: 'Unspecified' },
-  { value: 'off', label: 'Off' },
-  { value: 'keep', label: 'Keep' },
-  { value: 'best_effort_drop', label: 'Drop (best effort)' },
+  { value: '', label: uiLabel('Unspecified') },
+  { value: 'off', label: uiLabel('Off') },
+  { value: 'keep', label: uiLabel('Keep') },
+  { value: 'best_effort_drop', label: uiLabel('Drop (best effort)') },
 ];
 export const createDBUserModeOptionsMap = optionsToMap(createDBUserModeOptions);
 
 type SessionRecordingModeOption = Option<SessionRecordingMode>;
 export const sessionRecordingModeOptions: SessionRecordingModeOption[] = [
-  { value: '', label: 'Unspecified' },
-  { value: 'best_effort', label: 'Best Effort' },
-  { value: 'strict', label: 'Strict' },
+  { value: '', label: uiLabel('Unspecified') },
+  { value: 'best_effort', label: uiLabel('Best Effort') },
+  { value: 'strict', label: uiLabel('Strict') },
 ];
 export const sessionRecordingModeOptionsMap = optionsToMap(
   sessionRecordingModeOptions
@@ -594,21 +595,22 @@ export type SSHPortForwardingModeOption = Option<SSHPortForwardingMode> & {
   description?: string;
 };
 export const sshPortForwardingModeOptions: SSHPortForwardingModeOption[] = [
-  { value: '', label: 'Unspecified' },
-  { value: 'none', label: 'None' },
-  { value: 'local-only', label: 'Local only' },
-  { value: 'remote-only', label: 'Remote only' },
-  { value: 'local-and-remote', label: 'Local and remote' },
+  { value: '', label: uiLabel('Unspecified') },
+  { value: 'none', label: uiLabel('None') },
+  { value: 'local-only', label: uiLabel('Local only') },
+  { value: 'remote-only', label: uiLabel('Remote only') },
+  { value: 'local-and-remote', label: uiLabel('Local and remote') },
   {
     value: 'deprecated-off',
-    label: 'Off (deprecated)',
-    description:
-      'Changes the implicit default behavior for other roles assigned to a user from "allow all" to "deny all"',
+    label: uiLabel('Off (deprecated)'),
+    description: uiLabel(
+      'Changes the implicit default behavior for other roles assigned to a user from "allow all" to "deny all"'
+    ),
   },
   {
     value: 'deprecated-on',
-    label: 'On (deprecated)',
-    description: 'Overrides all other roles applied to a user',
+    label: uiLabel('On (deprecated)'),
+    description: uiLabel('Overrides all other roles applied to a user'),
   },
 ];
 export const sshPortForwardingModeOptionsMap = optionsToMap(

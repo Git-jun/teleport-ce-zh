@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import styled from 'styled-components';
@@ -106,7 +107,7 @@ export function UserTaskDrawer(props: {
       toastNotification.add({
         severity: 'error',
         content: {
-          title: 'Failed to resolve issue',
+          title: uiLabel('Failed to resolve issue'),
           description: errorMessage,
           isAutoRemovable: true,
         },
@@ -127,7 +128,7 @@ export function UserTaskDrawer(props: {
           </Box>
           {task && <TaskTypePill task={task} />}
         </Flex>
-        <ButtonIcon onClick={onClose} aria-label="Close">
+        <ButtonIcon onClick={onClose} aria-label={uiLabel('Close')}>
           <Cross size="medium" />
         </ButtonIcon>
       </Header>
@@ -146,7 +147,7 @@ export function UserTaskDrawer(props: {
             <Danger>{error?.message || 'Failed to load issue details'}</Danger>
             <Box mt={3}>
               <ButtonBorder size="small" onClick={() => refetch()}>
-                Retry
+                {uiLabel('Retry')}
               </ButtonBorder>
             </Box>
           </Box>
@@ -165,7 +166,7 @@ export function UserTaskDrawer(props: {
           {isProcessing ? (
             <Indicator size={16} color="text.muted" delay="none" />
           ) : (
-            'Mark as Resolved'
+            uiLabel('Mark as Resolved')
           )}
         </ButtonPrimary>
       </Footer>
@@ -191,34 +192,40 @@ function DetailsTab({ task }: { task: UserTaskDetail }) {
   return (
     <Box px={4} pb={4}>
       {/* TODO(avatus): add logs tab here when they are implemented. */}
-      <H3 mt={3}>Information</H3>
-      <InfoRow label="Type" value={getTaskEventType(task)} />
-      <InfoRow label="Integration" value={task.integration} />
-      <InfoRow label="Resource Type" value={info.resourceType} />
-      <InfoRow label="Region" value={info.region} />
-      <InfoRow label="Account" value={info.account} />
-      <InfoRow label="Last updated" value={formatDate(task.lastStateChange)} />
+      <H3 mt={3}>{uiLabel('Information')}</H3>
+      <InfoRow label={uiLabel('Type')} value={getTaskEventType(task)} />
+      <InfoRow label={uiLabel('Integration')} value={task.integration} />
+      <InfoRow label={uiLabel('Resource Type')} value={info.resourceType} />
+      <InfoRow label={uiLabel('Region')} value={info.region} />
+      <InfoRow label={uiLabel('Account')} value={info.account} />
+      <InfoRow
+        label={uiLabel('Last updated')}
+        value={formatDate(task.lastStateChange)}
+      />
       <Divider />
 
-      <H3 mt={3}>Details</H3>
+      <H3 mt={3}>{uiLabel('Details')}</H3>
       <Markdown text={task.description || ''} enableLinks />
 
       {impacted.count > 0 && (
         <>
-          <H3 mt={4}>Impacted resources ({impacted.count})</H3>
+          <H3 mt={4}>
+            {uiLabel('Impacted resources (')}
+            {impacted.count})
+          </H3>
           <Table
             data={impactsTable.data}
             columns={impactsTable.columns}
-            emptyText="No impacted resources"
+            emptyText={uiLabel('No impacted resources')}
           />
         </>
       )}
 
-      <H3 mt={4}>Mark as Resolved</H3>
+      <H3 mt={4}>{uiLabel('Mark as Resolved')}</H3>
       <P>
-        This issue will reappear if the underlying problem is not fixed.
-        Teleport will automatically retry enrolling these resources in the next
-        discovery scan.
+        {uiLabel(
+          'This issue will reappear if the underlying problem is not fixed. Teleport will automatically retry enrolling these resources in the next discovery scan.'
+        )}
       </P>
     </Box>
   );
@@ -368,7 +375,7 @@ function makeImpactsTable(impacted: { rows: ImpactRow[] }): {
   const columns: TableColumn<ImpactRow>[] = [
     {
       key: 'id',
-      headerText: 'Resource',
+      headerText: uiLabel('Resource'),
       render: row => {
         if (row.resourceUrl) {
           return (
@@ -406,14 +413,14 @@ function makeImpactsTable(impacted: { rows: ImpactRow[] }): {
   if (hasInvocation) {
     columns.push({
       altKey: 'invocation',
-      headerText: 'Invocation',
+      headerText: uiLabel('Invocation'),
       render: row =>
         row.invocationUrl ? (
           <Cell align="center">
             <Link href={row.invocationUrl} target="_blank">
               <InvocationButton
                 intent="neutral"
-                aria-label="Open invocation link"
+                aria-label={uiLabel('Open invocation link')}
               >
                 <LinkIcon size="small" />
               </InvocationButton>

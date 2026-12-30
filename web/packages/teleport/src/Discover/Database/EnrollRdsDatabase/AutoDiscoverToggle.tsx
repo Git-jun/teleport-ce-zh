@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Box, Toggle } from 'design';
 import { IconTooltip } from 'design/Tooltip';
 
@@ -36,12 +37,12 @@ export function AutoDiscoverToggle({
         disabled={disabled}
       >
         <Box ml={2} mr={1}>
-          Auto-enroll all databases for the selected VPC
+          {uiLabel('Auto-enroll all databases for the selected VPC')}
         </Box>
         <IconTooltip>
-          Auto-enroll will automatically identify all RDS databases (e.g.
-          PostgreSQL, MySQL, Aurora) from the selected VPC and register them as
-          database resources in your infrastructure.
+          {uiLabel(
+            'Auto-enroll will automatically identify all RDS databases (e.g. PostgreSQL, MySQL, Aurora) from the selected VPC and register them as database resources in your infrastructure.'
+          )}
         </IconTooltip>
       </Toggle>
     </Box>

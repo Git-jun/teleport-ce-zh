@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { format } from 'date-fns/format';
 import { formatDistanceToNowStrict } from 'date-fns/formatDistanceToNowStrict';
 import styled from 'styled-components';
@@ -55,7 +56,9 @@ export function HealthTab(props: { data: GetBotInstanceResponse }) {
                   <Flex flexDirection={'column'} overflow={'hidden'}>
                     <TitleText>{h.service.name}</TitleText>
                     {h.service.type ? (
-                      <Text typography="body3">Type: {h.service.type}</Text>
+                      <Text typography="body3">
+                        {uiLabel('Type:')} {h.service.type}
+                      </Text>
                     ) : undefined}
                   </Flex>
 
@@ -96,7 +99,7 @@ export function HealthTab(props: { data: GetBotInstanceResponse }) {
             ) : undefined
           )
       ) : (
-        <EmptyText>No reported services</EmptyText>
+        <EmptyText>{uiLabel('No reported services')}</EmptyText>
       )}
     </Container>
   );

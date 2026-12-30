@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { UiText } from 'shared/libs/webLocale';
 import React, {
   ComponentProps,
@@ -265,7 +266,11 @@ export function RightPanelHeader({
         disabled={!canToggleStickyMode}
       >
         {canToggleStickyMode ? (
-          <HoverTooltip tipContent={stickyMode ? 'Collapse' : 'Keep Expanded'}>
+          <HoverTooltip
+            tipContent={
+              stickyMode ? uiLabel('Collapse') : uiLabel('Keep Expanded')
+            }
+          >
             <AnimatedArrow size={20} $isSticky={stickyMode} />
           </HoverTooltip>
         ) : (
@@ -469,24 +474,26 @@ function AGPLFooter() {
   const theme = useTheme();
   return (
     <LicenseFooter
-      title="AGPL Edition"
-      subText="Unofficial Version"
+      title={uiLabel('AGPL Edition')}
+      subText={uiLabel('Unofficial Version')}
       infoContent={
         <>
           {/* This is an independently compiled AGPL-3.0 version of Teleport. You */}
           {/* can find the official release on{' '} */}
-          This is an independently compiled AGPL-3.0 version of Teleport.
+          {uiLabel(
+            'This is an independently compiled AGPL-3.0 version of Teleport.'
+          )}{' '}
           <br />
-          Visit{' '}
+          {uiLabel('Visit')}{' '}
           <Text
             as="a"
             href="https://goteleport.com/download/?utm_source=oss&utm_medium=in-product&utm_campaign=limited-features"
             target="_blank"
             color={theme.colors.interactive.solid.accent.default}
           >
-            the Downloads page
+            {uiLabel('the Downloads page')}
           </Text>{' '}
-          for the official release.
+          {uiLabel('for the official release.')}
         </>
       }
     />
@@ -497,8 +504,8 @@ function CommunityFooter() {
   const theme = useTheme();
   return (
     <LicenseFooter
-      title="Community Edition"
-      subText="Limited Features"
+      title={uiLabel('Community Edition')}
+      subText={uiLabel('Limited Features')}
       infoContent={
         <>
           <Text
@@ -507,9 +514,11 @@ function CommunityFooter() {
             target="_blank"
             color={theme.colors.interactive.solid.accent.default}
           >
-            Upgrade to Teleport Enterprise
+            {uiLabel('Upgrade to Teleport Enterprise')}
           </Text>{' '}
-          for SSO, just-in-time access requests, Access Graph, and much more!
+          {uiLabel(
+            'for SSO, just-in-time access requests, Access Graph, and much more!'
+          )}
         </>
       }
     />

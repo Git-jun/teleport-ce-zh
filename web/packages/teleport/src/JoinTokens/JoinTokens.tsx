@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { addHours, isAfter } from 'date-fns';
 import { useEffect, useState } from 'react';
 import styled, { useTheme } from 'styled-components';
@@ -162,7 +163,7 @@ export const JoinTokens = () => {
         alignItems="center"
         justifyContent="space-between"
       >
-        <FeatureHeaderTitle>Join Tokens</FeatureHeaderTitle>
+        <FeatureHeaderTitle>{uiLabel('Join Tokens')}</FeatureHeaderTitle>
         {!creatingToken && !editingToken && (
           <InfoGuideButton config={{ guide: <InfoGuide /> }}>
             <Button
@@ -172,7 +173,7 @@ export const JoinTokens = () => {
               width="240px"
               onClick={() => setCreatingToken(true)}
             >
-              Create New Token
+              {uiLabel('Create New Token')}
             </Button>
           </InfoGuideButton>
         )}
@@ -196,18 +197,18 @@ export const JoinTokens = () => {
               columns={[
                 {
                   key: 'id',
-                  headerText: 'Name',
+                  headerText: uiLabel('Name'),
                   isSortable: false,
                   render: token => <NameCell token={token} />,
                 },
                 {
                   key: 'method',
-                  headerText: 'Join Method',
+                  headerText: uiLabel('Join Method'),
                   isSortable: true,
                 },
                 {
                   key: 'roles',
-                  headerText: 'Roles',
+                  headerText: uiLabel('Roles'),
                   isSortable: false,
                   render: renderRolesCell,
                 },
@@ -219,7 +220,7 @@ export const JoinTokens = () => {
                 // expiry is used for sorting, but we display the expiryText value
                 {
                   key: 'expiry',
-                  headerText: 'Expires in',
+                  headerText: uiLabel('Expires in'),
                   isSortable: true,
                   render: ({ expiry, expiryText, isStatic, method }) => {
                     const now = new Date();
@@ -230,7 +231,11 @@ export const JoinTokens = () => {
                         <Flex alignItems="center" gap={2}>
                           <Text>{expiryText}</Text>
                           {(isLongLived || isStatic) && (
-                            <HoverTooltip tipContent="Long-lived and static tokens are insecure and will be deprecated. Use short-lived tokens or alternative join methods (gcp, iam) for long-lived access.">
+                            <HoverTooltip
+                              tipContent={uiLabel(
+                                'Long-lived and static tokens are insecure and will be deprecated. Use short-lived tokens or alternative join methods (gcp, iam) for long-lived access.'
+                              )}
+                            >
                               <Warning size="small" color="error.main" />
                             </HoverTooltip>
                           )}
@@ -266,7 +271,7 @@ export const JoinTokens = () => {
                   ),
                 },
               ]}
-              emptyText="No active join tokens found"
+              emptyText={uiLabel('No active join tokens found')}
               pagination={{ pageSize: 30, pagerPosition: 'top' }}
               customSearchMatchers={[searchMatcher]}
               initialSort={{
@@ -313,7 +318,7 @@ export const JoinTokens = () => {
       {resources.status === 'editing' && (
         <ResourceEditor
           docsURL="https://goteleport.com/docs/reference/join-methods"
-          title={'Edit token'}
+          title={uiLabel('Edit token')}
           text={resources.item.content}
           name={resources.item.name}
           isNew={false} // only editting is allowed
@@ -422,19 +427,18 @@ function TokenDelete({
       open={true}
     >
       <DialogHeader>
-        <DialogTitle>Delete Join Token?</DialogTitle>
+        <DialogTitle>{uiLabel('Delete Join Token?')}</DialogTitle>
       </DialogHeader>
       <DialogContent>
         {attempt.status === 'error' && <Alert>{attempt.statusText}</Alert>}
         <Text mb={4}>
-          You are about to delete join token
+          {uiLabel('You are about to delete join token')}{' '}
           <Text bold as="span">
             {` ${token.safeName}`}
           </Text>
-          . This will not remove any resources that used this token to join the
-          cluster. This will remove the ability for any new resources or
-          resources using non-renewable certificates from joining with this
-          token.
+          {uiLabel(
+            '. This will not remove any resources that used this token to join the cluster. This will remove the ability for any new resources or resources using non-renewable certificates from joining with this token.'
+          )}
         </Text>
       </DialogContent>
       <DialogFooter>
@@ -443,9 +447,9 @@ function TokenDelete({
           disabled={attempt.status === 'processing'}
           onClick={onDelete}
         >
-          I understand, delete token
+          {uiLabel('I understand, delete token')}
         </ButtonWarning>
-        <ButtonSecondary onClick={onClose}>Cancel</ButtonSecondary>
+        <ButtonSecondary onClick={onClose}>{uiLabel('Cancel')}</ButtonSecondary>
       </DialogFooter>
     </Dialog>
   );
@@ -466,7 +470,9 @@ const ActionCell = ({
       <Cell align="right">
         <HoverTooltip
           placement="top-end"
-          tipContent="You cannot configure or delete static tokens via the web UI. Static tokens should be removed from your Teleport configuration file."
+          tipContent={uiLabel(
+            'You cannot configure or delete static tokens via the web UI. Static tokens should be removed from your Teleport configuration file.'
+          )}
         >
           <MenuButton buttonProps={{ disabled: true, ...buttonProps }} />
         </HoverTooltip>
@@ -479,8 +485,8 @@ const ActionCell = ({
 
   const Button = (
     <MenuButton buttonProps={buttonProps}>
-      <MenuItem onClick={onEdit}>View/Edit...</MenuItem>
-      <MenuItem onClick={onDelete}>Delete...</MenuItem>
+      <MenuItem onClick={onEdit}>{uiLabel('View/Edit...')}</MenuItem>
+      <MenuItem onClick={onDelete}>{uiLabel('Delete...')}</MenuItem>
     </MenuButton>
   );
 
@@ -491,8 +497,8 @@ const ActionCell = ({
           placement="top-end"
           tipContent={
             token.isCloudSystem
-              ? 'This token is managed by Teleport Cloud.'
-              : 'This token is system-managed and cannot be edited.'
+              ? uiLabel('This token is managed by Teleport Cloud.')
+              : uiLabel('This token is system-managed and cannot be edited.')
           }
         >
           {Button}
@@ -507,30 +513,30 @@ const ActionCell = ({
 function Directions() {
   return (
     <>
-      WARNING Tokens are defined using{' '}
+      {uiLabel('WARNING Tokens are defined using')}{' '}
       <Link
         color="text.main"
         target="_blank"
         href="https://en.wikipedia.org/wiki/YAML"
       >
-        YAML format
+        {uiLabel('YAML format')}
       </Link>
-      . YAML is sensitive to white space, so please be careful.
+      {uiLabel('. YAML is sensitive to white space, so please be careful.')}
     </>
   );
 }
 
 const InfoGuideReferenceLinks = {
   JoinTokens: {
-    title: 'Join Tokens',
+    title: uiLabel('Join Tokens'),
     href: 'https://goteleport.com/docs/reference/join-methods/',
   },
   DelegatedJoinMethods: {
-    title: 'Delegated Join Methods',
+    title: uiLabel('Delegated Join Methods'),
     href: 'https://goteleport.com/docs/reference/join-methods/#delegated-join-methods',
   },
   SecretBasedJoinMethods: {
-    title: 'Secret-based Join Methods',
+    title: uiLabel('Secret-based Join Methods'),
     href: 'https://goteleport.com/docs/reference/join-methods/#secret-based-join-methods',
   },
 };
@@ -539,36 +545,37 @@ const InfoGuide = () => (
   <Box>
     <InfoParagraph>
       <InfoExternalTextLink href={InfoGuideReferenceLinks.JoinTokens.href}>
-        Join Tokens
+        {uiLabel('Join Tokens')}
       </InfoExternalTextLink>{' '}
-      are how a Teleport agent authenticates itself to the Teleport cluster.
+      {uiLabel(
+        'are how a Teleport agent authenticates itself to the Teleport cluster.'
+      )}
     </InfoParagraph>
     <InfoParagraph>
-      There are Join Tokens for most types of infrastructure you can connect to
-      Teleport that establish an identity for that infrastructure using
-      metadata, such as AWS role, GitHub organization or TPM hash. These are
-      called{' '}
+      {uiLabel(
+        'There are Join Tokens for most types of infrastructure you can connect to Teleport that establish an identity for that infrastructure using metadata, such as AWS role, GitHub organization or TPM hash. These are called'
+      )}{' '}
       <InfoExternalTextLink
         href={InfoGuideReferenceLinks.DelegatedJoinMethods.href}
       >
-        delegated join methods
+        {uiLabel('delegated join methods')}
       </InfoExternalTextLink>
-      . We recommend you use these methods whenever possible. When they are not
-      available, there are{' '}
+      {uiLabel(
+        '. We recommend you use these methods whenever possible. When they are not available, there are'
+      )}{' '}
       <InfoExternalTextLink
         href={InfoGuideReferenceLinks.SecretBasedJoinMethods.href}
       >
-        secret-based join methods
+        {uiLabel('secret-based join methods')}
       </InfoExternalTextLink>{' '}
-      to fall back on.
+      {uiLabel('to fall back on.')}
     </InfoParagraph>
     <InfoParagraph>
-      Agents’ permission to provide different connection services are limited by
-      the system role of their join token. For example, if you want to provide
-      access to a HTTP application running on a server, but also want to provide
-      SSH access to that server, the join token it uses must have both the{' '}
+      {uiLabel(
+        'Agents’ permission to provide different connection services are limited by the system role of their join token. For example, if you want to provide access to a HTTP application running on a server, but also want to provide SSH access to that server, the join token it uses must have both the'
+      )}{' '}
       <Mark>node</Mark>
-      and <Mark>app</Mark> permissions.
+      {uiLabel('and')} <Mark>app</Mark> {uiLabel('permissions.')}
     </InfoParagraph>
     <ReferenceLinks links={Object.values(InfoGuideReferenceLinks)} />
   </Box>

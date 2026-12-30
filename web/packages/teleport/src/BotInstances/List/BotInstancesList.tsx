@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { forwardRef, useImperativeHandle } from 'react';
 import styled from 'styled-components';
 
@@ -93,7 +94,9 @@ function InternalBotInstancesList(
     <Container>
       <TitleContainer>
         <TitleText>
-          {isFiltering ? 'Filtered Instances' : 'Active Instances'}
+          {isFiltering
+            ? uiLabel('Filtered Instances')
+            : uiLabel('Active Instances')}
         </TitleText>
         <SortMenu
           selectedKey={sortField}
@@ -130,7 +133,7 @@ function InternalBotInstancesList(
 
       {hasError && !hasUnsupportedSortError ? (
         <Alert m={3} kind="danger" details={error.message}>
-          Failed to fetch instances
+          {uiLabel('Failed to fetch instances')}
         </Alert>
       ) : undefined}
 
@@ -168,7 +171,7 @@ function InternalBotInstancesList(
                   onClick={() => onLoadNextPage()}
                   disabled={!hasNextPage || isFetchingNextPage}
                 >
-                  Load More
+                  {uiLabel('Load More')}
                 </ButtonSecondary>
               </LoadMoreContainer>
             </ContentContainer>
@@ -176,13 +179,14 @@ function InternalBotInstancesList(
             <Box p={3}>
               <EmptyText>
                 {isFiltering
-                  ? 'No instances matching filter'
-                  : 'No active instances'}
+                  ? uiLabel('No instances matching filter')
+                  : uiLabel('No active instances')}
               </EmptyText>
               {!isFiltering ? (
                 <Info mt={3}>
-                  Bot instances are ephemeral, and disappear once all issued
-                  credentials have expired.
+                  {uiLabel(
+                    'Bot instances are ephemeral, and disappear once all issued credentials have expired.'
+                  )}
                 </Info>
               ) : undefined}
             </Box>
@@ -241,38 +245,38 @@ const isUnsupportedSortError = (error: Error | null | undefined) => {
 const sortItems: SortItem[] = [
   {
     key: 'bot_name',
-    label: 'Bot name',
-    ascendingLabel: 'Bot name, A - Z',
-    descendingLabel: 'Bot name, Z - A',
-    ascendingOptionLabel: 'Alphabetical, A - Z',
-    descendingOptionLabel: 'Alphabetical, Z - A',
+    label: uiLabel('Bot name'),
+    ascendingLabel: uiLabel('Bot name, A - Z'),
+    descendingLabel: uiLabel('Bot name, Z - A'),
+    ascendingOptionLabel: uiLabel('Alphabetical, A - Z'),
+    descendingOptionLabel: uiLabel('Alphabetical, Z - A'),
     defaultOrder: 'ASC',
   },
   {
     key: 'active_at_latest',
-    label: 'Activity',
-    ascendingLabel: 'Oldest',
-    descendingLabel: 'Latest',
-    ascendingOptionLabel: 'Oldest',
-    descendingOptionLabel: 'Latest',
+    label: uiLabel('Activity'),
+    ascendingLabel: uiLabel('Oldest'),
+    descendingLabel: uiLabel('Latest'),
+    ascendingOptionLabel: uiLabel('Oldest'),
+    descendingOptionLabel: uiLabel('Latest'),
     defaultOrder: 'DESC',
   },
   {
     key: 'version_latest',
-    label: 'Version',
-    ascendingLabel: 'Oldest version',
-    descendingLabel: 'Newest version',
-    ascendingOptionLabel: 'Oldest',
-    descendingOptionLabel: 'Newest',
+    label: uiLabel('Version'),
+    ascendingLabel: uiLabel('Oldest version'),
+    descendingLabel: uiLabel('Newest version'),
+    ascendingOptionLabel: uiLabel('Oldest'),
+    descendingOptionLabel: uiLabel('Newest'),
     defaultOrder: 'ASC',
   },
   {
     key: 'host_name_latest',
-    label: 'Hostname',
-    ascendingLabel: 'Hostname, A - Z',
-    descendingLabel: 'Hostname, Z - A',
-    ascendingOptionLabel: 'Alphabetical, A - Z',
-    descendingOptionLabel: 'Alphabetical, Z - A',
+    label: uiLabel('Hostname'),
+    ascendingLabel: uiLabel('Hostname, A - Z'),
+    descendingLabel: uiLabel('Hostname, Z - A'),
+    ascendingOptionLabel: uiLabel('Alphabetical, A - Z'),
+    descendingOptionLabel: uiLabel('Alphabetical, Z - A'),
     defaultOrder: 'ASC',
   },
 ];

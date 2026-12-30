@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect, useState } from 'react';
 
 import { Flex, Subtitle1, Text } from 'design';
@@ -227,7 +228,9 @@ export function SingleEnrollment({
           <>
             {showTable && (
               <>
-                <Text mt={3}>Select an RDS database to enroll:</Text>
+                <Text mt={3}>
+                  {uiLabel('Select an RDS database to enroll:')}
+                </Text>
                 <DatabaseList
                   wantAutoDiscover={false}
                   items={tableData?.items || []}
@@ -245,7 +248,9 @@ export function SingleEnrollment({
                       mt={3}
                     />
                     <Flex alignItems="center" gap={1} mb={2} mt={4}>
-                      <Subtitle1>Optionally Add More Labels</Subtitle1>
+                      <Subtitle1>
+                        {uiLabel('Optionally Add More Labels')}
+                      </Subtitle1>
                       <ResourceLabelTooltip
                         toolTipPosition="top"
                         resourceKind="rds"

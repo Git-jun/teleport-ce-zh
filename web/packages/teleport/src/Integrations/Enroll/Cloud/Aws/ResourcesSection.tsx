@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useMemo, useState } from 'react';
 import styled from 'styled-components';
 
@@ -48,7 +49,7 @@ const requiredResourceType = (configs: ServiceConfigs) => () => {
 
   return {
     valid: false,
-    message: 'Select at least one resource type',
+    message: uiLabel('Select at least one resource type'),
   };
 };
 
@@ -85,11 +86,12 @@ export function ResourcesSection({
     <>
       <Flex alignItems="center" fontSize={4} fontWeight="medium" mb={1}>
         <CircleNumber>3</CircleNumber>
-        Resource Types
+        {uiLabel('Resource Types')}
       </Flex>
       <Text ml={4} mb={3}>
-        Select which AWS resource types to automatically discover and enroll in
-        your Teleport cluster.
+        {uiLabel(
+          'Select which AWS resource types to automatically discover and enroll in your Teleport cluster.'
+        )}
       </Text>
       {hasError && (
         <Text
@@ -103,7 +105,7 @@ export function ResourcesSection({
       )}
 
       <AwsService
-        label="EC2 Instances"
+        label={uiLabel('EC2 Instances')}
         config={configs.ec2}
         onUpdate={patch => onConfigChange('ec2', patch)}
         tagTooltip="Match EC2 instances by their tags. If no tags are added, Teleport will match and enroll all EC2 instances."
@@ -111,7 +113,7 @@ export function ResourcesSection({
 
       <Box mt={3}>
         <AwsService
-          label="EKS Clusters"
+          label={uiLabel('EKS Clusters')}
           config={configs.eks}
           onUpdate={patch => onConfigChange('eks', patch)}
           tagTooltip="Match EKS clusters by their tags. If no tags are added, Teleport will match and enroll all EKS clusters."
@@ -128,13 +130,13 @@ export function ResourcesSection({
               }
             >
               <Box ml={2} mr={1}>
-                Enable Kubernetes App Discovery
+                {uiLabel('Enable Kubernetes App Discovery')}
               </Box>
               <IconTooltip kind="info">
                 <Text>
-                  Teleport's Kubernetes App Discovery will automatically
-                  identify and enroll HTTP applications running inside
-                  discovered Kubernetes clusters.
+                  {uiLabel(
+                    "Teleport's Kubernetes App Discovery will automatically identify and enroll HTTP applications running inside discovered Kubernetes clusters."
+                  )}
                 </Text>
               </IconTooltip>
             </Toggle>
@@ -202,13 +204,13 @@ function AwsService({
                   regions: options.map(opt => opt.value),
                 })
               }
-              placeholder="All regions"
+              placeholder={uiLabel('All regions')}
             />
           </Box>
           <TagsButton onClick={() => setTagsExpanded(prev => !prev)}>
             <Flex alignItems="center" gap={1} mb={2}>
               <TagsChevron size="small" expanded={tagsExpanded} />
-              Match by tag
+              {uiLabel('Match by tag')}{' '}
               <IconTooltip kind="info">
                 <Text>{tagTooltip}</Text>
               </IconTooltip>
@@ -221,11 +223,11 @@ function AwsService({
                   adjective="tag"
                   labels={config.tags as Label[]}
                   labelKey={{
-                    fieldName: 'Key',
+                    fieldName: uiLabel('Key'),
                     placeholder: 'Environment',
                   }}
                   labelVal={{
-                    fieldName: 'Value',
+                    fieldName: uiLabel('Value'),
                     placeholder: 'production',
                   }}
                   setLabels={t => onUpdate({ tags: t as AwsLabel[] })}

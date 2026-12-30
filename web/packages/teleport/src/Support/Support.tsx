@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
@@ -73,14 +74,14 @@ export const Support = ({
   return (
     <FeatureBox maxWidth="2000px" p={{ _: 2, small: 6 }}>
       <FeatureHeader>
-        <FeatureHeaderTitle>Help & Support</FeatureHeaderTitle>
+        <FeatureHeaderTitle>{uiLabel('Help & Support')}</FeatureHeaderTitle>
       </FeatureHeader>
       <SupportSectionsWrapper isCloud={isCloud}>
         <SupportSectionCard
           css={`
             grid-column: auto;
             @media screen and (min-width: ${props =>
-              props.theme.breakpoints.small}) {
+                props.theme.breakpoints.small}) {
               grid-column: span 2;
             }
           `}
@@ -96,12 +97,12 @@ export const Support = ({
               <IconBox>
                 <Icons.Question />
               </IconBox>
-              <H2>Support and Resource Pages</H2>
+              <H2>{uiLabel('Support and Resource Pages')}</H2>
             </Flex>
             <SupportButtonBox>
               {showPremiumSupportCta && (
                 <ButtonLockedFeature event={CtaEvent.CTA_PREMIUM_SUPPORT}>
-                  Unlock Premium Support with&nbsp;Enterprise
+                  {uiLabel('Unlock Premium Support with Enterprise')}
                 </ButtonLockedFeature>
               )}
             </SupportButtonBox>
@@ -109,39 +110,42 @@ export const Support = ({
           <SupportLinksFlex>
             <SupportLinkCategory>
               <H3 ml={2} mb={1}>
-                Contact Support
+                {uiLabel('Contact Support')}
               </H3>
               {isEnterprise && !showPremiumSupportCta && (
                 <ExternalSupportLink
-                  title="Create a Support Ticket"
+                  title={uiLabel('Create a Support Ticket')}
                   url="https://support.goteleport.com"
                 />
               )}
               <ExternalSupportLink
-                title="Ask the Community Questions"
+                title={uiLabel('Ask the Community Questions')}
                 url="https://github.com/gravitational/teleport/discussions"
               />
               <ExternalSupportLink
-                title="Request a New Feature"
+                title={uiLabel('Request a New Feature')}
                 url="https://github.com/gravitational/teleport/issues/new/choose"
               />
               <ExternalSupportLink
-                title="Send Product Feedback"
+                title={uiLabel('Send Product Feedback')}
                 url="mailto:support@goteleport.com"
               />
             </SupportLinkCategory>
             <SupportLinkCategory>
               <H3 ml={2} mb={1}>
-                Resources
+                {uiLabel('Resources')}
               </H3>
               <ExternalSupportLink
-                title="Get Started Guide"
+                title={uiLabel('Get Started Guide')}
                 url={docs.getStarted}
               />
               <ExternalSupportLink title="tsh User Guide" url={docs.tshGuide} />
-              <ExternalSupportLink title="Admin Guides" url={docs.adminGuide} />
               <ExternalSupportLink
-                title="Troubleshooting Guide"
+                title={uiLabel('Admin Guides')}
+                url={docs.adminGuide}
+              />
+              <ExternalSupportLink
+                title={uiLabel('Troubleshooting Guide')}
                 url={docs.troubleshooting}
               />
               <DownloadLink isCloud={isCloud} isEnterprise={isEnterprise} />
@@ -149,18 +153,18 @@ export const Support = ({
             </SupportLinkCategory>
             <SupportLinkCategory>
               <H3 ml={2} mb={1}>
-                Updates
+                {uiLabel('Updates')}
               </H3>
               <ExternalSupportLink
-                title="Product Changelog"
+                title={uiLabel('Product Changelog')}
                 url={docs.changeLog}
               />
               <ExternalSupportLink
-                title="Upcoming Releases"
+                title={uiLabel('Upcoming Releases')}
                 url={docs.upcomingReleases}
               />
               <ExternalSupportLink
-                title="Teleport Blog"
+                title={uiLabel('Teleport Blog')}
                 url="https://goteleport.com/blog/"
               />
             </SupportLinkCategory>
@@ -181,17 +185,27 @@ export const Support = ({
             <IconBox>
               <Icons.Cluster />
             </IconBox>
-            <H2>Cluster Information</H2>
+            <H2>{uiLabel('Cluster Information')}</H2>
           </Flex>
           <Flex flexDirection="column" justifyContent="center">
-            <P>Cluster Name: {clusterId}</P>
-            <P>Teleport Version: {authVersion}</P>
-            <P>Public Address: {publicURL}</P>
+            <P>
+              {uiLabel('Cluster Name:')} {clusterId}
+            </P>
+            <P>
+              {uiLabel('Teleport Version:')} {authVersion}
+            </P>
+            <P>
+              {uiLabel('Public Address:')} {publicURL}
+            </P>
             {tunnelPublicAddress && (
-              <P>Public SSH Tunnel: {tunnelPublicAddress}</P>
+              <P>
+                {uiLabel('Public SSH Tunnel:')} {tunnelPublicAddress}
+              </P>
             )}
             {isEnterprise && !cfg.isCloud && !!licenseExpiryDateText && (
-              <P>License Expiry: {licenseExpiryDateText}</P>
+              <P>
+                {uiLabel('License Expiry:')} {licenseExpiryDateText}
+              </P>
             )}
           </Flex>
         </SupportSectionCard>
@@ -315,7 +329,7 @@ const DownloadLink = ({
   if (isCloud) {
     return (
       <StyledSupportLink as={Link} to={cfg.routes.downloadCenter}>
-        Download Page
+        {uiLabel('Download Page')}
       </StyledSupportLink>
     );
   }
@@ -323,7 +337,7 @@ const DownloadLink = ({
   if (isEnterprise) {
     return (
       <ExternalSupportLink
-        title="Self-Hosting Teleport"
+        title={uiLabel('Self-Hosting Teleport')}
         url="https://goteleport.com/docs/admin-guides/deploy-a-cluster/"
       />
     );
@@ -331,7 +345,7 @@ const DownloadLink = ({
 
   return (
     <ExternalSupportLink
-      title="Download Page"
+      title={uiLabel('Download Page')}
       url="https://goteleport.com/download/"
     />
   );

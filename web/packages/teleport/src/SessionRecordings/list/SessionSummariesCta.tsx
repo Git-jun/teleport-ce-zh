@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useCallback, type MouseEvent } from 'react';
 import styled from 'styled-components';
 
@@ -87,9 +88,9 @@ export function SessionSummariesCta() {
     >
       <Sparkle size="small" />
 
-      <Text>Summarize session recordings with AI</Text>
+      <Text>{uiLabel('Summarize session recordings with AI')}</Text>
 
-      <DismissButton onClick={handleDismiss} aria-label="Dismiss">
+      <DismissButton onClick={handleDismiss} aria-label={uiLabel('Dismiss')}>
         <Cross size="small" />
       </DismissButton>
     </CtaLink>

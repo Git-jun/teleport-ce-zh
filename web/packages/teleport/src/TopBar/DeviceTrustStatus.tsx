@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { Flex, Text } from 'design';
@@ -30,14 +31,16 @@ const DeviceTrustText = ({ kind }: { kind: DeviceTrustStatusKind }) => {
   if (kind === 'authorized') {
     return (
       <StatusText color="success.active">
-        Session authorized with Device Trust.
+        {uiLabel('Session authorized with Device Trust.')}
       </StatusText>
     );
   }
   if (kind === 'warning') {
     return (
       <StatusText color="warning.active">
-        Session is not authorized with Device Trust. Access is restricted.
+        {uiLabel(
+          'Session is not authorized with Device Trust. Access is restricted.'
+        )}
       </StatusText>
     );
   }

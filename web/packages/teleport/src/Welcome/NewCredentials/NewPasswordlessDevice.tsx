@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useState } from 'react';
 
 import { Box, ButtonPrimary, ButtonText, H2 } from 'design';
@@ -77,19 +78,19 @@ export function NewPasswordlessDevice(props: UseTokenState & SliderProps) {
     <Validation>
       {({ validator }) => (
         <OnboardCard ref={refCallback} data-testid="passwordless">
-          <H2 mb={3}>Set up Passwordless Authentication</H2>
+          <H2 mb={3}>{uiLabel('Set up Passwordless Authentication')}</H2>
           {submitAttempt.status === 'failed' && (
             <Danger children={submitAttempt.statusText} />
           )}
-          Setting up an account for: {resetToken.user}
+          {uiLabel('Setting up an account for:')} {resetToken.user}
           <Box mb={3}>
             <PasskeyBlurb />
           </Box>
           {!!credential && (
             <FieldInput
               rule={requiredField('Passkey nickname is required')}
-              label="Passkey Nickname"
-              placeholder="Name"
+              label={uiLabel('Passkey Nickname')}
+              placeholder={uiLabel('Name')}
               width="100%"
               ref={deviceNameInputRef}
               value={deviceName}
@@ -104,7 +105,7 @@ export function NewPasswordlessDevice(props: UseTokenState & SliderProps) {
             onClick={e => handleOnSubmit(e, validator)}
             disabled={submitAttempt.status === 'processing'}
           >
-            {credential ? 'Submit' : 'Create a Passkey'}
+            {credential ? uiLabel('Submit') : uiLabel('Create a Passkey')}
           </ButtonPrimary>
           {primaryAuthType !== 'passwordless' && isPasswordlessEnabled && (
             <Box mt={3} textAlign="center">
@@ -112,7 +113,7 @@ export function NewPasswordlessDevice(props: UseTokenState & SliderProps) {
                 onClick={e => switchToLocalFlow(e, true)}
                 disabled={submitAttempt.status === 'processing'}
               >
-                Back
+                {uiLabel('Back')}
               </ButtonText>
             </Box>
           )}
@@ -122,7 +123,7 @@ export function NewPasswordlessDevice(props: UseTokenState & SliderProps) {
                 onClick={e => switchToLocalFlow(e)}
                 disabled={submitAttempt.status === 'processing'}
               >
-                Use Password
+                {uiLabel('Use Password')}
               </ButtonText>
             </Box>
           )}

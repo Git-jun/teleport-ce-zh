@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Link } from 'react-router-dom';
 
 import { Button } from 'design';
@@ -57,10 +58,10 @@ export function IntegrationsAddButton({
         title={
           canCreateIntegrations
             ? ''
-            : 'You do not have access to add new integrations'
+            : uiLabel('You do not have access to add new integrations')
         }
       >
-        Enroll New Integration
+        {uiLabel('Enroll New Integration')}
       </Button>
     </HoverTooltip>
   );

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useMemo, useState } from 'react';
 import styled from 'styled-components';
 
@@ -119,14 +120,14 @@ export default function LoginForm(props: Props) {
       </Text>
       {scope && (
         <Flex gap={2} alignItems="center" justifyContent="center">
-          <Icon.Contract aria-label="scope" />
+          <Icon.Contract aria-label={uiLabel('scope')} />
           <Text typography="body1">{scope}</Text>
         </Flex>
       )}
       {errorMessage && <Alerts.Danger m={4}>{errorMessage}</Alerts.Danger>}
       {showAccessChangedMessage && (
         <Alerts.Warning m={4}>
-          Your access has changed. Please re-login.
+          {uiLabel('Your access has changed. Please re-login.')}
         </Alerts.Warning>
       )}
       {allowedAuthTypes.length > 0 ? (
@@ -140,8 +141,9 @@ export default function LoginForm(props: Props) {
         />
       ) : (
         <P mx={4}>
-          The ability to login has not been enabled. Please contact your system
-          administrator for more information.
+          {uiLabel(
+            'The ability to login has not been enabled. Please contact your system administrator for more information.'
+          )}
         </P>
       )}
     </Card>
@@ -167,7 +169,7 @@ const SsoList = ({
         onClick={() => setShowIdentifierFirstLogin(true)}
         disabled={isProcessing}
       >
-        Sign in using SSO
+        {uiLabel('Sign in using SSO')}
       </ViewSwitchButton>
     );
   }
@@ -206,7 +208,7 @@ const Passwordless = ({
           <PasskeyIcons />
         </div>
         <div>
-          <P>Your browser will prompt you for a device key.</P>
+          <P>{uiLabel('Your browser will prompt you for a device key.')}</P>
         </div>
         <Button
           fill="filled"
@@ -216,7 +218,7 @@ const Passwordless = ({
           disabled={attempt.isProcessing}
           onClick={() => onLoginWithWebauthn()}
         >
-          Sign in with a Passkey
+          {uiLabel('Sign in with a Passkey')}
         </Button>
       </Flex>
     </Box>
@@ -288,32 +290,32 @@ const LocalForm = ({
         >
           <FieldInput
             ref={usernameInputRef}
-            rule={requiredField('Username is required')}
-            label="Username"
+            rule={requiredField(uiLabel('Username is required'))}
+            label={uiLabel('Username')}
             value={user}
             onChange={e => setUser(e.target.value)}
-            placeholder="Username"
+            placeholder={uiLabel('Username')}
             disabled={attempt.isProcessing}
             mb={3}
           />
           <Box mb={isRecoveryEnabled ? 1 : 3}>
             <FieldInput
-              rule={requiredField('Password is required')}
-              label="Password"
+              rule={requiredField(uiLabel('Password is required'))}
+              label={uiLabel('Password')}
               helperText={
                 isRecoveryEnabled && (
                   <ButtonLink
                     style={{ padding: '0px', minHeight: 0 }}
                     onClick={() => onRecover(true)}
                   >
-                    Forgot Password?
+                    {uiLabel('Forgot Password?')}
                   </ButtonLink>
                 )
               }
               value={pass}
               onChange={e => setPass(e.target.value)}
               type="password"
-              placeholder="Password"
+              placeholder={uiLabel('Password')}
               disabled={attempt.isProcessing}
               mb={0}
               width="100%"
@@ -326,14 +328,14 @@ const LocalForm = ({
                   maxWidth="50%"
                   width="100%"
                   data-testid="mfa-select"
-                  label="Multi-factor Type"
+                  label={uiLabel('Multi-factor Type')}
                   helperText={
                     isRecoveryEnabled && (
                       <ButtonLink
                         style={{ padding: '0px', minHeight: 0 }}
                         onClick={() => onRecover(false)}
                       >
-                        Lost Two-Factor Device?
+                        {uiLabel('Lost Two-Factor Device?')}
                       </ButtonLink>
                     )
                   }
@@ -350,7 +352,7 @@ const LocalForm = ({
                 {mfaType.value === 'otp' && (
                   <FieldInput
                     width="50%"
-                    label="Authenticator Code"
+                    label={uiLabel('Authenticator Code')}
                     rule={requiredToken}
                     autoComplete="one-time-code"
                     inputMode="numeric"
@@ -371,7 +373,7 @@ const LocalForm = ({
             onClick={e => onLoginClick(e, validator)}
             disabled={isProcessing}
           >
-            Sign In
+            {uiLabel('Sign In')}
           </ButtonPrimary>
         </Flex>
       )}
@@ -437,7 +439,7 @@ function AuthMethod({
       ) : (
         <Box py={2}>
           <ButtonSecondary size="extra-large" block onClick={next}>
-            Sign in with Username and Password
+            {uiLabel('Sign in with Username and Password')}
           </ButtonSecondary>
         </Box>
       );
@@ -463,7 +465,7 @@ const LocalLogin = ({
             prev();
           }}
         >
-          Back
+          {uiLabel('Back')}
         </ButtonText>
       </Box>
     </Box>
@@ -479,7 +481,7 @@ const Divider = () => (
     borderColor="text.muted"
     my={3}
   >
-    <StyledOr>Or</StyledOr>
+    <StyledOr>{uiLabel('Or')}</StyledOr>
   </Flex>
 );
 

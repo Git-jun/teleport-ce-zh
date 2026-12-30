@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { UiText } from 'shared/libs/webLocale';
 import React, { useEffect, useMemo, useRef } from 'react';
 import { Link as InternalLink } from 'react-router-dom';
@@ -213,10 +214,14 @@ export function Users(props: State) {
                           require us to change the internals of HoverTooltip to allow more arbitrary styling of the popover.
                       */}
                       <Text mb={1}>
-                        You do not have all of the required permissions.
+                        {uiLabel(
+                          'You do not have all of the required permissions.'
+                        )}
                       </Text>
                       <Box mb={1}>
-                        <Text bold>You are missing permissions:</Text>
+                        <Text bold>
+                          {uiLabel('You are missing permissions:')}
+                        </Text>
                         <Flex gap={2}>
                           {requiredPermissions
                             .filter(perm => !perm.value)
@@ -256,7 +261,7 @@ export function Users(props: State) {
                   onStartInviteCollaborators as any as React.MouseEventHandler<HTMLButtonElement>
                 }
               >
-                Enroll Users
+                {uiLabel('Enroll Users')}
               </Button>
             )}
             <InfoGuideButton config={{ guide: <InfoGuide /> }} />
@@ -278,11 +283,9 @@ export function Users(props: State) {
             }
           `}
         >
-          The users displayed here are not an accurate reflection of Monthly
-          Active Users (MAU). For example, users who log in through Single
-          Sign-On (SSO) providers such as Okta may only appear here temporarily
-          and disappear once their sessions expire. For more information, read
-          our documentation on{' '}
+          {uiLabel(
+            'The users displayed here are not an accurate reflection of Monthly Active Users (MAU). For example, users who log in through Single Sign-On (SSO) providers such as Okta may only appear here temporarily and disappear once their sessions expire. For more information, read our documentation on'
+          )}{' '}
           <ExternalLink
             target="_blank"
             href="https://goteleport.com/docs/usage-billing/#monthly-active-users"
@@ -290,12 +293,12 @@ export function Users(props: State) {
           >
             MAU
           </ExternalLink>{' '}
-          and{' '}
+          {uiLabel('and')}{' '}
           <ExternalLink
             href="https://goteleport.com/docs/reference/user-types/"
             className="external-link"
           >
-            User Types
+            {uiLabel('User Types')}
           </ExternalLink>
           .
         </Alert>
@@ -344,7 +347,7 @@ export function Users(props: State) {
 
 const InfoGuideReferenceLinks = {
   Users: {
-    title: 'Teleport Users',
+    title: uiLabel('Teleport Users'),
     href: 'https://goteleport.com/docs/core-concepts/#teleport-users',
   },
 };
@@ -352,26 +355,34 @@ const InfoGuideReferenceLinks = {
 const InfoGuide = () => (
   <Box>
     <InfoParagraph>
-      Teleport allows for two kinds of{' '}
+      {uiLabel('Teleport allows for two kinds of')}{' '}
       <InfoExternalTextLink href={InfoGuideReferenceLinks.Users.href}>
-        users
+        {uiLabel('users')}
       </InfoExternalTextLink>
       :
       <InfoUl>
         <li>
-          <b>Local</b> users are created and managed in Teleport and stored in
-          the Auth Service backend.
+          <b>{uiLabel('Local')}</b>{' '}
+          {uiLabel(
+            'users are created and managed in Teleport and stored in the Auth Service backend.'
+          )}
         </li>
         <li>
-          <b>Single Sign-On (SSO)</b> users are stored on the backend of your
-          SSO solution, e.g., Okta or GitHub. SSO can be set up with an{' '}
-          <InternalLink to={cfg.routes.sso}>Auth Connector</InternalLink>.
+          <b>{uiLabel('Single Sign-On (SSO)')}</b>{' '}
+          {uiLabel(
+            'users are stored on the backend of your SSO solution, e.g., Okta or GitHub. SSO can be set up with an'
+          )}{' '}
+          <InternalLink to={cfg.routes.sso}>
+            {uiLabel('Auth Connector')}
+          </InternalLink>
+          .
         </li>
       </InfoUl>
     </InfoParagraph>
     <InfoParagraph>
-      To take any action in Teleport, users must have at least one{' '}
-      <InternalLink to={cfg.routes.roles}>Role</InternalLink> assigned.
+      {uiLabel('To take any action in Teleport, users must have at least one')}{' '}
+      <InternalLink to={cfg.routes.roles}>{uiLabel('Role')}</InternalLink>{' '}
+      {uiLabel('assigned.')}
     </InfoParagraph>
     <ReferenceLinks links={Object.values(InfoGuideReferenceLinks)} />
   </Box>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { memo } from 'react';
 import styled, { useTheme } from 'styled-components';
 
@@ -118,7 +119,9 @@ export const ResourcesTab = memo(function ResourcesTab({
         <>{customDescription}</>
       ) : (
         <SectionPadding>
-          Rules that allow connecting to resources controlled by Teleport
+          {uiLabel(
+            'Rules that allow connecting to resources controlled by Teleport'
+          )}
         </SectionPadding>
       )}
       {value.map((res, i) => {
@@ -147,7 +150,7 @@ export const ResourcesTab = memo(function ResourcesTab({
           buttonText={
             <>
               <Plus size="small" mr={2} />
-              Add Teleport Resource Access
+              {uiLabel('Add Teleport Resource Access')}
             </>
           }
           buttonProps={{
@@ -190,31 +193,31 @@ export const resourceAccessSections: Record<
   }
 > = {
   kube_cluster: {
-    title: 'Kubernetes Access',
+    title: uiLabel('Kubernetes Access'),
     component: KubernetesAccessSection,
   },
   node: {
-    title: 'SSH Server Access',
+    title: uiLabel('SSH Server Access'),
     component: ServerAccessSection,
   },
   app: {
-    title: 'Application Access',
+    title: uiLabel('Application Access'),
     component: AppAccessSection,
   },
   db: {
-    title: 'Database Access',
+    title: uiLabel('Database Access'),
     component: DatabaseAccessSection,
   },
   windows_desktop: {
-    title: 'Windows Desktop Access',
+    title: uiLabel('Windows Desktop Access'),
     component: WindowsDesktopAccessSection,
   },
   linux_desktop: {
-    title: 'Linux Desktop Access',
+    title: uiLabel('Linux Desktop Access'),
     component: LinuxDesktopAccessSection,
   },
   git_server: {
-    title: 'GitHub Organization Access',
+    title: uiLabel('GitHub Organization Access'),
     component: GitHubOrganizationAccessSection,
   },
 };
@@ -299,8 +302,8 @@ export function ServerAccessSection({
       {show.logins && (
         <FieldSelectCreatable
           isMulti
-          label="Logins"
-          placeholder={readOnly ? '' : 'Type a login and press Enter'}
+          label={uiLabel('Logins')}
+          placeholder={readOnly ? '' : uiLabel('Type a login and press Enter')}
           isDisabled={isProcessing}
           formatCreateLabel={label => `Login: ${label}`}
           components={{
@@ -316,7 +319,9 @@ export function ServerAccessSection({
           menuPosition="fixed"
           toolTipContent={
             <>
-              System usernames that can be used to log in to servers, e.g.{' '}
+              {uiLabel(
+                'System usernames that can be used to log in to servers, e.g.'
+              )}{' '}
               <MarkInverse>ec2-user</MarkInverse>,{' '}
               <MarkInverse>ubuntu</MarkInverse>,{' '}
               <MarkInverse>centos</MarkInverse>.
@@ -358,8 +363,10 @@ export function KubernetesAccessSection({
       {show.groups && (
         <FieldSelectCreatable
           isMulti
-          label="Groups"
-          placeholder={readOnly ? '' : 'Type a group name and press Enter'}
+          label={uiLabel('Groups')}
+          placeholder={
+            readOnly ? '' : uiLabel('Type a group name and press Enter')
+          }
           isDisabled={isProcessing}
           formatCreateLabel={label => `Group: ${label}`}
           components={{
@@ -377,8 +384,10 @@ export function KubernetesAccessSection({
       {show.users && (
         <FieldSelectCreatable
           isMulti
-          label="Users"
-          placeholder={readOnly ? '' : 'Type a user name and press Enter'}
+          label={uiLabel('Users')}
+          placeholder={
+            readOnly ? '' : uiLabel('Type a user name and press Enter')
+          }
           isDisabled={isProcessing}
           formatCreateLabel={label => `User: ${label}`}
           components={{
@@ -452,8 +461,8 @@ export function KubernetesAccessSection({
               >
                 <Add disabled={isProcessing} size="small" />
                 {value.resources.length > 0
-                  ? 'Add Another Kubernetes Resource'
-                  : 'Add a Kubernetes Resource'}
+                  ? uiLabel('Add Another Kubernetes Resource')
+                  : uiLabel('Add a Kubernetes Resource')}
               </Button>
             </Box>
           )}
@@ -481,7 +490,7 @@ function KubernetesResourceKindView({
   if (!supportsKubernetesCustomResources(roleVersion)) {
     return (
       <FieldSelect
-        label="Kind"
+        label={uiLabel('Kind')}
         isDisabled={isProcessing}
         options={kubernetesResourceKindOptionsV7.filter(
           elem => roleVersion == 'v7' || elem.value == 'pod' // In v7, we have the fill list, in v6 and earlier, only pod.
@@ -496,11 +505,13 @@ function KubernetesResourceKindView({
   return (
     <FieldSelectCreatable
       isSearchable
-      label="Kind (plural)"
+      label={uiLabel('Kind (plural)')}
       toolTipContent={
         <>
-          Resource plural name, e.g. pods, deployments, mycustomresources.
-          Special value <MarkInverse>*</MarkInverse> means any kind.
+          {uiLabel(
+            'Resource plural name, e.g. pods, deployments, mycustomresources. Special value'
+          )}{' '}
+          <MarkInverse>*</MarkInverse> {uiLabel('means any kind.')}
         </>
       }
       isDisabled={isProcessing}
@@ -546,11 +557,11 @@ function KubernetesResourceView({
     >
       <Flex>
         <Box flex="1">
-          <H4 mb={3}>Kubernetes Resource</H4>
+          <H4 mb={3}>{uiLabel('Kubernetes Resource')}</H4>
         </Box>
         {!readOnly && (
           <ButtonIcon
-            aria-label="Remove Kubernetes resource"
+            aria-label={uiLabel('Remove Kubernetes resource')}
             disabled={isProcessing}
             onClick={onRemove}
           >
@@ -571,12 +582,12 @@ function KubernetesResourceView({
       />
       {(supportsCrds || apiGroup) && (
         <FieldInput
-          label="API Group"
+          label={uiLabel('API Group')}
           required={!readOnly}
           toolTipContent={
             <>
-              Resource API Group. Special value <MarkInverse>*</MarkInverse>{' '}
-              means any group.
+              {uiLabel('Resource API Group. Special value')}{' '}
+              <MarkInverse>*</MarkInverse> {uiLabel('means any group.')}
             </>
           }
           disabled={isProcessing}
@@ -587,12 +598,12 @@ function KubernetesResourceView({
         />
       )}
       <FieldInput
-        label="Name"
+        label={uiLabel('Name')}
         required={!readOnly}
         toolTipContent={
           <>
-            Name of the resource. Special value <MarkInverse>*</MarkInverse>{' '}
-            means any name.
+            {uiLabel('Name of the resource. Special value')}{' '}
+            <MarkInverse>*</MarkInverse> {uiLabel('means any name.')}
           </>
         }
         disabled={isProcessing}
@@ -602,15 +613,15 @@ function KubernetesResourceView({
         onChange={e => onChange?.({ ...value, name: e.target.value })}
       />
       <FieldInput
-        label="Namespace"
+        label={uiLabel('Namespace')}
         required={
           !readOnly &&
           !v7kubernetesClusterWideResourceKinds.includes(kind.value)
         }
         toolTipContent={
           <>
-            Namespace that contains the resource. Special value{' '}
-            <MarkInverse>*</MarkInverse> means any namespace.
+            {uiLabel('Namespace that contains the resource. Special value')}{' '}
+            <MarkInverse>*</MarkInverse> {uiLabel('means any namespace.')}
           </>
         }
         disabled={isProcessing}
@@ -621,7 +632,7 @@ function KubernetesResourceView({
       />
       <FieldSelect
         isMulti
-        label="Verbs"
+        label={uiLabel('Verbs')}
         isDisabled={isProcessing}
         options={kubernetesVerbOptions}
         value={verbs}
@@ -667,7 +678,7 @@ export function AppAccessSection({
       )}
       {show.awsRoleARNs && (
         <FieldMultiInput
-          label="AWS Role ARNs"
+          label={uiLabel('AWS Role ARNs')}
           disabled={isProcessing}
           value={value.awsRoleARNs}
           onChange={arns => onChange?.({ ...value, awsRoleARNs: arns })}
@@ -677,8 +688,9 @@ export function AppAccessSection({
           }
           tooltipContent={
             <>
-              List of AWS roles allowed to assume when accessing AWS console.
-              Example format:{' '}
+              {uiLabel(
+                'List of AWS roles allowed to assume when accessing AWS console. Example format:'
+              )}{' '}
               <MarkInverse>
                 arn:aws:iam::&lt;AWS_ACCOUNT&gt;:role/&lt;IAM_ROLE_NAME&gt;
               </MarkInverse>
@@ -688,7 +700,7 @@ export function AppAccessSection({
       )}
       {show.azureIdentities && (
         <FieldMultiInput
-          label="Azure Identities"
+          label={uiLabel('Azure Identities')}
           disabled={isProcessing}
           value={value.azureIdentities}
           onChange={ids => onChange?.({ ...value, azureIdentities: ids })}
@@ -700,8 +712,9 @@ export function AppAccessSection({
           }
           tooltipContent={
             <>
-              List of Azure managed identities allowed to assume when accessing
-              Azure CLIs and APIs. Example format:
+              {uiLabel(
+                'List of Azure managed identities allowed to assume when accessing Azure CLIs and APIs. Example format:'
+              )}{' '}
               <MarkInverse>
                 /subscriptions/00000000-0000-0000-0000-000000000000{''}
                 /resourceGroups/RESOURCE_GROUP_NAME /providers{''}
@@ -713,7 +726,7 @@ export function AppAccessSection({
       )}
       {show.gcpServiceAccounts && (
         <FieldMultiInput
-          label="GCP Service Accounts"
+          label={uiLabel('GCP Service Accounts')}
           disabled={isProcessing}
           value={value.gcpServiceAccounts}
           onChange={accts =>
@@ -727,15 +740,16 @@ export function AppAccessSection({
           }
           tooltipContent={
             <>
-              List of Google Cloud Platform service accounts allowed to assume
-              when accessing Google Cloud APIs.
+              {uiLabel(
+                'List of Google Cloud Platform service accounts allowed to assume when accessing Google Cloud APIs.'
+              )}
             </>
           }
         />
       )}
       {show.mcpTools && (
         <FieldMultiInput
-          label="MCP Tools"
+          label={uiLabel('MCP Tools')}
           disabled={isProcessing}
           value={value.mcpTools}
           onChange={mcpTools => onChange?.({ ...value, mcpTools: mcpTools })}
@@ -743,13 +757,18 @@ export function AppAccessSection({
           rule={readOnly ? undefined : precomputed(validation.fields.mcpTools)}
           tooltipContent={
             <>
-              List of MCP (Modern Content Protocol) tools allowed to access.
-              Each entry can be a literal string (e.g.{' '}
+              {uiLabel(
+                'List of MCP (Modern Content Protocol) tools allowed to access. Each entry can be a literal string (e.g.'
+              )}{' '}
               <MarkInverse>search-files</MarkInverse>
-              ), a glob pattern (e.g. <MarkInverse>slack_*</MarkInverse>), or a
-              regular expression that must start with &apos;^&apos; and end with
-              &apos;$&apos; (e.g. <MarkInverse>^(get|list).*$</MarkInverse>).
-              Special value <MarkInverse>*</MarkInverse> allows all tools.
+              {uiLabel('), a glob pattern (e.g.')}{' '}
+              <MarkInverse>slack_*</MarkInverse>
+              {uiLabel(
+                "), or a regular expression that must start with '^' and end with '$' (e.g."
+              )}{' '}
+              <MarkInverse>^(get|list).*$</MarkInverse>
+              {uiLabel('). Special value')} <MarkInverse>*</MarkInverse>{' '}
+              {uiLabel('allows all tools.')}
             </>
           }
         />
@@ -797,12 +816,14 @@ export function DatabaseAccessSection({
       {show.names && (
         <FieldSelectCreatable
           isMulti
-          label="Database Names"
-          placeholder={readOnly ? '' : 'Type a database name and press Enter'}
+          label={uiLabel('Database Names')}
+          placeholder={
+            readOnly ? '' : uiLabel('Type a database name and press Enter')
+          }
           toolTipContent={
             <>
-              Database names allowed to connect to. Special value{' '}
-              <MarkInverse>*</MarkInverse> means any name.
+              {uiLabel('Database names allowed to connect to. Special value')}{' '}
+              <MarkInverse>*</MarkInverse> {uiLabel('means any name.')}
             </>
           }
           isDisabled={isProcessing}
@@ -821,12 +842,16 @@ export function DatabaseAccessSection({
       {show.users && (
         <FieldSelectCreatable
           isMulti
-          label="Database Users"
-          placeholder={readOnly ? '' : 'Type a user name and press Enter'}
+          label={uiLabel('Database Users')}
+          placeholder={
+            readOnly ? '' : uiLabel('Type a user name and press Enter')
+          }
           toolTipContent={
             <>
-              Database account names allowed to connect as. Special value{' '}
-              <MarkInverse>*</MarkInverse> means any user.
+              {uiLabel(
+                'Database account names allowed to connect as. Special value'
+              )}{' '}
+              <MarkInverse>*</MarkInverse> {uiLabel('means any user.')}
             </>
           }
           isDisabled={isProcessing}
@@ -845,8 +870,10 @@ export function DatabaseAccessSection({
       {show.roles && (
         <FieldSelectCreatable
           isMulti
-          label="Database Roles"
-          placeholder={readOnly ? '' : 'Type a role name and press Enter'}
+          label={uiLabel('Database Roles')}
+          placeholder={
+            readOnly ? '' : uiLabel('Type a role name and press Enter')
+          }
           toolTipContent="If automatic user provisioning is available, this is the list of database roles that will be assigned to the database user after it's created."
           isDisabled={isProcessing}
           formatCreateLabel={label => `Database Role: ${label}`}
@@ -865,7 +892,9 @@ export function DatabaseAccessSection({
         <LabelsInput
           atLeastOneRow
           legend="Database Service Labels"
-          tooltipContent="The database service labels control which Database Services (Teleport Agents) are visible to the user, which is required when adding Databases in the Enroll New Resource wizard. Access to Databases themselves is controlled by the Database Labels field."
+          tooltipContent={uiLabel(
+            'The database service labels control which Database Services (Teleport Agents) are visible to the user, which is required when adding Databases in the Enroll New Resource wizard. Access to Databases themselves is controlled by the Database Labels field.'
+          )}
           disableBtns={isProcessing}
           labels={value.dbServiceLabels}
           setLabels={dbServiceLabels =>
@@ -919,8 +948,8 @@ export function WindowsDesktopAccessSection({
       {show.logins && (
         <FieldSelectCreatable
           isMulti
-          label="Logins"
-          placeholder={readOnly ? '' : 'Type a login and press Enter'}
+          label={uiLabel('Logins')}
+          placeholder={readOnly ? '' : uiLabel('Type a login and press Enter')}
           toolTipContent="List of Windows logins allowed to use for desktop sessions."
           isDisabled={isProcessing}
           formatCreateLabel={label => `Login: ${label}`}
@@ -974,8 +1003,8 @@ export function LinuxDesktopAccessSection({
       {show.logins && (
         <FieldSelectCreatable
           isMulti
-          label="Logins"
-          placeholder={readOnly ? '' : 'Type a login and press Enter'}
+          label={uiLabel('Logins')}
+          placeholder={readOnly ? '' : uiLabel('Type a login and press Enter')}
           toolTipContent="List of Linux logins allowed to use for desktop sessions."
           isDisabled={isProcessing}
           formatCreateLabel={label => `Login: ${label}`}
@@ -1016,10 +1045,10 @@ export function GitHubOrganizationAccessSection({
       {show.organizations && (
         <FieldSelectCreatable
           isMulti
-          label="Organization Names"
+          label={uiLabel('Organization Names')}
           toolTipContent="A list of GitHub organization names allowed access to."
           placeholder={
-            readOnly ? '' : 'Type an organization name and press Enter'
+            readOnly ? '' : uiLabel('Type an organization name and press Enter')
           }
           isDisabled={isProcessing}
           formatCreateLabel={label => `Organization: ${label}`}

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { useEffect, useState } from 'react';
 
 import { Box, ButtonSecondary, Flex, Indicator, Subtitle3, Text } from 'design';
@@ -125,19 +126,22 @@ export const SelectSecurityGroups = ({
   return (
     <>
       <Flex alignItems="center" gap={1} mb={2}>
-        <Subtitle3>Select ECS Security Groups</Subtitle3>
+        <Subtitle3>{uiLabel('Select ECS Security Groups')}</Subtitle3>
         <IconTooltip>
           <Text>
-            Select ECS security group(s) based on the following requirements:
+            {uiLabel(
+              'Select ECS security group(s) based on the following requirements:'
+            )}{' '}
             <ul>
               <li>
-                The selected security group(s) must allow all outbound traffic
-                (eg: 0.0.0.0/0)
+                {uiLabel(
+                  'The selected security group(s) must allow all outbound traffic (eg: 0.0.0.0/0)'
+                )}
               </li>
               <li>
-                A security group attached to your database(s) must allow inbound
-                traffic from a security group you select or from all IPs in the
-                subnets you selected
+                {uiLabel(
+                  'A security group attached to your database(s) must allow inbound traffic from a security group you select or from all IPs in the subnets you selected'
+                )}
               </li>
             </ul>
           </Text>
@@ -145,9 +149,9 @@ export const SelectSecurityGroups = ({
       </Flex>
 
       <P mb={2}>
-        Select ECS security groups to assign to the Fargate service that will be
-        running the Teleport Database Service. If you don't select any security
-        groups, the default one for the VPC will be used.
+        {uiLabel(
+          "Select ECS security groups to assign to the Fargate service that will be running the Teleport Database Service. If you don't select any security groups, the default one for the VPC will be used."
+        )}
       </P>
       {/* TODO(bl-nero): Convert this to an alert box with embedded retry button */}
       {attempt.status === 'failed' && (
@@ -157,7 +161,7 @@ export const SelectSecurityGroups = ({
             <Text>{attempt.statusText}</Text>
           </Flex>
           <ButtonBlueText ml={1} onClick={fetchSecurityGroups}>
-            Retry
+            {uiLabel('Retry')}
           </ButtonBlueText>
         </>
       )}
@@ -178,7 +182,9 @@ export const SelectSecurityGroups = ({
           />
           <Flex alignItems="center" gap={3} mt={2}>
             <HoverTooltip
-              tipContent="Refreshing security groups will reset selections"
+              tipContent={uiLabel(
+                'Refreshing security groups will reset selections'
+              )}
               placement="top-start"
             >
               <ButtonSecondary
@@ -186,7 +192,7 @@ export const SelectSecurityGroups = ({
                 px={2}
                 disabled={disabled}
               >
-                <Icons.Refresh size="medium" mr={2} /> Refresh
+                <Icons.Refresh size="medium" mr={2} /> {uiLabel('Refresh')}
               </ButtonSecondary>
             </HoverTooltip>
             <P3>

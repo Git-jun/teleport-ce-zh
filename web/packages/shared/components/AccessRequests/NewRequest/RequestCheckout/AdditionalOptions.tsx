@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import { Box, ButtonIcon, Flex, LabelInput, Text } from 'design';
@@ -46,7 +47,7 @@ export function AdditionalOptions({
     <>
       <Flex justifyContent="space-between" alignItems="center">
         <Text mr={2} typography="body3">
-          Additional Options
+          {uiLabel('Additional Options')}
         </Text>
         <ButtonIcon
           onClick={() => setExpanded(e => !e)}
@@ -60,10 +61,13 @@ export function AdditionalOptions({
           {pendingRequestTtlOptions.length > 0 && (
             <LabelInput color="text.slightlyMuted" mb={3}>
               <Flex alignItems="center" mb={1}>
-                <Text mr={1}>Request expires if not reviewed in</Text>
+                <Text mr={1}>
+                  {uiLabel('Request expires if not reviewed in')}
+                </Text>
                 <IconTooltip>
-                  The request TTL which is the amount of time this request will
-                  be in the PENDING state before it expires.
+                  {uiLabel(
+                    'The request TTL which is the amount of time this request will be in the PENDING state before it expires.'
+                  )}
                 </IconTooltip>
               </Flex>
               <Select
@@ -77,10 +81,11 @@ export function AdditionalOptions({
           )}
           <LabelInput color="text.slightlyMuted">
             <Flex alignItems="center">
-              <Text mr={1}>Access Request Lifetime</Text>
+              <Text mr={1}>{uiLabel('Access Request Lifetime')}</Text>
               <IconTooltip>
-                The max duration of an access request, starting from its
-                creation, until it expires.
+                {uiLabel(
+                  'The max duration of an access request, starting from its creation, until it expires.'
+                )}
               </IconTooltip>
             </Flex>
             <Text>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { PropsWithChildren, useEffect } from 'react';
 import styled from 'styled-components';
 
@@ -150,35 +151,38 @@ export function Task({
           onClick={resolve}
           disabled={attempt.status === 'processing'}
         >
-          Mark as Resolved
+          {uiLabel('Mark as Resolved')}
         </ButtonBorder>
       }
       disabled={attempt.status === 'processing'}
     >
       {attempt.status === 'failed' && (
         <Alert kind="danger" details={attempt.statusText}>
-          Unable to resolve task
+          {uiLabel('Unable to resolve task')}
         </Alert>
       )}
-      <Attribute title="Integration Name">
+      <Attribute title={uiLabel('Integration Name')}>
         {taskAttempt.data.integration}
       </Attribute>
       {taskAttempt.data.state === TaskState.Resolved && (
-        <Attribute title="State">{taskAttempt.data.state}</Attribute>
+        <Attribute title={uiLabel('State')}>{taskAttempt.data.state}</Attribute>
       )}
-      <Attribute title="Resource Type">{resourceType.toUpperCase()}</Attribute>
-      <Attribute title="Region">{resource.region}</Attribute>
+      <Attribute title={uiLabel('Resource Type')}>
+        {resourceType.toUpperCase()}
+      </Attribute>
+      <Attribute title={uiLabel('Region')}>{resource.region}</Attribute>
       <H3 my={2} style={{ overflow: 'unset' }}>
-        Details
+        {uiLabel('Details')}
       </H3>
       <Markdown text={taskAttempt.data.description} enableLinks />
       <H3 my={2} style={{ overflow: 'unset' }}>
-        Impacted instances ({Object.keys(impacts).length})
+        {uiLabel('Impacted instances (')}
+        {Object.keys(impacts).length})
       </H3>
       <Table
         data={table.data}
         columns={table.columns}
-        emptyText={`No impacted instances`}
+        emptyText={uiLabel('No impacted instances')}
       />
     </SidePanel>
   );
@@ -202,7 +206,7 @@ function makeImpactsTable(instances: ImpactedInstances): {
         columns: [
           {
             key: 'instanceId',
-            headerText: 'Instances',
+            headerText: uiLabel('Instances'),
             render: item => {
               return (
                 <Cell>
@@ -218,7 +222,7 @@ function makeImpactsTable(instances: ImpactedInstances): {
           },
           {
             altKey: 'link',
-            headerText: 'Invocation Link',
+            headerText: uiLabel('Invocation Link'),
             render: item => {
               return (
                 item.invocationUrl && (
@@ -247,7 +251,7 @@ function makeImpactsTable(instances: ImpactedInstances): {
         columns: [
           {
             key: 'name',
-            headerText: 'Name',
+            headerText: uiLabel('Name'),
             render: item => {
               return item.resourceUrl ? (
                 <Cell>

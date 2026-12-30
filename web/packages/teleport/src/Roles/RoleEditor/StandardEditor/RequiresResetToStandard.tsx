@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useState } from 'react';
 
 import {
@@ -62,22 +63,22 @@ export const RequiresResetToStandard = ({
   return (
     <Info alignItems="flex-start">
       <Text>
-        This role is too complex to be edited in the standard editor. To
-        continue editing, go back to YAML editor or reset the affected fields to
-        standard settings.
+        {uiLabel(
+          'This role is too complex to be edited in the standard editor. To continue editing, go back to YAML editor or reset the affected fields to standard settings.'
+        )}
       </Text>
       <ButtonSecondary size="large" my={2} onClick={handleReviewClick}>
-        Review and Reset to Standard Settings
+        {uiLabel('Review and Reset to Standard Settings')}
       </ButtonSecondary>
       <Dialog open={dialogOpen}>
         <DialogHeader mb={4}>
-          <H2>Review and Reset to Standard Settings</H2>
+          <H2>{uiLabel('Review and Reset to Standard Settings')}</H2>
         </DialogHeader>
         <DialogContent mb={3}>
           <P2>
-            To support editing this role in the standard editor, the following
-            fields will be altered. Please review the list carefully before
-            continuing.
+            {uiLabel(
+              'To support editing this role in the standard editor, the following fields will be altered. Please review the list carefully before continuing.'
+            )}
           </P2>
 
           {conversionErrors.map(group => (
@@ -88,10 +89,10 @@ export const RequiresResetToStandard = ({
         </DialogContent>
         <Flex gap={3}>
           <ButtonPrimary block size="large" onClick={onReset}>
-            Reset to Standard Settings
+            {uiLabel('Reset to Standard Settings')}
           </ButtonPrimary>
           <ButtonSecondary block size="large" onClick={handleCancelClick}>
-            Cancel
+            {uiLabel('Cancel')}
           </ButtonSecondary>
         </Flex>
       </Dialog>
@@ -121,24 +122,33 @@ const ErrorGroupSection = ({
 const ErrorGroupSectionHeader = ({ type }: { type: ConversionErrorType }) => {
   switch (type) {
     case ConversionErrorType.UnsupportedField:
-      return <P2>The following fields are unsupported and will be deleted:</P2>;
+      return (
+        <P2>
+          {uiLabel('The following fields are unsupported and will be deleted:')}
+        </P2>
+      );
     case ConversionErrorType.UnsupportedValue:
       return (
         <P2>
-          The following fields have unsupported values and will be deleted:
+          {uiLabel(
+            'The following fields have unsupported values and will be deleted:'
+          )}
         </P2>
       );
     case ConversionErrorType.UnsupportedValueWithReplacement:
       return (
         <P2>
-          The following fields have unsupported values and will be replaced:
+          {uiLabel(
+            'The following fields have unsupported values and will be replaced:'
+          )}
         </P2>
       );
     case ConversionErrorType.UnsupportedChange:
       return (
         <P2>
-          Modifying the following fields is not supported at all, and they will
-          be reset to their original value:
+          {uiLabel(
+            'Modifying the following fields is not supported at all, and they will be reset to their original value:'
+          )}
         </P2>
       );
     default:
@@ -156,8 +166,8 @@ const ErrorMessage = ({ error }: { error: ConversionError }) => {
     case ConversionErrorType.UnsupportedValueWithReplacement:
       return (
         <>
-          <Mark>{path}</Mark>: will be replaced with{' '}
-          <Mark>{error.replacement}</Mark>
+          <Mark>{path}</Mark>
+          {uiLabel(': will be replaced with')} <Mark>{error.replacement}</Mark>
         </>
       );
     default:

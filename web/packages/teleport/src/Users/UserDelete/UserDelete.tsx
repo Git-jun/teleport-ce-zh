@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { Alert, ButtonSecondary, ButtonWarning, Text } from 'design';
@@ -77,16 +78,16 @@ export function UserDelete({
       open={true}
     >
       <DialogHeader>
-        <DialogTitle>Delete User?</DialogTitle>
+        <DialogTitle>{uiLabel('Delete User?')}</DialogTitle>
       </DialogHeader>
       <DialogContent>
         {deleteUser.isError && <Alert children={deleteUser.error.message} />}
         <Text mb={4}>
-          You are about to delete user
+          {uiLabel('You are about to delete user')}{' '}
           <Text bold as="span">
             {` ${username}`}
           </Text>
-          . This will revoke the user's access to this cluster.
+          {uiLabel(". This will revoke the user's access to this cluster.")}
         </Text>
       </DialogContent>
       <DialogFooter>
@@ -95,9 +96,9 @@ export function UserDelete({
           disabled={deleteUser.isPending}
           onClick={handleDelete}
         >
-          I understand, delete user
+          {uiLabel('I understand, delete user')}
         </ButtonWarning>
-        <ButtonSecondary onClick={onClose}>Cancel</ButtonSecondary>
+        <ButtonSecondary onClick={onClose}>{uiLabel('Cancel')}</ButtonSecondary>
       </DialogFooter>
     </Dialog>
   );

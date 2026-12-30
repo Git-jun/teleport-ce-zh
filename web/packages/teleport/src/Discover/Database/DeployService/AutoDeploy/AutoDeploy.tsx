@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect, useState } from 'react';
 import { useTheme } from 'styled-components';
 
@@ -245,7 +246,7 @@ export function AutoDeploy({ toggleDeployMethod }: DeployServiceProp) {
 
             <StyledBox mb={5}>
               <header>
-                <H3>Step 2</H3>
+                <H3>{uiLabel('Step 2')}</H3>
               </header>
               <SelectSubnetIds
                 selectedSubnetIds={selectedSubnetIds}
@@ -258,7 +259,7 @@ export function AutoDeploy({ toggleDeployMethod }: DeployServiceProp) {
 
             <StyledBox mb={5}>
               <header>
-                <H3>Step 3</H3>
+                <H3>{uiLabel('Step 3')}</H3>
               </header>
               <SelectSecurityGroups
                 selectedSecurityGroups={selectedSecurityGroups}
@@ -271,9 +272,9 @@ export function AutoDeploy({ toggleDeployMethod }: DeployServiceProp) {
 
             <StyledBox mb={5}>
               <header>
-                <H3>Step 4</H3>
+                <H3>{uiLabel('Step 4')}</H3>
                 <Subtitle3 mb={2}>
-                  Deploy the Teleport Database Service
+                  {uiLabel('Deploy the Teleport Database Service')}
                 </Subtitle3>
               </header>
               <ButtonSecondary
@@ -285,20 +286,22 @@ export function AutoDeploy({ toggleDeployMethod }: DeployServiceProp) {
                 mb={2}
               >
                 {isDeploying
-                  ? 'Redeploy Teleport Service'
-                  : 'Deploy Teleport Service'}
+                  ? uiLabel('Redeploy Teleport Service')
+                  : uiLabel('Deploy Teleport Service')}
               </ButtonSecondary>
               {hasError && (
                 <Box>
                   <TextIcon mt={3}>
                     <AlertIcon />
-                    Encountered Error: {attempt.statusText}
+                    {uiLabel('Encountered Error:')} {attempt.statusText}
                   </TextIcon>
                   <Text mt={2}>
-                    <b>Note:</b> If this is your first attempt, it might be that
-                    AWS has not finished propagating changes from{' '}
-                    <Mark>Step 1</Mark>. Try waiting a minute before attempting
-                    again.
+                    <b>{uiLabel('Note:')}</b>{' '}
+                    {uiLabel(
+                      'If this is your first attempt, it might be that AWS has not finished propagating changes from'
+                    )}{' '}
+                    <Mark>{uiLabel('Step 1')}</Mark>
+                    {uiLabel('. Try waiting a minute before attempting again.')}
                   </Text>
                 </Box>
               )}
@@ -323,13 +326,13 @@ export function AutoDeploy({ toggleDeployMethod }: DeployServiceProp) {
             {hasNoSubnets && selectedSubnetIds.length === 0 && (
               <TextIcon mt={3}>
                 <AlertIcon />
-                At least one subnet selection is required
+                {uiLabel('At least one subnet selection is required')}
               </TextIcon>
             )}
             {hasNoSecurityGroups && selectedSecurityGroups.length === 0 && (
               <TextIcon mt={3}>
                 <AlertIcon />
-                At least one security group selection is required
+                {uiLabel('At least one security group selection is required')}
               </TextIcon>
             )}
 
@@ -362,13 +365,15 @@ const Heading = ({
   }
   return (
     <>
-      <Header>Automatically Deploy a Database Service</Header>
+      <Header>{uiLabel('Automatically Deploy a Database Service')}</Header>
       <HeaderSubtitle>
-        Teleport needs a database service to be able to connect to your
-        database. Teleport can configure the permissions required to spin up an
-        ECS Fargate container (2vCPU, 4GB memory) in your Amazon account with
-        the ability to access databases in this region (<Mark>{region}</Mark>).
-        You will only need to do this once per geographical region.
+        {uiLabel(
+          'Teleport needs a database service to be able to connect to your database. Teleport can configure the permissions required to spin up an ECS Fargate container (2vCPU, 4GB memory) in your Amazon account with the ability to access databases in this region ('
+        )}
+        <Mark>{region}</Mark>
+        {uiLabel(
+          '). You will only need to do this once per geographical region.'
+        )}
       </HeaderSubtitle>
       <Box mb={5} mt={-3}>
         <Box minWidth="500px" maxWidth="998px">
@@ -377,8 +382,9 @@ const Heading = ({
         {!wantAutoDiscover && (
           <>
             <br />
-            Do you want to deploy a database service manually from one of your
-            existing servers?{' '}
+            {uiLabel(
+              'Do you want to deploy a database service manually from one of your existing servers?'
+            )}{' '}
             <AlternateInstructionButton
               onClick={toggleDeployMethod}
               disabled={togglerDisabled}
@@ -429,17 +435,17 @@ const CreateAccessRole = ({
 
   return (
     <StyledBox mb={5}>
-      <H3 mb={2}>Step 1</H3>
+      <H3 mb={2}>{uiLabel('Step 1')}</H3>
       <P mb={2}>
-        Name an IAM role for the Teleport Database Service and generate a
-        configuration command. The generated command will create the role and
-        configure permissions for it in your AWS account.
+        {uiLabel(
+          'Name an IAM role for the Teleport Database Service and generate a configuration command. The generated command will create the role and configure permissions for it in your AWS account.'
+        )}
       </P>
       <FieldInput
         mb={4}
         disabled={disabled}
         rule={requiredIamRoleName}
-        label="Name an IAM role"
+        label={uiLabel('Name an IAM role')}
         autoFocus
         value={taskRoleArn}
         placeholder="TeleportDatabaseAccess"
@@ -448,19 +454,21 @@ const CreateAccessRole = ({
         onChange={e => setTaskRoleArn(e.target.value)}
       />
       <ButtonSecondary mb={3} onClick={generateAutoConfigScript}>
-        {scriptUrl ? 'Regenerate Command' : 'Generate Command'}
+        {scriptUrl
+          ? uiLabel('Regenerate Command')
+          : uiLabel('Generate Command')}
       </ButtonSecondary>
       {scriptUrl && (
         <>
           <Text mb={2}>
-            Open{' '}
+            {uiLabel('Open')}{' '}
             <Link
               href="https://console.aws.amazon.com/cloudshell/home"
               target="_blank"
             >
-              AWS CloudShell
+              {uiLabel('AWS CloudShell')}
             </Link>{' '}
-            and copy/paste the following command:
+            {uiLabel('and copy/paste the following command:')}
           </Text>
           <Box mb={2}>
             <TextSelectCopyMulti
@@ -505,15 +513,16 @@ const DeployHints = ({
     const details = (
       <Flex flexDirection="column" gap={3}>
         <Text>
-          Visit your AWS{' '}
+          {uiLabel('Visit your AWS')}{' '}
           <Link target="_blank" href={svcDeployedAwsUrl}>
-            dashboard
+            {uiLabel('dashboard')}
           </Link>{' '}
-          to see progress details.
+          {uiLabel('to see progress details.')}
         </Text>
         <Text>
-          There are a few possible reasons for why we haven't been able to
-          detect your database service:
+          {uiLabel(
+            "There are a few possible reasons for why we haven't been able to detect your database service:"
+          )}
         </Text>
         <ul
           css={`
@@ -522,51 +531,62 @@ const DeployHints = ({
           `}
         >
           <li>
-            The subnets you selected do not route to an internet gateway (igw)
-            or a NAT gateway in a public subnet.
+            {uiLabel(
+              'The subnets you selected do not route to an internet gateway (igw) or a NAT gateway in a public subnet.'
+            )}
           </li>
           <li>
-            The security groups you selected do not allow outbound traffic (eg:{' '}
-            <Mark>0.0.0.0/0</Mark>) to pull the public Teleport image and to
-            reach your Teleport cluster.
+            {uiLabel(
+              'The security groups you selected do not allow outbound traffic (eg:'
+            )}{' '}
+            <Mark>0.0.0.0/0</Mark>
+            {uiLabel(
+              ') to pull the public Teleport image and to reach your Teleport cluster.'
+            )}
           </li>
           <li>
-            The security groups attached to your database(s) neither allow
-            inbound traffic from the security group you selected nor allow
-            inbound traffic from all IPs in the subnets you selected.
+            {uiLabel(
+              'The security groups attached to your database(s) neither allow inbound traffic from the security group you selected nor allow inbound traffic from all IPs in the subnets you selected.'
+            )}
           </li>
           <li>
-            There may be issues in the region you selected ({region}). Check the{' '}
+            {uiLabel('There may be issues in the region you selected (')}
+            {region}
+            {uiLabel('). Check the')}{' '}
             <ExternalLink
               target="_blank"
               href="https://health.aws.amazon.com/health/status"
             >
-              AWS Health Dashboard
+              {uiLabel('AWS Health Dashboard')}
             </ExternalLink>{' '}
-            for any problems.
+            {uiLabel('for any problems.')}
           </li>
           <li>
-            The network may be slow. Try waiting for a few more minutes or{' '}
+            {uiLabel(
+              'The network may be slow. Try waiting for a few more minutes or'
+            )}{' '}
             <AlternateInstructionButton onClick={abortDeploying}>
-              try manually deploying your own database service.
+              {uiLabel('try manually deploying your own database service.')}
             </AlternateInstructionButton>
           </li>
         </ul>
         <Text>
-          Refer to the{' '}
+          {uiLabel('Refer to the')}{' '}
           <Link
             target="_blank"
             href="https://goteleport.com/docs/admin-guides/management/guides/awsoidc-integration-rds/#troubleshooting"
           >
-            troubleshooting documentation
+            {uiLabel('troubleshooting documentation')}
           </Link>{' '}
-          for more details.
+          {uiLabel('for more details.')}
         </Text>
       </Flex>
     );
     return (
       <Alert kind="warning" alignItems="flex-start" details={details}>
-        We&apos;re still in the process of creating your database service
+        {uiLabel(
+          "We're still in the process of creating your database service"
+        )}
       </Alert>
     );
   }
@@ -574,20 +594,26 @@ const DeployHints = ({
   if (result) {
     return (
       <Alert kind="success" dismissible={false}>
-        Successfully created and detected your new database service.
+        {uiLabel(
+          'Successfully created and detected your new database service.'
+        )}
       </Alert>
     );
   }
 
   const details = (
     <Text>
-      It will take at least a minute for the Database Service to be created and
-      joined to your cluster. <br />
-      We will update this status once detected, meanwhile visit your AWS{' '}
+      {uiLabel(
+        'It will take at least a minute for the Database Service to be created and joined to your cluster.'
+      )}{' '}
+      <br />
+      {uiLabel(
+        'We will update this status once detected, meanwhile visit your AWS'
+      )}{' '}
       <Link target="_blank" href={svcDeployedAwsUrl}>
-        dashboard
+        {uiLabel('dashboard')}
       </Link>{' '}
-      to see progress details.
+      {uiLabel('to see progress details.')}
     </Text>
   );
   return (
@@ -598,7 +624,7 @@ const DeployHints = ({
       dismissible={false}
       details={details}
     >
-      Teleport is currently deploying a database service
+      {uiLabel('Teleport is currently deploying a database service')}
     </Alert>
   );
 };
@@ -610,16 +636,18 @@ function AutoDiscoverDeploySuccess({
 }) {
   const details = (
     <>
-      Discovery will complete in a minute. You can visit your AWS{' '}
+      {uiLabel('Discovery will complete in a minute. You can visit your AWS')}{' '}
       <Link target="_blank" href={svcDeployedAwsUrl}>
-        dashboard
+        {uiLabel('dashboard')}
       </Link>{' '}
-      to see progress details.
+      {uiLabel('to see progress details.')}
     </>
   );
   return (
     <Alert kind="success" dismissible={false} details={details}>
-      The required database services have been deployed successfully.
+      {uiLabel(
+        'The required database services have been deployed successfully.'
+      )}
     </Alert>
   );
 }

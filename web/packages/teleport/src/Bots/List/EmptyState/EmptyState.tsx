@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styled, { useTheme } from 'styled-components';
@@ -65,15 +66,15 @@ export function EmptyState() {
   return (
     <Box mt={4} data-testid="bots-empty-state">
       <Box mb={3}>
-        <H1 mb={3}>What are Bots?</H1>
+        <H1 mb={3}>{uiLabel('What are Bots?')}</H1>
         <Text css={{ maxWidth }}>
-          Static keys and API keys in your automated workflows are the target of
-          hackers and are one of the primary sources of security breaches.
+          {uiLabel(
+            'Static keys and API keys in your automated workflows are the target of hackers and are one of the primary sources of security breaches.'
+          )}{' '}
           <br />
-          Teleport Machine & Workload Identity replaces shared credentials and
-          secrets with short-lived X.509 or SSH certificates and gives you a
-          unified plan to register, define access policies, and audit all your
-          workflows.
+          {uiLabel(
+            'Teleport Machine & Workload Identity replaces shared credentials and secrets with short-lived X.509 or SSH certificates and gives you a unified plan to register, define access policies, and audit all your workflows.'
+          )}
         </Text>
       </Box>
       <FeatureContainer py={2} pr={2}>
@@ -83,22 +84,30 @@ export function EmptyState() {
             active={currIndex === 0}
             isSliding={!!intervalId}
             onClick={() => handleOnClick(0)}
-            title="Eliminate secrets and shared credentials from CI/CD workflows"
-            description="Teleport Machine & Workload Identity replaces passwords, API, and static keys with short-lived SSH and X.509 certificates."
+            title={uiLabel(
+              'Eliminate secrets and shared credentials from CI/CD workflows'
+            )}
+            description={uiLabel(
+              'Teleport Machine & Workload Identity replaces passwords, API, and static keys with short-lived SSH and X.509 certificates.'
+            )}
           />
           <DetailsTab
             active={currIndex === 1}
             isSliding={!!intervalId}
             onClick={() => handleOnClick(1)}
-            title="Control all your workflows from a unified plane."
-            description="Unify access policies and get structured audit events for all automatic workflows on your infrastructure. Lock out and terminate connections to potentially compromised workflows."
+            title={uiLabel('Control all your workflows from a unified plane.')}
+            description={uiLabel(
+              'Unify access policies and get structured audit events for all automatic workflows on your infrastructure. Lock out and terminate connections to potentially compromised workflows.'
+            )}
           />
           <DetailsTab
             active={currIndex === 2}
             isSliding={!!intervalId}
             onClick={() => handleOnClick(2)}
-            title="Works with everything you have"
-            description="Connect your ArgoCD, Jenkins, Spacelift, GitHub Actions, Ansible, Terraform, and more."
+            title={uiLabel('Works with everything you have')}
+            description={uiLabel(
+              'Connect your ArgoCD, Jenkins, Spacelift, GitHub Actions, Ansible, Terraform, and more.'
+            )}
           />
         </Box>
         <Box mt={-2} height={330}>
@@ -116,7 +125,7 @@ export function EmptyState() {
             to={cfg.getBotsNewRoute()}
             size="large"
           >
-            Create Your First Bot
+            {uiLabel('Create Your First Bot')}
           </ButtonPrimary>
         </Box>
       )}
@@ -162,11 +171,11 @@ const integrationsTop = [
     icon: <ResourceIcon height={TILE_ICON_HEIGHT} name="jenkins" />,
   },
   {
-    title: 'Terraform',
+    title: uiLabel('Terraform'),
     icon: <ResourceIcon height={TILE_ICON_HEIGHT} name="terraform" />,
   },
   {
-    title: 'Argo CD',
+    title: uiLabel('Argo CD'),
     icon: <Image height={TILE_ICON_HEIGHT} src={argoCD} />,
   },
 ];
@@ -181,7 +190,7 @@ const integrationsBottom = [
     icon: <ResourceIcon height={TILE_ICON_HEIGHT} name="ansible" />,
   },
   {
-    title: 'Spacelift',
+    title: uiLabel('Spacelift'),
     icon: <ResourceIcon height={TILE_ICON_HEIGHT} name="spacelift" />,
   },
 ];

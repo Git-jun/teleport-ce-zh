@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Fragment } from 'react';
 import styled from 'styled-components';
 
@@ -141,7 +142,7 @@ export function RequestView({
           onClick={() => assumeRole(request)}
           mt={4}
         >
-          {flags.isAssumed ? 'Assumed' : 'Assume Roles'}
+          {flags.isAssumed ? uiLabel('Assumed') : uiLabel('Assume Roles')}
         </ButtonPrimary>
       );
     } else {
@@ -151,7 +152,9 @@ export function RequestView({
             tipContent={getAssumeStartTimeTooltipText(request.assumeStartTime)}
             placement="top-start"
           >
-            <ButtonPrimary disabled={true}>Assume Roles</ButtonPrimary>
+            <ButtonPrimary disabled={true}>
+              {uiLabel('Assume Roles')}
+            </ButtonPrimary>
           </HoverTooltip>
         </Box>
       );
@@ -240,7 +243,9 @@ export function RequestView({
                             whiteSpace: 'nowrap',
                           }}
                         >
-                          is requesting permanent access to resources:
+                          {uiLabel(
+                            'is requesting permanent access to resources:'
+                          )}
                         </Text>
                         <ResourcesRequested resources={request.resources} />
                       </>
@@ -254,11 +259,12 @@ export function RequestView({
                             whiteSpace: 'nowrap',
                           }}
                         >
-                          is requesting roles:
+                          {uiLabel('is requesting roles:')}
                         </Text>
                         <RolesRequested roles={request.roles} />
                         <Text typography="body3">
-                          for {requestedAccessTime}, starting {startingTime}
+                          {uiLabel('for')} {requestedAccessTime}
+                          {uiLabel(', starting')} {startingTime}
                         </Text>
                       </>
                     )}
@@ -274,7 +280,7 @@ export function RequestView({
               >
                 {request.requestTTLDuration && request.state === 'PENDING' && (
                   <RequestTtlLabel typography="body4" ml={1}>
-                    Request expires in {request.requestTTLDuration}
+                    {uiLabel('Request expires in')} {request.requestTTLDuration}
                   </RequestTtlLabel>
                 )}
                 <ButtonBorder
@@ -283,7 +289,7 @@ export function RequestView({
                   size="small"
                   width="60px"
                 >
-                  Delete
+                  {uiLabel('Delete')}
                 </ButtonBorder>
               </Flex>
             </Flex>
@@ -337,7 +343,7 @@ export function RequestView({
           <Reviewers reviewers={request.reviewers} />
           <Box mt={3} ml={1}>
             <Text typography="body3" color="text.slightlyMuted">
-              Thresholds: {request.thresholdNames.join(', ')}
+              {uiLabel('Thresholds:')} {request.thresholdNames.join(', ')}
             </Text>
           </Box>
         </Box>
@@ -435,16 +441,18 @@ function Timestamp({
         {!isPromoted ? (
           assumeStartTime ? (
             <span>
-              modified the start time and {verb} this request {createdDuration}
+              {uiLabel('modified the start time and')} {verb}{' '}
+              {uiLabel('this request')} {createdDuration}
             </span>
           ) : (
             <span>
-              {verb} this request {createdDuration}
+              {verb} {uiLabel('this request')} {createdDuration}
             </span>
           )
         ) : (
           <span>
-            {verb} this request to permanent access with access list{' '}
+            {verb}{' '}
+            {uiLabel('this request to permanent access with access list')}{' '}
             <b>{promotedAccessListTitle}</b> {createdDuration}
           </span>
         )}
@@ -479,7 +487,7 @@ const AwsConsoleConstraintsList = <R extends object>({
 }) => {
   return (
     <Flex flexDirection="column" gap={2} mt={2}>
-      <Text bold>Role ARNs</Text>
+      <Text bold>{uiLabel('Role ARNs')}</Text>
       <Flex flexDirection="row" gap={2} flexWrap="wrap">
         {resource.constraints.aws_console.role_arns.map(arn => (
           <AWSConstraintChip key={arn} label={arn} />
@@ -556,15 +564,15 @@ function Comment({
             columns={[
               {
                 key: 'clusterName',
-                headerText: 'Cluster Name',
+                headerText: uiLabel('Cluster Name'),
               },
               {
                 key: 'kind',
-                headerText: 'Requested Resource Kind',
+                headerText: uiLabel('Requested Resource Kind'),
               },
               {
                 key: 'name',
-                headerText: 'Requested Resource Name',
+                headerText: uiLabel('Requested Resource Name'),
               },
             ]}
             emptyText=""
@@ -622,7 +630,7 @@ function Reviewers({ reviewers }: { reviewers: AccessRequestReviewer[] }) {
             border-color: ${props => props.theme.colors.spotBackground[1]};
           `}
         >
-          <H3 mr={2}>No Reviewers Yet</H3>
+          <H3 mr={2}>{uiLabel('No Reviewers Yet')}</H3>
         </Flex>
         {$reviewers}
       </>
@@ -639,7 +647,7 @@ function Reviewers({ reviewers }: { reviewers: AccessRequestReviewer[] }) {
           border-color: ${props => props.theme.colors.spotBackground[1]};
         `}
       >
-        <H3 mr={2}>Reviewers</H3>
+        <H3 mr={2}>{uiLabel('Reviewers')}</H3>
       </Flex>
       {$reviewers}
     </>
@@ -715,8 +723,9 @@ export function SuggestedAccessListTimestamp({
       </Box>
       <Box>
         <Text>
-          <BrandName>Teleport</BrandName> identified {accessLists.length} access
-          lists which grants similar requested resources:
+          <BrandName>Teleport</BrandName> {uiLabel('identified')}{' '}
+          {accessLists.length}{' '}
+          {uiLabel('access lists which grants similar requested resources:')}
         </Text>
         <Flex gap={2} flexWrap="wrap">
           {accessLists.map(acl => (

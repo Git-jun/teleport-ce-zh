@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import styled from 'styled-components';
 
 import { ButtonPrimary, Card, Text } from 'design';
@@ -27,7 +28,7 @@ export function Motd({ message, onClick }: Props) {
         {message}
       </StyledText>
       <ButtonPrimary width="100%" mt={3} size="large" onClick={onClick}>
-        Acknowledge
+        {uiLabel('Acknowledge')}
       </ButtonPrimary>
     </StyledCard>
   );

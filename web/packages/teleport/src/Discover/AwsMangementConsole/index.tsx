@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { ResourceViewConfig } from 'teleport/Discover/flow';
 import { ResourceSpec } from 'teleport/Discover/SelectResource';
 import { AwsAccount, Finished, ResourceKind } from 'teleport/Discover/Shared';
@@ -35,28 +36,28 @@ export const AwsMangementConsole: ResourceViewConfig<ResourceSpec> = {
   views() {
     return [
       {
-        title: 'Connect AWS Account',
+        title: uiLabel('Connect AWS Account'),
         component: AwsAccount,
         eventName: DiscoverEvent.IntegrationAWSOIDCConnectEvent,
       },
       {
-        title: 'Create Application Server',
+        title: uiLabel('Create Application Server'),
         component: CreateAppAccess,
         eventName: DiscoverEvent.CreateApplicationServer,
       },
       {
-        title: 'Set Up Access',
+        title: uiLabel('Set Up Access'),
         component: SetupAccess,
         eventName: DiscoverEvent.PrincipalsConfigure,
       },
       {
-        title: 'Test Connection',
+        title: uiLabel('Test Connection'),
         component: TestConnection,
         eventName: DiscoverEvent.TestConnection,
         manuallyEmitSuccessEvent: true,
       },
       {
-        title: 'Finished',
+        title: uiLabel('Finished'),
         component: Finished,
         eventName: DiscoverEvent.Completed,
         hide: true,

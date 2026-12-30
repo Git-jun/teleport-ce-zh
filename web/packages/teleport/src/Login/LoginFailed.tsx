@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { LoginFailed as CardFailed } from 'design/CardError';
 
 import { LogoHero } from 'teleport/components/LogoHero';
@@ -26,13 +27,23 @@ export function LoginFailed() {
   return (
     <Switch>
       <Route path={cfg.routes.loginErrorCallback}>
-        <LoginFailedComponent message="Unable to process SSO callback." />
+        <LoginFailedComponent
+          message={uiLabel('Unable to process SSO callback.')}
+        />
       </Route>
       <Route path={cfg.routes.loginErrorUnauthorized}>
-        <LoginFailedComponent message="You are not authorized, please contact your SSO administrator." />
+        <LoginFailedComponent
+          message={uiLabel(
+            'You are not authorized, please contact your SSO administrator.'
+          )}
+        />
       </Route>
       <Route path={cfg.routes.loginErrorEntraIDGroupsOverage}>
-        <LoginFailedComponent message="Your account is a member of more than 150 Entra ID groups. Please contact your SSO administrator to configure Graph API access on the Teleport SAML connector." />
+        <LoginFailedComponent
+          message={uiLabel(
+            'Your account is a member of more than 150 Entra ID groups. Please contact your SSO administrator to configure Graph API access on the Teleport SAML connector.'
+          )}
+        />
       </Route>
       <Route>
         <LoginFailedComponent />

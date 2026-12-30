@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useTheme } from 'styled-components';
 
 import Table, { Cell, LabelCell } from 'design/DataTable';
@@ -75,16 +76,16 @@ export default function UserList({
       columns={[
         {
           key: 'name',
-          headerText: 'Name',
+          headerText: uiLabel('Name'),
         },
         {
           key: 'roles',
-          headerText: 'Roles',
+          headerText: uiLabel('Roles'),
           render: ({ roles }) => <LabelCell data={roles} />,
         },
         {
           key: 'authType',
-          headerText: 'Type',
+          headerText: uiLabel('Type'),
           render: ({ authType, origin, isBot }) => (
             <Cell style={{ textTransform: 'capitalize' }}>
               {renderAuthType(authType, origin, isBot)}
@@ -105,7 +106,7 @@ export default function UserList({
           ),
         },
       ]}
-      emptyText="No Users Found"
+      emptyText={uiLabel('No Users Found')}
       isSearchable
     />
   );
@@ -116,7 +117,7 @@ export default function UserList({
     isBot?: boolean
   ) {
     if (isBot) {
-      return 'Bot';
+      return uiLabel('Bot');
     }
 
     switch (authType) {
@@ -134,7 +135,7 @@ export default function UserList({
       case 'oidc':
         return 'OIDC';
     }
-    return authType;
+    return authType === 'local' ? uiLabel('Local') : authType;
   }
 }
 
@@ -173,11 +174,15 @@ const ActionCell = ({
   return (
     <Cell align="right">
       <MenuButton>
-        {showEdit && <MenuItem onClick={onEdit}>Edit...</MenuItem>}
+        {showEdit && <MenuItem onClick={onEdit}>{uiLabel('Edit...')}</MenuItem>}
         {showReset && (
-          <MenuItem onClick={onReset}>Reset Authentication...</MenuItem>
+          <MenuItem onClick={onReset}>
+            {uiLabel('Reset Authentication...')}
+          </MenuItem>
         )}
-        {showDelete && <MenuItem onClick={onDelete}>Delete...</MenuItem>}
+        {showDelete && (
+          <MenuItem onClick={onDelete}>{uiLabel('Delete...')}</MenuItem>
+        )}
       </MenuButton>
     </Cell>
   );

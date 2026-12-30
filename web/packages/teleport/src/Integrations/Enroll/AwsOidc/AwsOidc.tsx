@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Link as InternalRouteLink } from 'react-router-dom';
 import styled from 'styled-components';
 
@@ -58,13 +59,12 @@ export function AwsOidc() {
 
   return (
     <Box pt={3}>
-      <Header>Set up your AWS account</Header>
+      <Header>{uiLabel('Set up your AWS account')}</Header>
 
       <Box width="800px" mb={4}>
-        Instead of storing long-lived static credentials, Teleport will become a
-        trusted OIDC provider with AWS to be able to request short lived
-        credentials when performing operations automatically such as when
-        connecting{' '}
+        {uiLabel(
+          'Instead of storing long-lived static credentials, Teleport will become a trusted OIDC provider with AWS to be able to request short lived credentials when performing operations automatically such as when connecting'
+        )}{' '}
         <RouteLink
           to={{
             pathname: `${cfg.routes.root}/discover`,
@@ -73,7 +73,7 @@ export function AwsOidc() {
         >
           AWS EC2
         </RouteLink>{' '}
-        or{' '}
+        {uiLabel('or')}{' '}
         <RouteLink
           to={{
             pathname: `${cfg.routes.root}/discover`,
@@ -82,14 +82,15 @@ export function AwsOidc() {
         >
           AWS RDS
         </RouteLink>{' '}
-        instances during resource enrollment.
+        {uiLabel('instances during resource enrollment.')}{' '}
         <Box mt={3}>
-          AWS Resources created by the integration are tagged so that you can
-          search and export them using the{' '}
+          {uiLabel(
+            'AWS Resources created by the integration are tagged so that you can search and export them using the'
+          )}{' '}
           <Link target="_blank" href={AWS_RESOURCE_GROUPS_TAG_EDITOR_LINK}>
             AWS Resource Groups / Tag Editor
           </Link>
-          . The following tags are applied:
+          {uiLabel('. The following tags are applied:')}{' '}
           <TextSelectCopyMulti
             bash={false}
             lines={[
@@ -111,14 +112,14 @@ export function AwsOidc() {
         {({ validator }) => (
           <>
             <Container mb={5} width={800}>
-              <Text bold>Step 1</Text>
+              <Text bold>{uiLabel('Step 1')}</Text>
               <Box width="600px">
                 <FieldInput
                   autoFocus={true}
                   rule={requiredIntegrationName}
                   value={integrationConfig.name}
-                  label="Give this AWS integration a name"
-                  placeholder="Integration Name"
+                  label={uiLabel('Give this AWS integration a name')}
+                  placeholder={uiLabel('Integration Name')}
                   onChange={e =>
                     setIntegrationConfig({
                       ...integrationConfig,
@@ -130,8 +131,10 @@ export function AwsOidc() {
                 <FieldInput
                   rule={requiredIamRoleName}
                   value={integrationConfig.roleName}
-                  placeholder="Integration role name"
-                  label="Give a name for an AWS IAM role this integration will create"
+                  placeholder={uiLabel('Integration role name')}
+                  label={uiLabel(
+                    'Give a name for an AWS IAM role this integration will create'
+                  )}
                   onChange={e =>
                     setIntegrationConfig({
                       ...integrationConfig,
@@ -148,7 +151,7 @@ export function AwsOidc() {
                     setScriptUrl('');
                   }}
                 >
-                  Edit
+                  {uiLabel('Edit')}
                 </ButtonSecondary>
               ) : (
                 <ButtonSecondary
@@ -160,7 +163,7 @@ export function AwsOidc() {
                     )
                   }
                 >
-                  Generate Command
+                  {uiLabel('Generate Command')}
                 </ButtonSecondary>
               )}
             </Container>
@@ -168,7 +171,7 @@ export function AwsOidc() {
               <>
                 <Container mb={5} width={800}>
                   <Flex gap={1} alignItems="center">
-                    <Text bold>Step 2</Text>
+                    <Text bold>{uiLabel('Step 2')}</Text>
                     <ConfigureAwsOidcSummary
                       roleName={integrationConfig.roleName}
                       integrationName={integrationConfig.name}
@@ -177,7 +180,7 @@ export function AwsOidc() {
                   <ShowConfigurationScript scriptUrl={scriptUrl} />
                 </Container>
                 <Container mb={5} width={800}>
-                  <Text bold>Step 3</Text>
+                  <Text bold>{uiLabel('Step 3')}</Text>
                   <RoleArnInput
                     roleName={integrationConfig.roleName}
                     roleArn={integrationConfig.roleArn}
@@ -196,7 +199,7 @@ export function AwsOidc() {
               <Flex>
                 <Icons.Warning mr={2} color="error.main" size="small" />
                 <Text color="error.main">
-                  Error: {createIntegrationAttempt.statusText}
+                  {uiLabel('Error:')} {createIntegrationAttempt.statusText}
                 </Text>
               </Flex>
             )}
@@ -209,14 +212,14 @@ export function AwsOidc() {
                   !integrationConfig.roleArn
                 }
               >
-                Create Integration
+                {uiLabel('Create Integration')}
               </ButtonPrimary>
               <ButtonSecondary
                 ml={3}
                 as={InternalRouteLink}
                 to={cfg.getIntegrationEnrollRoute(null)}
               >
-                Back
+                {uiLabel('Back')}
               </ButtonSecondary>
             </Box>
           </>

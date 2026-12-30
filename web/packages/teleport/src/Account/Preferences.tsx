@@ -19,6 +19,7 @@
 // Layout identifiers gotten from:
 // https://learn.microsoft.com/en-us/globalization/windows-keyboard-layouts
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect } from 'react';
 import { useTheme } from 'styled-components';
 
@@ -245,8 +246,10 @@ export function Preferences({ setErrorMessage }: PreferencesProps) {
         <div id="theme">
           <SingleRowBox>
             <Header
-              title="Theme"
-              description="Choose if Teleport's appearance should be light or dark, or follow your computer's settings."
+              title={uiLabel('Theme')}
+              description={uiLabel(
+                "Choose if Teleport's appearance should be light or dark, or follow your computer's settings."
+              )}
               icon={<Icon.Desktop />}
               actions={
                 <Box>
@@ -264,7 +267,7 @@ export function Preferences({ setErrorMessage }: PreferencesProps) {
                               runUpdatePreference({ theme: Theme.DARK })
                             }
                           />
-                          <Box ml={1}>Dark</Box>
+                          <Box ml={1}>{uiLabel('Dark')}</Box>
                         </Flex>
                       </Flex>
                     </label>
@@ -281,7 +284,7 @@ export function Preferences({ setErrorMessage }: PreferencesProps) {
                               runUpdatePreference({ theme: Theme.LIGHT })
                             }
                           />
-                          <Box ml={1}>Light</Box>
+                          <Box ml={1}>{uiLabel('Light')}</Box>
                         </Flex>
                       </Flex>
                     </label>
@@ -298,7 +301,7 @@ export function Preferences({ setErrorMessage }: PreferencesProps) {
                               runUpdatePreference({ theme: Theme.UNSPECIFIED })
                             }
                           />
-                          <Box ml={1}>System</Box>
+                          <Box ml={1}>{uiLabel('System')}</Box>
                         </Flex>
                       </Flex>
                     </label>
@@ -312,14 +315,17 @@ export function Preferences({ setErrorMessage }: PreferencesProps) {
       <div id="keyboard-layout">
         <SingleRowBox>
           <Header
-            title="Windows Desktop Session Keyboard Layout"
+            title={uiLabel('Windows Desktop Session Keyboard Layout')}
             description={
               <>
-                Choose keyboard layout for Windows Desktop sessions.
+                {uiLabel(
+                  'Choose keyboard layout for Windows Desktop sessions.'
+                )}{' '}
                 <br />
                 <br />
-                Note: To maintain keyboard layout settings your agents need to
-                be upgraded to Teleport 18.0.0 or later.
+                {uiLabel(
+                  'Note: To maintain keyboard layout settings your agents need to be upgraded to Teleport 18.0.0 or later.'
+                )}
               </>
             }
             icon={<Icon.Keyboard />}
@@ -336,15 +342,15 @@ export function Preferences({ setErrorMessage }: PreferencesProps) {
                     toastNotification.add({
                       severity: 'success',
                       content: {
-                        title: 'Change saved',
+                        title: uiLabel('Change saved'),
                       },
                     });
                   }}
                   isDisabled={updatePreferenceAttempt.status === 'processing'}
                   value={layoutValue}
-                  placeholder="Select Language/Country"
+                  placeholder={uiLabel('Select Language/Country')}
                   options={layoutOptions}
-                  aria-label="keyboard layout select"
+                  aria-label={uiLabel('keyboard layout select')}
                 />
               </Box>
             }

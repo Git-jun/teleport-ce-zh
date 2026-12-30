@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { memo, useId } from 'react';
 import { components, OptionProps } from 'react-select';
 import styled, { useTheme } from 'styled-components';
@@ -61,16 +62,18 @@ export const Options = memo(function Options({
 
   return (
     <Flex flexDirection="column" gap={3}>
-      <SectionPadding>Additional advanced settings</SectionPadding>
+      <SectionPadding>{uiLabel('Additional advanced settings')}</SectionPadding>
       <OptionsGridContainer
         border={1}
         borderColor={theme.colors.interactive.tonal.neutral[0]}
         borderRadius={3}
         p={3}
       >
-        <OptionsHeader>Global Settings</OptionsHeader>
+        <OptionsHeader>{uiLabel('Global Settings')}</OptionsHeader>
 
-        <OptionLabel htmlFor={maxSessionTTLId}>Max Session TTL</OptionLabel>
+        <OptionLabel htmlFor={maxSessionTTLId}>
+          {uiLabel('Max Session TTL')}
+        </OptionLabel>
         <Input
           id={maxSessionTTLId}
           value={value.maxSessionTTL}
@@ -79,7 +82,7 @@ export const Options = memo(function Options({
         />
 
         <OptionLabel htmlFor={clientIdleTimeoutId}>
-          Client Idle Timeout
+          {uiLabel('Client Idle Timeout')}
         </OptionLabel>
         <Input
           id={clientIdleTimeoutId}
@@ -90,7 +93,7 @@ export const Options = memo(function Options({
           }
         />
 
-        <Box>Disconnect When Certificate Expires</Box>
+        <Box>{uiLabel('Disconnect When Certificate Expires')}</Box>
         <BoolRadioGroup
           name="disconnect-expired-cert"
           value={value.disconnectExpiredCert}
@@ -98,7 +101,7 @@ export const Options = memo(function Options({
         />
 
         <OptionLabel htmlFor={requireMFATypeId}>
-          Require Session MFA
+          {uiLabel('Require Session MFA')}
         </OptionLabel>
         <Select
           inputId={requireMFATypeId}
@@ -109,7 +112,7 @@ export const Options = memo(function Options({
         />
 
         <OptionLabel htmlFor={defaultSessionRecordingModeId}>
-          Default Session Recording Mode
+          {uiLabel('Default Session Recording Mode')}
         </OptionLabel>
         <Select
           inputId={defaultSessionRecordingModeId}
@@ -124,7 +127,7 @@ export const Options = memo(function Options({
         <OptionsHeader separator>SSH</OptionsHeader>
 
         <OptionLabel htmlFor={createHostUserModeId}>
-          Create Host User Mode
+          {uiLabel('Create Host User Mode')}
         </OptionLabel>
         <Select
           inputId={createHostUserModeId}
@@ -134,7 +137,7 @@ export const Options = memo(function Options({
           onChange={m => onChange?.({ ...value, createHostUserMode: m })}
         />
 
-        <Box>Agent Forwarding</Box>
+        <Box>{uiLabel('Agent Forwarding')}</Box>
         <BoolRadioGroup
           name="forward-agent"
           value={value.forwardAgent}
@@ -142,7 +145,7 @@ export const Options = memo(function Options({
         />
 
         <OptionLabel htmlFor={sshSessionRecordingModeId}>
-          Session Recording Mode
+          {uiLabel('Session Recording Mode')}
         </OptionLabel>
         <Select
           inputId={sshSessionRecordingModeId}
@@ -153,7 +156,7 @@ export const Options = memo(function Options({
         />
 
         <OptionLabel htmlFor={sshPortForwardingModeId}>
-          Port Forwarding Mode
+          {uiLabel('Port Forwarding Mode')}
         </OptionLabel>
         <Select
           components={sshPortForwardingModeComponents}
@@ -164,9 +167,9 @@ export const Options = memo(function Options({
           onChange={m => onChange?.({ ...value, sshPortForwardingMode: m })}
         />
 
-        <OptionsHeader separator>Database</OptionsHeader>
+        <OptionsHeader separator>{uiLabel('Database')}</OptionsHeader>
 
-        <Box>Create Database User</Box>
+        <Box>{uiLabel('Create Database User')}</Box>
         <BoolRadioGroup
           name="create-db-user"
           value={value.createDBUser}
@@ -176,7 +179,7 @@ export const Options = memo(function Options({
         {/* TODO(bl-nero): a bug in YAML unmarshalling backend breaks the
           createDBUserMode field. Fix it and add the field here. */}
         <OptionLabel htmlFor={createDBUserModeId}>
-          Create Database User Mode
+          {uiLabel('Create Database User Mode')}
         </OptionLabel>
         <Select
           inputId={createDBUserModeId}
@@ -186,30 +189,30 @@ export const Options = memo(function Options({
           onChange={m => onChange?.({ ...value, createDBUserMode: m })}
         />
 
-        <OptionsHeader separator>Desktop</OptionsHeader>
+        <OptionsHeader separator>{uiLabel('Desktop')}</OptionsHeader>
 
-        <Box>Create Desktop User</Box>
+        <Box>{uiLabel('Create Desktop User')}</Box>
         <BoolRadioGroup
           name="create-desktop-user"
           value={value.createDesktopUser}
           onChange={c => onChange({ ...value, createDesktopUser: c })}
         />
 
-        <Box>Allow Clipboard Sharing</Box>
+        <Box>{uiLabel('Allow Clipboard Sharing')}</Box>
         <BoolRadioGroup
           name="desktop-clipboard"
           value={value.desktopClipboard}
           onChange={c => onChange({ ...value, desktopClipboard: c })}
         />
 
-        <Box>Allow Directory Sharing</Box>
+        <Box>{uiLabel('Allow Directory Sharing')}</Box>
         <BoolRadioGroup
           name="desktop-directory-sharing"
           value={value.desktopDirectorySharing}
           onChange={s => onChange({ ...value, desktopDirectorySharing: s })}
         />
 
-        <Box>Record Desktop Sessions</Box>
+        <Box>{uiLabel('Record Desktop Sessions')}</Box>
         <BoolRadioGroup
           name="record-desktop-sessions"
           value={value.recordDesktopSessions}
@@ -265,8 +268,8 @@ function BoolRadioGroup({
       name={name}
       flexDirection="row"
       options={[
-        { label: 'True', value: 'true' },
-        { label: 'False', value: 'false' },
+        { label: uiLabel('True'), value: 'true' },
+        { label: uiLabel('False'), value: 'false' },
       ]}
       value={String(value)}
       onChange={d => onChange(d === 'true')}

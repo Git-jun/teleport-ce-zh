@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import Table from 'design/DataTable';
 import { FetchStatus } from 'design/DataTable/types';
 
@@ -55,7 +56,7 @@ export const ClustersList = ({
       columns={[
         {
           altKey: 'radio-select',
-          headerText: 'Select',
+          headerText: uiLabel('Select'),
           render: item => {
             const isChecked = item.name === selectedCluster?.name;
             return (
@@ -72,14 +73,14 @@ export const ClustersList = ({
         },
         {
           key: 'name',
-          headerText: 'Name',
+          headerText: uiLabel('Name'),
           render: item => (
             <Cell {...disabledStates(item, autoDiscovery)}>{item.name}</Cell>
           ),
         },
         {
           key: 'labels',
-          headerText: 'Labels',
+          headerText: uiLabel('Labels'),
           render: item => (
             <Cell {...disabledStates(item, autoDiscovery)}>
               <Labels labels={item.labels} />
@@ -88,7 +89,7 @@ export const ClustersList = ({
         },
         {
           key: 'status',
-          headerText: 'Status',
+          headerText: uiLabel('Status'),
           render: item => (
             <StatusCell
               status={getStatus(item)}
@@ -98,7 +99,7 @@ export const ClustersList = ({
           ),
         },
       ]}
-      emptyText="No Results"
+      emptyText={uiLabel('No Results')}
       customSearchMatchers={[labelMatcher]}
       pagination={{ pageSize: 10 }}
       fetching={{ onFetchMore: fetchNextPage, fetchStatus }}

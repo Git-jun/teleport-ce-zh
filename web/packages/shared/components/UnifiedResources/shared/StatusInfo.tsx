@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { type JSX } from 'react';
 import styled, { css } from 'styled-components';
 
@@ -91,12 +92,12 @@ export function UnhealthyStatusInfo({
             target="_blank"
             href={getTroubleShootingLink(resource)}
           >
-            <BookOpenText /> Troubleshooting Guide
+            <BookOpenText /> {uiLabel('Troubleshooting Guide')}
           </ButtonBorder>
         </InfoParagraph>
 
         <InfoTitle mt={6}>
-          Affected Teleport {getAffectedResourceKind(resource)}:
+          {uiLabel('Affected Teleport')} {getAffectedResourceKind(resource)}:
         </InfoTitle>
         {attempt.status === 'failed' && (
           <Alert
@@ -112,7 +113,7 @@ export function UnhealthyStatusInfo({
           {attempt.status === 'success' && !servers?.length && (
             // Refresh might be required if all health checks passed
             // while unified resources page has been stale.
-            <Text bold>No Results. Try refreshing the page.</Text>
+            <Text bold>{uiLabel('No Results. Try refreshing the page.')}</Text>
           )}
           {attempt.status === 'success' && servers?.length > 0 && (
             <Box
@@ -190,14 +191,14 @@ function ConnectionHeader({
     return (
       <Flex gap={2} my={3}>
         <WarningIcon size={16} />
-        <H3>DB Connection Issue</H3>
+        <H3>{uiLabel('DB Connection Issue')}</H3>
       </Flex>
     );
   } else if (resource.kind === 'kube_cluster') {
     return (
       <Flex gap={2} my={3}>
         <WarningIcon size={16} />
-        <H3>Kubernetes Cluster Issue</H3>
+        <H3>{uiLabel('Kubernetes Cluster Issue')}</H3>
       </Flex>
     );
   }
@@ -240,8 +241,10 @@ function unhealthyStatus(numServers: number) {
   const serviceWord = numServers ? pluralize(numServers, 'service') : 'service';
   return (
     <>
-      {startingWord} Teleport database {serviceWord} proxying access to this
-      database cannot reach the database endpoint.
+      {startingWord} {uiLabel('Teleport database')} {serviceWord}{' '}
+      {uiLabel(
+        'proxying access to this database cannot reach the database endpoint.'
+      )}
     </>
   );
 }
@@ -251,11 +254,12 @@ function unknownStatus(numServers: number) {
   const serviceWord = numServers ? pluralize(numServers, 'service') : 'service';
   return (
     <>
-      {startingWord} Teleport database {serviceWord} proxying access to this
-      database {numServers > 1 ? 'are' : 'is'} not running network health checks
-      for the database endpoint. User connections will not be routed through
-      affected Teleport database services as long as other database services
-      report a healthy connection to the database.
+      {startingWord} {uiLabel('Teleport database')} {serviceWord}{' '}
+      {uiLabel('proxying access to this database')}{' '}
+      {numServers > 1 ? uiLabel('are') : uiLabel('is')}{' '}
+      {uiLabel(
+        'not running network health checks for the database endpoint. User connections will not be routed through affected Teleport database services as long as other database services report a healthy connection to the database.'
+      )}
     </>
   );
 }
@@ -299,23 +303,24 @@ function UnhealthyServerList({ servers }: { servers: SharedResourceServer[] }) {
       `}
     >
       <Text>
-        <InfoField>Hostname:</InfoField> {server.hostname}
+        <InfoField>{uiLabel('Hostname:')}</InfoField> {server.hostname}
       </Text>
       <Text>
         <InfoField>UUID:</InfoField> {server.hostId}
       </Text>
       <Text>
-        <InfoField>Status:</InfoField>{' '}
+        <InfoField>{uiLabel('Status:')}</InfoField>{' '}
         {server.targetHealth?.status || 'unknown'}
       </Text>
       {server.targetHealth?.message && (
         <Text>
-          <InfoField>Message:</InfoField> {server.targetHealth.message}
+          <InfoField>{uiLabel('Message:')}</InfoField>{' '}
+          {server.targetHealth.message}
         </Text>
       )}
       {server.targetHealth?.error && (
         <Text>
-          <InfoField>Error:</InfoField> {server.targetHealth.error}
+          <InfoField>{uiLabel('Error:')}</InfoField> {server.targetHealth.error}
         </Text>
       )}
     </Flex>

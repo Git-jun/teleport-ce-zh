@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Suspense, useEffect, useState } from 'react';
 
 import { Alert, Box, ButtonSecondary, Flex, Mark, Text } from 'design';
@@ -100,9 +101,9 @@ export default function Container(props: AgentStepProps) {
 
 const Heading = () => (
   <>
-    <Header>Configure Resource</Header>
+    <Header>{uiLabel('Configure Resource')}</Header>
     <HeaderSubtitle>
-      Install and configure the Teleport SSH Service
+      {uiLabel('Install and configure the Teleport SSH Service')}
     </HeaderSubtitle>
   </>
 );
@@ -125,15 +126,15 @@ function StepOne({
   onPrev(): void;
 }) {
   const nextLabelTxt = labels.length
-    ? 'Finish Adding Labels'
-    : 'Skip Adding Labels';
+    ? uiLabel('Finish Adding Labels')
+    : uiLabel('Skip Adding Labels');
   return (
     <>
       <StyledBox mb={5}>
         <header>
-          <H3>Step 1 (Optional)</H3>
+          <H3>{uiLabel('Step 1 (Optional)')}</H3>
           <Flex alignItems="center" gap={1} mb={2}>
-            <Subtitle3>Add Labels</Subtitle3>
+            <Subtitle3>{uiLabel('Add Labels')}</Subtitle3>
             <ResourceLabelTooltip resourceKind="server" toolTipPosition="top" />
           </Flex>
         </header>
@@ -155,7 +156,7 @@ function StepOne({
                     mr={2}
                     color="error.main"
                   />
-                  Encountered Error: {error.message}
+                  {uiLabel('Encountered Error:')} {error.message}
                 </TextIcon>
               )}
               <Box mt={3}>
@@ -165,7 +166,7 @@ function StepOne({
                   onClick={() => onShowScript(validator)}
                   disabled={processing}
                 >
-                  {showScript && !error ? 'Edit Labels' : nextLabelTxt}
+                  {showScript && !error ? uiLabel('Edit Labels') : nextLabelTxt}
                 </ButtonSecondary>
               </Box>
             </>
@@ -224,47 +225,53 @@ function StepTwoWithActionBtns(
     const details = (
       <>
         <Text mb={3}>
-          There are a couple of possible reasons for why we haven't been able to
-          detect your server.
+          {uiLabel(
+            "There are a couple of possible reasons for why we haven't been able to detect your server."
+          )}
         </Text>
 
         <ul>
           <li>
             <Text mb={1}>
-              The command was not run on the server you were trying to add.
+              {uiLabel(
+                'The command was not run on the server you were trying to add.'
+              )}
             </Text>
           </li>
           <li>
             <Text mb={3}>
-              The Teleport Service could not join this Teleport cluster. Check
-              the logs for errors by running{' '}
+              {uiLabel(
+                'The Teleport Service could not join this Teleport cluster. Check the logs for errors by running'
+              )}{' '}
               <Mark>journalctl -fu teleport</Mark>.
             </Text>
           </li>
         </ul>
 
         <Text>
-          We&apos;ll continue to look for the server whilst you diagnose the
-          issue.
+          {uiLabel(
+            "We'll continue to look for the server whilst you diagnose the issue."
+          )}
         </Text>
       </>
     );
     hint = (
       <Alert kind="warning" alignItems="flex-start" details={details}>
-        We&apos;re still looking for your server
+        {uiLabel("We're still looking for your server")}
       </Alert>
     );
   } else if (result) {
     hint = (
       <Alert kind="success">
-        Successfully detected your new Teleport instance.
+        {uiLabel('Successfully detected your new Teleport instance.')}
       </Alert>
     );
   } else {
     hint = (
       <Alert kind="neutral" icon={Icons.Restore}>
-        After running the command above, we&apos;ll automatically detect your
-        new Teleport instance.
+        {uiLabel(
+          "After running the command above, we'll automatically detect your new Teleport instance."
+        )}
       </Alert>
     );
   }
@@ -275,9 +282,11 @@ function StepTwoWithActionBtns(
         <>
           <StyledBox mb={5}>
             <header>
-              <H3>Step 2</H3>
+              <H3>{uiLabel('Step 2')}</H3>
               <Subtitle3 mb={3}>
-                Run the following command on the server you want to add
+                {uiLabel(
+                  'Run the following command on the server you want to add'
+                )}
               </Subtitle3>
             </header>
             <TextSelectCopyMulti

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import React, { PropsWithChildren, Ref } from 'react';
 import styled from 'styled-components';
 
@@ -96,7 +97,7 @@ class InnerMenuActionIcon extends React.Component<
         onClick={this.onOpen}
         {...buttonProps}
       >
-        {this.props.buttonText || 'Options'}
+        {this.props.buttonText || uiLabel('Options')}
         <ChevronDown
           ml={2}
           size="small"
@@ -133,13 +134,13 @@ class InnerMenuActionIcon extends React.Component<
             onClick={this.onOpen}
             {...buttonProps}
           >
-            {this.props.buttonText || 'Options'}
+            {this.props.buttonText || uiLabel('Options')}
           </ClearableMenuButton>
           <ClearButton
             type="button"
             size="small"
             compact
-            aria-label={'clear selection'}
+            aria-label={uiLabel('clear selection')}
             disabled={buttonProps?.disabled}
             onClick={e => {
               e.stopPropagation();

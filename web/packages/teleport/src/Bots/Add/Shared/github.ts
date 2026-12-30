@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { Option } from 'shared/components/Select';
 import { Rule } from 'shared/components/Validation/rules';
 import { getErrorMessage } from 'shared/utils/error';
@@ -32,11 +33,11 @@ export const refTypeOptions: RefTypeOption[] = [
     value: '',
   },
   {
-    label: 'Branch',
+    label: uiLabel('Branch'),
     value: 'branch',
   },
   {
-    label: 'Tag',
+    label: uiLabel('Tag'),
     value: 'tag',
   },
 ];
@@ -90,11 +91,11 @@ export function parseRepoAddress(repoAddr: string): {
 
 export const requireValidRepository: Rule = value => () => {
   if (!value) {
-    return { valid: false, message: 'Repository is required' };
+    return { valid: false, message: uiLabel('Repository is required') };
   }
   let repoAddr = value.trim();
   if (!repoAddr) {
-    return { valid: false, message: 'Repository is required' };
+    return { valid: false, message: uiLabel('Repository is required') };
   }
 
   // add protocol if user omited it

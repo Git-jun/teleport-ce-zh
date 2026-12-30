@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { TdHTMLAttributes } from 'react';
 
 import { Theme } from 'design/theme';
@@ -87,14 +88,14 @@ export function SortIndicator<T>({
   sortDir?: SortHeaderCellProps<T>['dir'];
 }) {
   if (sortDir === 'DESC') {
-    return <Icons.ChevronDown title="sort items desc" />;
+    return <Icons.ChevronDown title={uiLabel('sort items desc')} />;
   }
 
   if (sortDir === 'ASC') {
-    return <Icons.ChevronUp title="sort items asc" />;
+    return <Icons.ChevronUp title={uiLabel('sort items asc')} />;
   }
 
-  return <Icons.ChevronsVertical title="sort items" />;
+  return <Icons.ChevronsVertical title={uiLabel('sort items')} />;
 }
 
 export const TextCell = ({ data }: { data: unknown }) => (

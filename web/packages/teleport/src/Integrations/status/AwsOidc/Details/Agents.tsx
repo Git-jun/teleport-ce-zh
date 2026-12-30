@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import { useEffect } from 'react';
 import { useParams } from 'react-router';
 import { Link as InternalLink } from 'react-router-dom';
@@ -73,11 +74,11 @@ export function Agents() {
         columns={[
           {
             key: 'name',
-            headerText: 'Service Name',
+            headerText: uiLabel('Service Name'),
           },
           {
             key: 'matchingLabels',
-            headerText: 'Labels',
+            headerText: uiLabel('Labels'),
             render: ({ matchingLabels }) => (
               <LabelCell
                 data={matchingLabels.map(l => `${l.name}:${l.value}`)}
@@ -94,7 +95,7 @@ export function Agents() {
               state: { searchKeywords: resourceKind },
             }}
           >
-            Add Enrollment Rule
+            {uiLabel('Add Enrollment Rule')}
           </ButtonPrimary>
         }
         emptyHint="Set up Teleport Discovery service to monitor the dynamic [db] resources registered by the discovery services"

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { uiLabel } from 'design/uiLabel';
 import {
   Box,
   ButtonLink,
@@ -63,9 +64,9 @@ export function Manually({
       <DialogContent flex="0 0 auto">
         <Box mb={4}>
           <Text bold as="span">
-            Step 1
+            {uiLabel('Step 1')}
           </Text>{' '}
-          - Download Teleport package to your computer
+          {uiLabel('- Download Teleport package to your computer')}{' '}
           <DownloadLinks isEnterprise={isEnterprise} version={version} />
         </Box>
         {attempt.status === 'failed' && (
@@ -76,7 +77,7 @@ export function Manually({
         )}
       </DialogContent>
       <DialogFooter>
-        <ButtonSecondary onClick={onClose}>Close</ButtonSecondary>
+        <ButtonSecondary onClick={onClose}>{uiLabel('Close')}</ButtonSecondary>
       </DialogFooter>
     </>
   );
@@ -99,23 +100,23 @@ const StepsWithoutToken = ({ tshLoginCmd, host }: StepsWithoutTokenProps) => (
   <>
     <Box mb={4}>
       <Text bold as="span">
-        Step 2
+        {uiLabel('Step 2')}
       </Text>
-      {' - Log in to Teleport'}
+      {uiLabel('- Log in to Teleport')}
       <TextSelectCopy mt="2" text={tshLoginCmd} />
     </Box>
     <Box mb={4}>
       <Text bold as="span">
-        Step 3
+        {uiLabel('Step 3')}
       </Text>
-      {' - Generate a join token'}
+      {uiLabel('- Generate a join token')}
       <TextSelectCopy mt="2" text="tctl tokens add --type=app --format=text" />
     </Box>
     <Box mb="4">
       <Text bold as="span">
-        Step 4
+        {uiLabel('Step 4')}
       </Text>
-      {` - Configure your teleport agent`}
+      {uiLabel('- Configure your teleport agent')}
       <TextSelectCopy
         mt="2"
         text={getConfigCmd('[generated-join-token]', host)}
@@ -123,21 +124,24 @@ const StepsWithoutToken = ({ tshLoginCmd, host }: StepsWithoutTokenProps) => (
     </Box>
     <Box>
       <Text bold as="span">
-        Step 5
+        {uiLabel('Step 5')}
       </Text>
-      {` - Start the Teleport agent with the generated configuration file`}
+      {uiLabel(
+        '- Start the Teleport agent with the generated configuration file'
+      )}
       <TextSelectCopy mt="2" text={startCmd} />
     </Box>
     <Box>
-      {`* Note: For a self-hosted Teleport version, you may need to update DNS and obtain a TLS certificate for this application.
-            Learn more about application access `}
+      {uiLabel(
+        '* Note: For a self-hosted Teleport version, you may need to update DNS and obtain a TLS certificate for this application. Learn more about application access'
+      )}
       <Link
         href={
           'https://goteleport.com/docs/enroll-resources/application-access/getting-started/'
         }
         target="_blank"
       >
-        here
+        {uiLabel('here')}
       </Link>
       .
     </Box>
@@ -154,25 +158,27 @@ const StepsWithToken = ({ token, host, createToken }: StepsWithTokenProps) => (
   <>
     <Box mb={4}>
       <Text bold as="span">
-        Step 2
+        {uiLabel('Step 2')}
       </Text>
-      {` - Configure your teleport agent`}
+      {uiLabel('- Configure your teleport agent')}
       <Text mt="1">
-        The token will be valid for{' '}
+        {uiLabel('The token will be valid for')}{' '}
         <Text bold as={'span'}>
           {token.expiryText}.
         </Text>
       </Text>
       <TextSelectCopy mt="2" text={getConfigCmd(token.id, host)} />
       <Box>
-        <ButtonLink onClick={createToken}>Regenerate Token</ButtonLink>
+        <ButtonLink onClick={createToken}>
+          {uiLabel('Regenerate Token')}
+        </ButtonLink>
       </Box>
     </Box>
     <Box>
       <Text bold as="span">
-        Step 3
+        {uiLabel('Step 3')}
       </Text>
-      {` - Start the Teleport agent with the configuration file`}
+      {uiLabel('- Start the Teleport agent with the configuration file')}
       <TextSelectCopy mt="2" text={startCmd} />
     </Box>
   </>
