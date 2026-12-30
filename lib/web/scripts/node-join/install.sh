@@ -579,7 +579,16 @@ EOF
 # installs the provided teleport config (for node service)
 install_teleport_node_config() {
     log "Writing Teleport node service config to ${TELEPORT_CONFIG_PATH}"
+    local -a node_name_args=()
+    if [[ -n ${TP_JOIN_NODE_NAME:-} ]]; then
+        if [[ ! $TP_JOIN_NODE_NAME =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]{0,252}$ ]]; then
+            echo 'Invalid Teleport node name' >&2
+            exit 1
+        fi
+        node_name_args=(--node-name "$TP_JOIN_NODE_NAME")
+    fi
     ${TELEPORT_BINARY_DIR}/teleport node configure \
+      "${node_name_args[@]}" \
       --silent \
       --token ${JOIN_TOKEN} \
       ${JOIN_METHOD_FLAG} \

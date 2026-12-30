@@ -67,6 +67,7 @@ import { FeatureFlags } from 'teleport/types';
 import { useUser } from 'teleport/User/UserContext';
 import useStickyClusterId from 'teleport/useStickyClusterId';
 
+import { AssetBook } from './AssetBook';
 import { ResourceActionButton } from './ResourceActionButton';
 import { StatusInfo } from './StatusInfo';
 
@@ -76,6 +77,7 @@ export function UnifiedResources() {
   return (
     <FeatureBox px={4}>
       <ResizingResourceWrapper>
+        {!isLeafCluster && <AssetBook key={clusterId} clusterId={clusterId} />}
         <SamlAppActionProvider>
           <ClusterResources
             key={clusterId} // when the current cluster changes, remount the component

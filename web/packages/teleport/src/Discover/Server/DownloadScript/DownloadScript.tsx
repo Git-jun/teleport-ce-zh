@@ -35,6 +35,8 @@ import {
 } from 'teleport/Discover/Shared/useJoinTokenSuspender';
 import { ResourceLabel } from 'teleport/services/agents';
 import { Node } from 'teleport/services/nodes';
+import { inventory } from 'teleport/UnifiedResources/AssetBook';
+import useStickyClusterId from 'teleport/useStickyClusterId';
 
 import {
   ActionButtons,
@@ -52,6 +54,13 @@ const SHOW_HINT_TIMEOUT = 1000 * 60 * 5; // 5 minutes
 export default function Container(props: AgentStepProps) {
   const [labels, setLabels] = useState<ResourceLabel[]>([]);
   const [showScript, setShowScript] = useState(false);
+  const [nodeName, setName] = useState('');
+  const [group, setGroup] = useState('');
+  const [groups, setGroups] = useState<string[]>([]);
+  const [loadError, setLoadError] = useState('');
+  const { clusterId, isLeafCluster } = useStickyClusterId();
+  const invalid =
+    nodeName !== '' && !/^[A-Za-z0-9][A-Za-z0-9.-]{0,252}$/.test(nodeName);
 
   function toggleShowScript(validator: Validator) {
     if (!validator.validate()) {
@@ -71,7 +80,7 @@ export default function Container(props: AgentStepProps) {
   return (
     <CatchError
       onRetry={() => clearCachedJoinTokenResult([ResourceKind.Server])}
-      fallbackFn={fbProps => (
+      fallbackFn={(fbProps) => (
         <>
           <Heading />
           <StepOne
@@ -92,8 +101,70 @@ export default function Container(props: AgentStepProps) {
         }
       >
         <Heading />
-        <StepOne {...commonProps} />
-        {showScript && <StepTwoWithActionBtns {...props} labels={labels} />}
+        <StyledBox mb={3}>
+          <label>
+            {uiLabel('Node name (optional)', '节点名称（留空使用系统主机名）')}{' '}
+            <input
+              disabled={showScript}
+              maxLength={253}
+              value={nodeName}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="web-01"
+            />
+          </label>
+          {invalid && (
+            <p role="alert">
+              {uiLabel(
+                'Use letters, digits, dots and hyphens. Start with a letter or digit.',
+                '仅支持英文字母、数字、点和短横线，以字母或数字开头。'
+              )}
+            </p>
+          )}
+          {!isLeafCluster && (
+            <p>
+              <button
+                type="button"
+                disabled={showScript}
+                onClick={async () => {
+                  try {
+                    setGroups((await inventory(clusterId)).Groups);
+                    setLoadError('');
+                  } catch {
+                    setLoadError(
+                      uiLabel(
+                        'Inventory unavailable or not authorized',
+                        '分组不可用或无管理权限'
+                      )
+                    );
+                  }
+                }}
+              >
+                {uiLabel('Load groups', '加载分组')}
+              </button>{' '}
+              <select
+                disabled={showScript}
+                value={group}
+                onChange={(e) => setGroup(e.target.value)}
+              >
+                <option value="">{uiLabel('No assignment', '暂不分组')}</option>
+                {groups.map((g) => (
+                  <option key={g}>{g}</option>
+                ))}
+              </select>{' '}
+              {loadError}
+            </p>
+          )}
+        </StyledBox>
+        <StepOne {...commonProps} processing={invalid} />
+        {showScript && !invalid && (
+          <StepTwoWithActionBtns
+            {...props}
+            labels={labels}
+            nodeName={nodeName}
+            group={group}
+            clusterIdForBook={clusterId}
+          />
+        )}
       </Suspense>
     </CatchError>
   );
@@ -185,8 +256,15 @@ function StepOne({
 }
 
 function StepTwoWithActionBtns(
-  props: AgentStepProps & { labels: ResourceLabel[] }
+  props: AgentStepProps & {
+    labels: ResourceLabel[];
+    nodeName: string;
+    group: string;
+    clusterIdForBook: string;
+  }
 ) {
+  const [assignError, setAssignError] = useState('');
+  const [saving, setSaving] = useState(false);
   // Fetches join token.
   const { joinToken } = useJoinTokenSuspender({
     resourceKinds: [ResourceKind.Server],
@@ -208,7 +286,36 @@ function StepTwoWithActionBtns(
     }
   }, [active]);
 
-  function handleNextStep() {
+  async function handleNextStep() {
+    if (!result || saving) return;
+    if (props.group) {
+      setSaving(true);
+      try {
+        const book = await inventory(props.clusterIdForBook);
+        const node = book.Assets[result.id];
+        if (
+          !node?.Online ||
+          node.Name !== result.hostname ||
+          (node.Group && node.Group !== props.group)
+        )
+          throw new Error('Node identity or group changed');
+        await inventory(props.clusterIdForBook, {
+          Action: 'move',
+          IDs: [result.id],
+          Group: props.group,
+          Revision: book.Revision,
+        });
+      } catch (e) {
+        setAssignError(
+          uiLabel(
+            'Node detected but grouping failed. Retry or assign manually.',
+            '节点已检测到，分组失败。请重试或在资产管理手动分组。'
+          )
+        );
+        setSaving(false);
+        return;
+      }
+    }
     props.updateAgentMeta({
       ...props.agentMeta,
       // Node is an oddity in that the hostname is the more
@@ -290,21 +397,27 @@ function StepTwoWithActionBtns(
               </Subtitle3>
             </header>
             <TextSelectCopyMulti
-              lines={[{ text: createBashCommand(joinToken.id) }]}
+              lines={[
+                { text: createBashCommand(joinToken.id, props.nodeName) },
+              ]}
             />
           </StyledBox>
           {hint}
         </>
       )}
+      {assignError && <p role="alert">{assignError}</p>}
       <ActionButtons
         onProceed={handleNextStep}
-        disableProceed={!result}
+        disableProceed={!result || saving}
         onPrev={props.prevStep}
       />
     </>
   );
 }
 
-function createBashCommand(tokenId: string) {
-  return `sudo bash -c "$(curl -fsSL ${cfg.getNodeScriptUrl(tokenId)})"`;
+function createBashCommand(tokenId: string, nodeName: string) {
+  if (nodeName && !/^[A-Za-z0-9][A-Za-z0-9.-]{0,252}$/.test(nodeName))
+    throw new Error('Invalid node name');
+  const prefix = nodeName ? `env TP_JOIN_NODE_NAME=${nodeName} ` : '';
+  return `sudo ${prefix}bash -c "$(curl -fsSL ${cfg.getNodeScriptUrl(tokenId)})"`;
 }
