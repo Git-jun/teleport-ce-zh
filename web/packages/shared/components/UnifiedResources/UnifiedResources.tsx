@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { useWebText } from 'shared/libs/webLocale';
 import React, {
   Children,
   PropsWithChildren,
@@ -140,8 +141,7 @@ export type SelectedResource = {
  * internally just app resources atm.
  */
 export type ResourceFilterKind =
-  | SharedUnifiedResource['resource']['kind']
-  | 'mcp';
+  SharedUnifiedResource['resource']['kind'] | 'mcp';
 
 export type FilterKind = {
   kind: ResourceFilterKind;
@@ -278,6 +278,7 @@ export interface UnifiedResourcesProps {
 }
 
 export function UnifiedResources(props: UnifiedResourcesProps) {
+  const t = useWebText();
   const {
     params,
     setParams,
@@ -697,7 +698,7 @@ export function UnifiedResources(props: UnifiedResourcesProps) {
               key={tab.value}
               onClick={() => selectTab(tab.value)}
               disabled={false}
-              title={tab.label}
+              title={t(tab.label)}
               isSelected={
                 params.pinnedOnly
                   ? tab.value === DefaultTab.PINNED

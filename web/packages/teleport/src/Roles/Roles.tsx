@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import { useEffect, useState } from 'react';
 
 import { Alert, Box, Button, Flex, Link } from 'design';
@@ -186,7 +187,9 @@ export function Roles(props: State & RolesProps) {
   return (
     <FeatureBox>
       <FeatureHeader alignItems="center" justifyContent="space-between">
-        <FeatureHeaderTitle>Roles</FeatureHeaderTitle>
+        <FeatureHeaderTitle>
+          <UiText text="Roles" />
+        </FeatureHeaderTitle>
         <InfoGuideButton config={{ guide: <InfoGuide /> }}>
           <HoverTooltip
             placement="bottom"
@@ -214,7 +217,7 @@ export function Roles(props: State & RolesProps) {
               disabled={!canCreate}
               onClick={handleCreate}
             >
-              Create New Role
+              <UiText text="Create New Role" />
             </Button>
           </HoverTooltip>
         </InfoGuideButton>

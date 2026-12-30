@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import { useRef, useState } from 'react';
 import styled, { useTheme } from 'styled-components';
 
@@ -138,7 +139,7 @@ export function UserMenuNav({
           onKeyUp={e => (e.key === 'Enter' || e.key === ' ') && setOpen(false)}
         >
           <DropdownItemIcon>{<item.topMenuItem.icon />}</DropdownItemIcon>
-          {item.topMenuItem.title}
+          <UiText text={item.topMenuItem.title} />
         </DropdownItemLink>
       </DropdownItem>
     );
@@ -224,7 +225,7 @@ export function UserMenuNav({
             <DropdownItemIcon>
               <LogoutIcon />
             </DropdownItemIcon>
-            Logout
+            <UiText text="Logout" />
           </DropdownItemButton>
         </DropdownItem>
       </Dropdown>

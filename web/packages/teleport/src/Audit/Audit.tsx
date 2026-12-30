@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import { useState } from 'react';
 
 import { Box, Indicator } from 'design';
@@ -59,7 +60,9 @@ function Audit(props: State) {
   return (
     <FeatureBox>
       <FeatureHeader alignItems="center">
-        <FeatureHeaderTitle mr="8">Audit Log</FeatureHeaderTitle>
+        <FeatureHeaderTitle mr="8">
+          <UiText text="Audit Log" />
+        </FeatureHeaderTitle>
         <RangePicker
           ml="auto"
           range={range}

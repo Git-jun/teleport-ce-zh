@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import { Link } from 'react-router-dom';
 
 import { Button } from 'design';
@@ -71,7 +72,11 @@ export default function AgentButtonAdd(props: Props) {
         width="240px"
         onClick={onClick}
       >
-        {agent === 'unified_resource' ? 'Enroll New Resource' : `Add ${agent}`}
+        {agent === 'unified_resource' ? (
+          <UiText text="Enroll New Resource" />
+        ) : (
+          `Add ${agent}`
+        )}
       </Button>
     </Link>
   );

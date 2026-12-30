@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import { useCallback, useMemo, useState, type JSX } from 'react';
 import styled from 'styled-components';
 
@@ -360,7 +361,9 @@ export function ClusterResources({
               alignItems="center"
               justifyContent="space-between"
             >
-              <FeatureHeaderTitle>Resources</FeatureHeaderTitle>
+              <FeatureHeaderTitle>
+                <UiText text="Resources" />
+              </FeatureHeaderTitle>
               <Flex alignItems="center">
                 {!showCheckout && (
                   <AgentButtonAdd

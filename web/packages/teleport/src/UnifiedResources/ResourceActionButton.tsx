@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import React, { useState, type JSX } from 'react';
 
 import { ButtonBorder, ButtonWithMenu, MenuItem } from 'design';
@@ -275,13 +276,13 @@ const AppLaunch = ({ app }: AppLaunchProps) => {
             onClick={() => actions.startEdit(currentSamlAppSpec)}
             disabled={!userSamlIdPPerm.edit} // disable props does not disable onClick
           >
-            Edit
+            <UiText text="Edit" />
           </MenuItem>
           <MenuItem
             onClick={() => actions.startDelete(currentSamlAppSpec)}
             disabled={!userSamlIdPPerm.remove} // disable props does not disable onClick
           >
-            Delete
+            <UiText text="Delete" />
           </MenuItem>
         </>
       );
@@ -327,7 +328,7 @@ function DatabaseConnect({ database }: { database: Database }) {
           setOpen(true);
         }}
       >
-        Connect
+        <UiText text="Connect" />
       </ButtonBorder>
       {open && (
         <DbConnectDialog
@@ -361,7 +362,7 @@ const KubeConnect = ({ kube }: { kube: Kube }) => {
         size="small"
         onClick={() => setOpen(true)}
       >
-        Connect
+        <UiText text="Connect" />
       </ButtonBorder>
       {open && (
         <KubeConnectDialog
@@ -396,7 +397,7 @@ function GitServerConnect({ gitServer }: { gitServer: GitServer }) {
           setOpen(true);
         }}
       >
-        Connect
+        <UiText text="Connect" />
       </ButtonBorder>
       {open && (
         <GitServerConnectDialog
@@ -423,7 +424,7 @@ function TcpAppConnect({ app }: { app: App }) {
         size="small"
         onClick={() => setOpen(true)}
       >
-        Connect
+        <UiText text="Connect" />
       </ButtonBorder>
       {open && <TcpAppConnectDialog app={app} onClose={() => setOpen(false)} />}
     </>
@@ -445,7 +446,7 @@ function LLMAppConnect({ app }: { app: App }) {
         size="small"
         onClick={() => setOpen(true)}
       >
-        Connect
+        <UiText text="Connect" />
       </ButtonBorder>
       {open && <LLMAppConnectDialog app={app} onClose={() => setOpen(false)} />}
     </>
@@ -467,7 +468,7 @@ function MCPAppConnect({ app }: { app: App }) {
         size="small"
         onClick={() => setOpen(true)}
       >
-        Connect
+        <UiText text="Connect" />
       </ButtonBorder>
       {open && <MCPAppConnectDialog app={app} onClose={() => setOpen(false)} />}
     </>

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import { useState } from 'react';
 
 import { Box, Indicator } from 'design';
@@ -55,7 +56,9 @@ function Recordings({
   return (
     <FeatureBox>
       <FeatureHeader alignItems="center">
-        <FeatureHeaderTitle mr="8">Session Recordings</FeatureHeaderTitle>
+        <FeatureHeaderTitle mr="8">
+          <UiText text="Session Recordings" />
+        </FeatureHeaderTitle>
         <RangePicker
           ml="auto"
           range={range}

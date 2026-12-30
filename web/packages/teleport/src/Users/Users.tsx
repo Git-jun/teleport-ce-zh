@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import React, { useEffect, useMemo, useRef } from 'react';
 import { Link as InternalLink } from 'react-router-dom';
 
@@ -195,7 +196,9 @@ export function Users(props: State) {
   return (
     <FeatureBox>
       <FeatureHeader justifyContent="space-between">
-        <FeatureHeaderTitle>Users</FeatureHeaderTitle>
+        <FeatureHeaderTitle>
+          <UiText text="Users" />
+        </FeatureHeaderTitle>
         {serverSidePagination.attempt.status === 'success' && (
           <Flex gap={2}>
             {!InviteCollaborators && (
@@ -237,7 +240,7 @@ export function Users(props: State) {
                   width="240px"
                   onClick={onStartCreate}
                 >
-                  Create New User
+                  <UiText text="Create New User" />
                 </Button>
               </HoverTooltip>
             )}

@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import React, { useCallback, useState } from 'react';
 import { useHistory } from 'react-router';
 import styled from 'styled-components';
@@ -133,7 +134,9 @@ export function Account({
             onClick={history.goBack}
             style={{ cursor: 'pointer' }}
           />
-          <FeatureHeaderTitle>Account Settings</FeatureHeaderTitle>
+          <FeatureHeaderTitle>
+            <UiText text="Account Settings" />
+          </FeatureHeaderTitle>
         </FeatureHeader>
         {!!errorMessage && (
           <Danger dismissible onDismiss={() => setErrorMessage(null)}>

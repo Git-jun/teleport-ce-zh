@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { WebLanguageSwitch } from 'shared/libs/webLocale';
 import React from 'react';
 import { matchPath, useHistory } from 'react-router';
 import { Link } from 'react-router-dom';
@@ -80,6 +81,7 @@ export function TopBar({
             // scopes.
             !scope && <Notifications iconSize={iconSize} />
           }
+          <WebLanguageSwitch />
           <UserMenuNav
             username={ctx.storeUser.state.username}
             hideFeatures={feature instanceof FeatureScopes}

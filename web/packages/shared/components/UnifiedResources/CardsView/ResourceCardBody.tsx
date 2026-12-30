@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import styled from 'styled-components';
 
 import { Box, ButtonLink, Flex, Text } from 'design';
@@ -78,7 +79,12 @@ export function ResourceCardBody({
         {primaryDesc && (
           <SingleLineBox ml={1} title={primaryDesc}>
             <Text typography="body3" color="text.slightlyMuted">
-              {primaryDesc}
+              {viewItem.primaryIconName === 'server' &&
+              primaryDesc === 'SSH Server' ? (
+                <UiText text="SSH Server" />
+              ) : (
+                primaryDesc
+              )}
             </Text>
           </SingleLineBox>
         )}

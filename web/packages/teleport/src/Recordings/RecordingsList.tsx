@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import { ButtonPrimary } from 'design';
 import Table, { Cell, TextCell } from 'design/DataTable';
 import * as Icons from 'design/Icon';
@@ -148,7 +149,7 @@ const renderPlayCell = (
         target="_blank"
         size="small"
       >
-        Play
+        <UiText text="Play" />
       </ButtonPrimary>
     </Cell>
   );

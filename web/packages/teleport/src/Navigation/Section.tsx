@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import React, {
   ComponentProps,
   forwardRef,
@@ -95,7 +96,7 @@ export function DefaultSection({
         {...useDefaultNavigation(section)}
       >
         <CategoryIcon category={section.category} />
-        {section.category}
+        <UiText text={section.category} />
       </CategoryButton>
 
       <RightPanel
@@ -138,7 +139,9 @@ export function DefaultSection({
                   }}
                 >
                   <subsection.icon size={16} />
-                  <P2>{subsection.title}</P2>
+                  <P2>
+                    <UiText text={subsection.title} />
+                  </P2>
                   {subsection.isHyperLink && (
                     <ArrowSquareIn size={16} color="text.muted" />
                   )}
@@ -173,7 +176,7 @@ export const CustomChildrenSection = forwardRef<
         {...props}
       >
         <CategoryIcon category={section.category} />
-        {section.category}
+        <UiText text={section.category} />
       </CategoryButton>
       {children}
     </>
@@ -202,7 +205,7 @@ export function StandaloneSection({
       to={route}
     >
       <Icon />
-      {title}
+      <UiText text={title} />
     </CategoryButton>
   );
 }
@@ -255,7 +258,7 @@ export function RightPanelHeader({
       `}
     >
       <Text typography="h2" color="text.slightlyMuted">
-        {title}
+        <UiText text={title} />
       </Text>
       <StickyToggleBtn
         onClick={toggleStickyMode}
@@ -525,7 +528,9 @@ function LicenseFooter({
   return (
     <StyledFooterBox py={3} px={4}>
       <Flex alignItems="center" gap={2}>
-        <Text>{title}</Text>
+        <Text>
+          <UiText text={title} />
+        </Text>
         <IconTooltip position="right" sticky>
           {infoContent}
         </IconTooltip>

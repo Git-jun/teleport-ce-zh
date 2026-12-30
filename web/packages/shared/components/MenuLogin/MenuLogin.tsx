@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import React, {
   ChangeEvent,
   ComponentPropsWithoutRef,
@@ -136,7 +137,7 @@ export const MenuLogin = React.forwardRef<MenuLoginHandle, MenuLoginProps>(
           onClick={onOpen}
           style={style}
         >
-          {props.buttonText || 'Connect'}
+          {props.buttonText || <UiText text="Connect" />}
           <ChevronDown ml={1} size="small" color="text.slightlyMuted" />
         </ButtonComponent>
         <Menu

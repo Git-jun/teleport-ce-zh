@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import { Link } from 'react-router-dom';
 
 import {
@@ -105,7 +106,7 @@ export default function Empty(props: Props) {
                 }}
                 width="100%"
               >
-                Enroll New Resource
+                <UiText text="Enroll New Resource" />
               </ButtonPrimaryBorder>
             }
           />

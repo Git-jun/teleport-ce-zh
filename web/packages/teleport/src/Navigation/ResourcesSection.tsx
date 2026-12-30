@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import { matchPath } from 'react-router';
 import styled from 'styled-components';
 
@@ -447,7 +448,9 @@ export function ResourcesSection({
                   exact={section.exact}
                 >
                   <section.icon size={16} />
-                  <Text typography="body2">{section.title}</Text>
+                  <Text typography="body2">
+                    <UiText text={section.title} />
+                  </Text>
                 </SubsectionItem>
               ))}
 
@@ -473,7 +476,9 @@ export function ResourcesSection({
                   exact={section.exact}
                 >
                   <section.icon size={16} />
-                  <Text typography="body2">{section.title}</Text>
+                  <Text typography="body2">
+                    <UiText text={section.title} />
+                  </Text>
                 </SubsectionItem>
               ))}
           </Box>

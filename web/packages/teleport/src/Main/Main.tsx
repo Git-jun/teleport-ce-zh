@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { WebLanguageProvider } from 'shared/libs/webLocale';
 import {
   createContext,
   ReactNode,
@@ -195,33 +196,37 @@ export function Main(props: MainProps) {
   }));
 
   return (
-    <FeaturesContextProvider value={features}>
-      <TopBar
-        CustomLogo={props.CustomLogo}
-        scopePickerMode={isScopePickerRoute}
-      />
-      <Wrapper>
-        <MainContainer>
-          <Navigation showPoweredByLogo={!!props.CustomLogo} />
-          <InfoGuidePanelProvider>
-            <ContentWrapper>
-              <ContentMinWidth>
-                <BannerList
-                  banners={banners}
-                  customBanners={props.customBanners}
-                  billingBanners={featureFlags.billing && props.billingBanners}
-                  onBannerDismiss={dismissAlert}
-                />
-                <ToastNotifications />
-                <Suspense fallback={null}>
-                  <FeatureRoutes lockedFeatures={ctx.lockedFeatures} />
-                </Suspense>
-              </ContentMinWidth>
-            </ContentWrapper>
-          </InfoGuidePanelProvider>
-        </MainContainer>
-      </Wrapper>
-    </FeaturesContextProvider>
+    <WebLanguageProvider>
+      <FeaturesContextProvider value={features}>
+        <TopBar
+          CustomLogo={props.CustomLogo}
+          scopePickerMode={isScopePickerRoute}
+        />
+        <Wrapper>
+          <MainContainer>
+            <Navigation showPoweredByLogo={!!props.CustomLogo} />
+            <InfoGuidePanelProvider>
+              <ContentWrapper>
+                <ContentMinWidth>
+                  <BannerList
+                    banners={banners}
+                    customBanners={props.customBanners}
+                    billingBanners={
+                      featureFlags.billing && props.billingBanners
+                    }
+                    onBannerDismiss={dismissAlert}
+                  />
+                  <ToastNotifications />
+                  <Suspense fallback={null}>
+                    <FeatureRoutes lockedFeatures={ctx.lockedFeatures} />
+                  </Suspense>
+                </ContentMinWidth>
+              </ContentWrapper>
+            </InfoGuidePanelProvider>
+          </MainContainer>
+        </Wrapper>
+      </FeaturesContextProvider>
+    </WebLanguageProvider>
   );
 }
 

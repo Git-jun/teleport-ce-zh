@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import { Flex, H2, Link, Text, Toggle } from 'design';
 import { P } from 'design/Text/Text';
 import { IconTooltip } from 'design/Tooltip';
@@ -40,7 +41,7 @@ export function AdvancedSearchToggle(props: {
     >
       <Toggle isToggled={props.isToggled} onToggle={props.onToggle}>
         <Text typography="body3" ml={2}>
-          Advanced
+          <UiText text="Advanced" />
         </Text>
       </Toggle>
       <IconTooltip trigger="click">

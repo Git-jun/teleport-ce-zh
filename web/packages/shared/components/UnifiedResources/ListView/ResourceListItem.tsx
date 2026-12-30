@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import { useEffect, useState } from 'react';
 import styled, { css } from 'styled-components';
 
@@ -248,7 +249,11 @@ export function ResourceListItem({
                 min-width: 0;
               `}
             >
-              {resourceType}
+              {resourceType === 'SSH Server' ? (
+                <UiText text="SSH Server" />
+              ) : (
+                resourceType
+              )}
             </Text>
           </HoverTooltip>
         </Flex>

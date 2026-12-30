@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { useWebText } from 'shared/libs/webLocale';
 import React, { useState, type JSX } from 'react';
 import styled from 'styled-components';
 
@@ -42,25 +43,26 @@ import {
   ResourceAvailabilityFilter,
 } from './UnifiedResources';
 
-const sortFieldOptions: SortItem[] = [
-  {
-    label: 'Name',
-    key: 'name',
-    ascendingLabel: 'Name, A - Z',
-    descendingLabel: 'Name, Z - A',
-    ascendingOptionLabel: 'Alphabetical, A - Z',
-    descendingOptionLabel: 'Alphabetical, Z - A',
-  },
-  {
-    label: 'Type',
-    key: 'kind',
-    ascendingLabel: 'Type, A - Z',
-    descendingLabel: 'Type, Z - A',
-    ascendingOptionLabel: 'Alphabetical, A - Z',
-    descendingOptionLabel: 'Alphabetical, Z - A',
-  },
-];
-
+function getSortOptions(t: (value: string) => string): SortItem[] {
+  return [
+    {
+      label: t('Name'),
+      key: 'name',
+      ascendingLabel: t('Name, A - Z'),
+      descendingLabel: t('Name, Z - A'),
+      ascendingOptionLabel: t('Alphabetical, A - Z'),
+      descendingOptionLabel: t('Alphabetical, Z - A'),
+    },
+    {
+      label: t('Type'),
+      key: 'kind',
+      ascendingLabel: t('Type, A - Z'),
+      descendingLabel: t('Type, Z - A'),
+      ascendingOptionLabel: t('Alphabetical, A - Z'),
+      descendingOptionLabel: t('Alphabetical, Z - A'),
+    },
+  ];
+}
 const resourceStatusOptions: { label: string; value: ResourceHealthStatus }[] =
   [
     { label: 'Healthy', value: 'healthy' },
@@ -125,6 +127,8 @@ export function FilterPanel({
   },
   LeftContent = null,
 }: FilterPanelProps) {
+  const t = useWebText();
+  const sortFieldOptions = getSortOptions(t);
   const { sort, kinds, statuses } = params;
 
   const activeSortFieldOption = sortFieldOptions.find(
@@ -187,12 +191,12 @@ export function FilterPanel({
                 )
                 .map(({ kind, disabled }) => ({
                   value: kind as string,
-                  label: getFilterKindName(kind),
+                  label: t(getFilterKindName(kind)),
                   disabled,
                 }))}
               selected={kinds || []}
               onChange={onKindsChanged}
-              label="Types"
+              label={t('Types')}
               tooltip="Filter by resource type"
               buffered
             />
@@ -209,11 +213,11 @@ export function FilterPanel({
           <MultiselectMenu
             options={resourceStatusOptions.map(({ label, value }) => ({
               value,
-              label,
+              label: t(label),
             }))}
             selected={statuses || []}
             onChange={onHealthStatusChange}
-            label="Health Status"
+            label={t('Health Status')}
             tooltip={
               'Health status filter is only available for database and Kubernetes resources. Support for more resource types will be added in the future.'
             }

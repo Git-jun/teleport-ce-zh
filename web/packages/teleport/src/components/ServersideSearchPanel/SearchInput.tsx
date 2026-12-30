@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { useWebText } from 'shared/libs/webLocale';
 import React, { SetStateAction, type JSX } from 'react';
 import styled from 'styled-components';
 
@@ -30,11 +31,12 @@ import {
 
 // Taken from design.dataTable.InputSearch; will be modified later.
 export function SearchInput({ searchValue, setSearchValue, children }: Props) {
+  const t = useWebText();
   return (
     <WrapperBackground>
       <Wrapper>
         <StyledInput
-          placeholder="Search for resources..."
+          placeholder={t('Search for resources...')}
           px={3}
           value={searchValue}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) =>

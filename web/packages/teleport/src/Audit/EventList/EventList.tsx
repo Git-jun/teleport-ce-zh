@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import { UiText } from 'shared/libs/webLocale';
 import { useState } from 'react';
 
 import { ButtonBorder, Flex } from 'design';
@@ -93,7 +94,7 @@ const renderActionCell = (event: Event, onShowDetails: (e: Event) => void) => (
         onClick={() => onShowDetails(event)}
         width="87px"
       >
-        Details
+        <UiText text="Details" />
       </ButtonBorder>
     </Flex>
   </Cell>
