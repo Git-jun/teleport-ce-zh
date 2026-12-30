@@ -45,6 +45,9 @@ var Invalid = errors.New("invalid asset change")
 
 func valid(s string, n int) bool { return len(s) <= n && strings.IndexFunc(s, unicode.IsControl) < 0 }
 func group(s string) bool {
+	if s == "*" || strings.HasPrefix(s, "*/") {
+		return false
+	}
 	parts := strings.Split(s, "/")
 	if len(parts) > 8 {
 		return false

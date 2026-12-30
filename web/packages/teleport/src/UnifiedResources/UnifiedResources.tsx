@@ -77,7 +77,7 @@ export function UnifiedResources() {
   return (
     <FeatureBox px={4}>
       <ResizingResourceWrapper>
-        {!isLeafCluster && <AssetBook key={clusterId} clusterId={clusterId} />}
+        <AssetBook key={clusterId} clusterId={clusterId} isLeaf={isLeafCluster}>
         <SamlAppActionProvider>
           <ClusterResources
             key={clusterId} // when the current cluster changes, remount the component
@@ -85,6 +85,7 @@ export function UnifiedResources() {
             isLeafCluster={isLeafCluster}
           />
         </SamlAppActionProvider>
+        </AssetBook>
       </ResizingResourceWrapper>
     </FeatureBox>
   );

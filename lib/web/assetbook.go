@@ -32,8 +32,11 @@ func (h *Handler) assetBook(w http.ResponseWriter, r *http.Request, _ httprouter
 	if err != nil {
 		return nil, trace.Wrap(err)
 	}
-	if cluster.GetName() != h.auth.clusterName || !slices.Contains(identity.Groups, "asset-inventory-admin") {
-		return nil, trace.AccessDenied("asset-inventory-admin required on root cluster")
+	if cluster.GetName() != h.auth.clusterName {
+		return nil, trace.AccessDenied("inventory requires root cluster")
+	}
+	if !slices.Contains(identity.Groups, "asset-inventory-admin") {
+		return nil, trace.AccessDenied("session missing asset-inventory-admin; sign out and sign in again after a role change")
 	}
 	var c assetbook.Change
 	d := json.NewDecoder(http.MaxBytesReader(w, r.Body, 65536))

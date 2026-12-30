@@ -35,7 +35,48 @@ import {
 } from 'teleport/Discover/Shared/useJoinTokenSuspender';
 import { ResourceLabel } from 'teleport/services/agents';
 import { Node } from 'teleport/services/nodes';
-import { inventory } from 'teleport/UnifiedResources/AssetBook';
+import { inventory, inventoryError } from 'teleport/UnifiedResources/AssetBook';
+import styled from 'styled-components';
+const EnrollmentFields = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  align-items: start;
+  label {
+    display: grid;
+    gap: 8px;
+    font-weight: 500;
+  }
+  input,
+  select,
+  button {
+    background: transparent;
+    color: inherit;
+    border: 1px solid #8794aa88;
+    border-radius: 7px;
+    padding: 10px;
+    font: inherit;
+    min-width: 0;
+  }
+  button {
+    cursor: pointer;
+  }
+  input:focus,
+  select:focus {
+    outline: 2px solid #9587ff;
+  }
+  option {
+    color: CanvasText;
+    background: Canvas;
+  }
+  [role='alert'] {
+    grid-column: 1/-1;
+  }
+  small {
+    opacity: 0.8;
+    font-weight: 400;
+  }
+`;
 import useStickyClusterId from 'teleport/useStickyClusterId';
 
 import {
@@ -59,6 +100,34 @@ export default function Container(props: AgentStepProps) {
   const [groups, setGroups] = useState<string[]>([]);
   const [loadError, setLoadError] = useState('');
   const { clusterId, isLeafCluster } = useStickyClusterId();
+  const [reload, refreshGroups] = useState(0);
+  const [loading, setLoading] = useState(false);
+  useEffect(() => {
+    if (isLeafCluster || !clusterId) return;
+    let live = true;
+    setLoading(true);
+    setLoadError('');
+    inventory(clusterId)
+      .then((b) => {
+        if (live) {
+          setGroups(b.Groups);
+          setGroup((g) => (b.Groups.includes(g) ? g : ''));
+        }
+      })
+      .catch((e) => {
+        if (live) {
+          setGroup('');
+          setGroups([]);
+          setLoadError(inventoryError(e));
+        }
+      })
+      .finally(() => {
+        if (live) setLoading(false);
+      });
+    return () => {
+      live = false;
+    };
+  }, [clusterId, isLeafCluster, reload]);
   const invalid =
     nodeName !== '' && !/^[A-Za-z0-9][A-Za-z0-9.-]{0,252}$/.test(nodeName);
 
@@ -102,58 +171,71 @@ export default function Container(props: AgentStepProps) {
       >
         <Heading />
         <StyledBox mb={3}>
-          <label>
-            {uiLabel('Node name (optional)', '节点名称（留空使用系统主机名）')}{' '}
-            <input
-              disabled={showScript}
-              maxLength={253}
-              value={nodeName}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="web-01"
-            />
-          </label>
-          {invalid && (
-            <p role="alert">
+          <EnrollmentFields>
+            <label>
               {uiLabel(
-                'Use letters, digits, dots and hyphens. Start with a letter or digit.',
-                '仅支持英文字母、数字、点和短横线，以字母或数字开头。'
-              )}
-            </p>
-          )}
-          {!isLeafCluster && (
-            <p>
-              <button
-                type="button"
+                'Node name (optional)',
+                '节点名称（留空使用系统主机名）'
+              )}{' '}
+              <input
                 disabled={showScript}
-                onClick={async () => {
-                  try {
-                    setGroups((await inventory(clusterId)).Groups);
-                    setLoadError('');
-                  } catch {
-                    setLoadError(
-                      uiLabel(
-                        'Inventory unavailable or not authorized',
-                        '分组不可用或无管理权限'
-                      )
-                    );
-                  }
-                }}
-              >
-                {uiLabel('Load groups', '加载分组')}
-              </button>{' '}
-              <select
-                disabled={showScript}
-                value={group}
-                onChange={(e) => setGroup(e.target.value)}
-              >
-                <option value="">{uiLabel('No assignment', '暂不分组')}</option>
-                {groups.map((g) => (
-                  <option key={g}>{g}</option>
-                ))}
-              </select>{' '}
-              {loadError}
-            </p>
-          )}
+                maxLength={253}
+                value={nodeName}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="web-01"
+              />
+            </label>
+            {invalid && (
+              <p role="alert">
+                {uiLabel(
+                  'Use letters, digits, dots and hyphens. Start with a letter or digit.',
+                  '仅支持英文字母、数字、点和短横线，以字母或数字开头。'
+                )}
+              </p>
+            )}
+            {!isLeafCluster && (
+              <div>
+                <label>
+                  {uiLabel('Asset group', '所属分组')}
+                  <select
+                    disabled={showScript || loading || !!loadError}
+                    value={group}
+                    onChange={(e) => setGroup(e.target.value)}
+                  >
+                    <option value="">
+                      {uiLabel('No assignment', '暂不分组')}
+                    </option>
+                    {groups.map((g) => (
+                      <option key={g}>{g}</option>
+                    ))}
+                  </select>
+                </label>
+                <button
+                  type="button"
+                  disabled={showScript || loading}
+                  onClick={() => refreshGroups((n) => n + 1)}
+                >
+                  {loading
+                    ? uiLabel('Loading', '正在加载')
+                    : uiLabel('Refresh groups', '刷新分组')}
+                </button>
+                {loadError ? (
+                  <p role="alert">{loadError}</p>
+                ) : (
+                  <small>
+                    {loading
+                      ? ''
+                      : groups.length
+                        ? uiLabel(
+                            'Assigned on Next after detection',
+                            '检测到节点后点击下一步完成分组'
+                          )
+                        : uiLabel('No groups yet', '暂无分组，可稍后分配')}
+                  </small>
+                )}
+              </div>
+            )}
+          </EnrollmentFields>
         </StyledBox>
         <StepOne {...commonProps} processing={invalid} />
         {showScript && !invalid && (
