@@ -402,6 +402,7 @@ export const zh: Readonly<Record<string, string>> = {
   Audit: '审计',
   'Audit Events': '审计事件',
   'Audit Log': '审计日志',
+  'Daily Audit': '每日审计大屏',
   Auth: '认证',
   'Auth Conn.': '认证连接器',
   'Auth Connector': '认证连接器',

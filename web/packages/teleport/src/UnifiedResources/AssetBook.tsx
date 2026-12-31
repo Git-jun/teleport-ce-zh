@@ -337,6 +337,7 @@ export function AssetBook({
           >
             {t('SSH inventory', 'SSH 资产分组管理')}
           </button>
+          <a href="https://goteleport.com/download/client-tools/" target="_blank" rel="noopener noreferrer">{t('Download tsh','下载 tsh')} · macOS / Windows / Linux ↗</a>
           {open && (
             <a href="/web/discover">+ {t('Enroll resource', '接入新资源')}</a>
           )}

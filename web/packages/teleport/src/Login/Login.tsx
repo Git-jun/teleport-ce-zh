@@ -76,6 +76,7 @@ export function LoginComponent({
           <LogoHero />
           <div style={{ textAlign: 'center' }}>
             <WebLanguageSwitch />
+            <div style={{marginTop:12,fontSize:14}}><a style={{color:'inherit',textDecoration:'underline'}} href="https://goteleport.com/download/client-tools/" target="_blank" rel="noopener noreferrer">{uiLabel('Download tsh','下载 tsh 客户端')} · macOS / Windows / Linux ↗</a></div>
           </div>
         </Box>
       </div>

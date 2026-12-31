@@ -1,0 +1,19 @@
+[Unit]
+Description=Teleport local daily audit summary
+After=teleport.service
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/teleport-daily.env
+ExecStart=/usr/local/bin/teleport-daily
+StateDirectory=teleport-daily
+StateDirectoryMode=0700
+UMask=0077
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+TimeoutStartSec=300
+MemoryMax=384M

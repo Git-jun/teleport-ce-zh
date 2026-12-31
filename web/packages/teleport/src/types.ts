@@ -96,6 +96,7 @@ export enum NavTitle {
   // Activity
   SessionRecordings = 'Session Recordings',
   AuditLog = 'Audit Log',
+  AuditDaily = 'Daily Audit',
 
   // Billing
   // Deprecated, safe to remove after https://github.com/gravitational/teleport.e/pull/7952 merges

@@ -708,6 +708,13 @@ export class FeatureRecordings implements TeleportFeature {
   };
 }
 
+import DailyAudit from './Audit/DailyAudit';
+export class FeatureDailyAudit implements TeleportFeature {
+  category = NavigationCategory.Audit;
+  route = {title:'Daily Audit',path:cfg.routes.audit+'-daily',component:DailyAudit};
+  hasAccess(flags: FeatureFlags){return flags.audit;}
+  navigationItem={title:NavTitle.AuditDaily,icon:ListThin,getLink(clusterId:string){return cfg.getAuditRoute(clusterId)+'-daily';},searchableTags:['Daily Audit','每日审计大屏']};
+}
 export class FeatureAudit implements TeleportFeature {
   category = NavigationCategory.Audit;
 
@@ -997,6 +1004,7 @@ export function getOSSFeatures(): TeleportFeature[] {
     new FeatureWorkloadIdentity(),
 
     // - Audit
+    new FeatureDailyAudit(),
     new FeatureAudit(),
     new FeatureRecordings(),
     new FeatureSessions(),
