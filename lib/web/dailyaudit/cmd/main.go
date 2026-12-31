@@ -54,6 +54,13 @@ func analyze(ctx context.Context, c dailyaudit.Counts) (string, error) {
 	return text, nil
 }
 func main() {
+	if len(os.Args) == 2 && os.Args[1] == "sessions" {
+		if dailyaudit.RunSessions() != nil {
+			fmt.Fprintln(os.Stderr, "session audit processing failed")
+			os.Exit(1)
+		}
+		return
+	}
 	if e := generate(); e != nil {
 		fmt.Fprintln(os.Stderr, "daily audit failed:", e)
 		os.Exit(1)

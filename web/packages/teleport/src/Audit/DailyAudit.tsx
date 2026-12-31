@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { useState, useEffect } from 'react';
+import { SessionOverview } from './SessionOverview';
 import { CommandList, EngineSettings } from './AuditTools';
 import styled from 'styled-components';
 import { uiLabel as t } from 'design/uiLabel';
@@ -337,7 +338,7 @@ export default function DailyAudit() {
                     ? '模型不可用或数据不完整，已回退'
                     : r.AI === 'ok'
                       ? 'AI 仅供参考'
-                      : 'AI 分析仅在生成日报时执行'}
+                      : '日报零点生成 · 单次会话分析见下方'}
               </small>
               <EngineSettings cluster={clusterId} />
               <small>
@@ -353,6 +354,7 @@ export default function DailyAudit() {
               )}
             </section>
           </div>
+          <SessionOverview key={clusterId+day+tick} cluster={clusterId} day={day} />
           <section>
             <header>
               <h3>用户与目标主机</h3>

@@ -27,7 +27,7 @@ var sensitive = regexp.MustCompile(`(?i)pass(w(or)?d|phrase)?|secret|token|api.?
 var sessionID = regexp.MustCompile(`^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$`)
 
 func display(cmd string) string {
-	if sensitive.MatchString(cmd) {
+	if sensitive.MatchString(cmd) || configAccess.MatchString(cmd) {
 		return "[含敏感参数，整条隐藏]"
 	}
 	r := []rune(strings.Map(func(c rune) rune {

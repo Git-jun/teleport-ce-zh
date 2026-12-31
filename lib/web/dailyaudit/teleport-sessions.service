@@ -1,0 +1,19 @@
+[Unit]
+Description=Analyze anonymous SSH action sequences
+After=teleport.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/teleport-daily sessions
+StateDirectory=teleport-daily
+StateDirectoryMode=0700
+UMask=0077
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+TimeoutStartSec=240
+MemoryMax=384M
+Nice=10

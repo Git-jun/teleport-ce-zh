@@ -67,6 +67,9 @@ func Build(ctx context.Context, root, day string) (Report, error) {
 	return scanDay(ctx, root, day, nil)
 }
 func scanDay(ctx context.Context, root, day string, visit func(event, string, string)) (Report, error) {
+	return scanSessions(ctx, root, day, visit, nil)
+}
+func scanSessions(ctx context.Context, root, day string, visit func(event, string, string), lifecycle func(event)) (Report, error) {
 	start, err := Parse(day)
 	r := Report{Day: day, Generated: time.Now().UTC().Format(time.RFC3339), AI: "live", Pairs: []Pair{}, Hits: []Hit{}}
 	if err != nil {
@@ -105,7 +108,13 @@ func scanDay(ctx context.Context, root, day string, visit func(event, string, st
 				if e.Time.Before(start) || !e.Time.Before(end) || e.Proto != "" && e.Proto != "ssh" {
 					continue
 				}
-				if e.Event != "exec" && e.Event != "session.start" && e.Event != "session.command" {
+				if e.Event != "exec" && e.Event != "session.start" && e.Event != "session.command" && e.Event != "session.end" {
+					continue
+				}
+				if e.Event == "session.end" {
+					if lifecycle != nil {
+						lifecycle(e)
+					}
 					continue
 				}
 				if e.ID == "" && e.Host == "" {
@@ -142,6 +151,9 @@ func scanDay(ctx context.Context, root, day string, visit func(event, string, st
 				}
 				r.Hours[e.Time.In(Zone).Hour()]++
 				if e.Event == "session.start" {
+					if lifecycle != nil {
+						lifecycle(e)
+					}
 					p.Sessions++
 					r.Sessions++
 					continue

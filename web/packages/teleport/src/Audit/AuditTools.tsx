@@ -226,7 +226,7 @@ function EngineForm({
       const res = await api.post(url, { Action: action, Config });
       if (action === 'test') show(res);
       else {
-        saved(res.Enabled ? '已保存 · 下次零点启用' : '已保存 · 自动分析关闭');
+        saved(res.Enabled ? '已保存 · 新会话及零点日报自动分析已启用' : '已保存 · 自动分析关闭');
         close();
       }
     } catch (e) {
@@ -285,7 +285,7 @@ function EngineForm({
               checked={form.Enabled}
               onChange={(e) => set({ ...form, Enabled: e.target.checked })}
             />
-            每日 00:00 自动分析前一天的匿名统计
+            启用新会话结束后分析和每日 00:00 日报（仅发送匿名动作类别、顺序、次数及风险标签，按调用计费）
           </label>
           <small>
             测试仅发送固定算术问题，可能产生少量调用费用。更换地址须重新输入密钥。保存不会立即调用模型。

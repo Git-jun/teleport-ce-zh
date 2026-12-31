@@ -41,6 +41,13 @@ func (h *Handler) dailyAudit(w http.ResponseWriter, r *http.Request, _ httproute
 	default:
 		return nil, trace.LimitExceeded("retry later")
 	}
+	if r.URL.Query().Get("view") == "sessions" {
+		result, err := dailyaudit.SessionView(ctx, r.URL.Query().Get("day"))
+		if err != nil {
+			return nil, trace.BadParameter("session report unavailable")
+		}
+		return result, nil
+	}
 	if r.URL.Query().Get("view") == "commands" {
 		items, err := dailyaudit.Details(ctx, r.URL.Query())
 		if err != nil {

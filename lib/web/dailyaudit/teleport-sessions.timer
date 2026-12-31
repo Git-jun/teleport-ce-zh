@@ -1,0 +1,8 @@
+[Unit]
+Description=Check completed Teleport sessions
+[Timer]
+OnBootSec=1min
+OnUnitInactiveSec=60s
+AccuracySec=5s
+[Install]
+WantedBy=timers.target
