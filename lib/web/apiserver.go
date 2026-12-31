@@ -983,6 +983,7 @@ func (h *Handler) bindDefaultEndpoints() {
 
 	// Audit events handlers.
 	h.GET("/webapi/sites/:site/audit-daily", h.WithClusterAuth(h.dailyAudit))
+	h.POST("/webapi/sites/:site/audit-engine", h.WithClusterAuth(h.dailyEngine))
 	h.GET("/webapi/sites/:site/events/search", h.WithClusterAuth(h.clusterSearchEvents))                 // search site events
 	h.GET("/webapi/sites/:site/events/search/sessions", h.WithClusterAuth(h.clusterSearchSessionEvents)) // search site session events
 

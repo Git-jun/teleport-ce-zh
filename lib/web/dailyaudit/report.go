@@ -44,6 +44,7 @@ type event struct {
 	ID                                 string          `json:"server_id"`
 	UID                                string          `json:"uid"`
 	SID                                string          `json:"sid"`
+	Return                             json.RawMessage `json:"return_code"`
 	Exit                               json.RawMessage `json:"exitCode"`
 	Path                               string          `json:"path"`
 	Argv                               []string        `json:"argv"`
@@ -63,6 +64,9 @@ var rules = []struct {
 
 func Parse(day string) (time.Time, error) { return time.ParseInLocation(time.DateOnly, day, Zone) }
 func Build(ctx context.Context, root, day string) (Report, error) {
+	return scanDay(ctx, root, day, nil)
+}
+func scanDay(ctx context.Context, root, day string, visit func(event, string, string)) (Report, error) {
 	start, err := Parse(day)
 	r := Report{Day: day, Generated: time.Now().UTC().Format(time.RFC3339), AI: "live", Pairs: []Pair{}, Hits: []Hit{}}
 	if err != nil {
@@ -149,6 +153,9 @@ func Build(ctx context.Context, root, day string) (Report, error) {
 				if cmd == "" {
 					r.Missing++
 					continue
+				}
+				if visit != nil {
+					visit(e, cmd, at)
 				}
 				p.Commands++
 				r.Commands++

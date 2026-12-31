@@ -76,7 +76,21 @@ func generate() error {
 	}
 	r.Archived = true
 	r.AI = "disabled"
-	if os.Getenv("AUDIT_AI_ENABLED") == "true" {
+	engine, configErr := dailyaudit.LoadEngine()
+	if configErr != nil {
+		r.AI = "failed"
+	} else if engine.Version > 0 {
+		if engine.Enabled {
+			r.AI = "failed"
+			if r.Files > 0 && r.Skipped == 0 {
+				stats, _ := json.Marshal(r.Counts)
+				if text, err := engine.Chat(ctx, "用中文基于匿名 SSH 统计给出不超过250字的审计结论和复核建议。命令事件不等于输入行，规则命中不等于成功，缺少事件不代表安全。禁止提供可执行命令。", string(stats)); err == nil {
+					r.Summary = text
+					r.AI = "ok"
+				}
+			}
+		}
+	} else if os.Getenv("AUDIT_AI_ENABLED") == "true" {
 		r.AI = "failed"
 		if r.Files > 0 && r.Skipped == 0 {
 			if text, err := analyze(ctx, r.Counts); err == nil {

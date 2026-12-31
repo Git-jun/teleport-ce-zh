@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { useState, useEffect } from 'react';
+import { CommandList, EngineSettings } from './AuditTools';
 import styled from 'styled-components';
 import { uiLabel as t } from 'design/uiLabel';
 import cfg from 'teleport/config';
@@ -188,6 +189,7 @@ const date = (offset = 0) =>
 export default function DailyAudit() {
   const { clusterId, isLeafCluster } = useStickyClusterId();
   const [day, choose] = useState(() => date());
+  const [scope, details] = useState<Partial<Pair>>();
   const [tick, refresh] = useState(0);
   const [r, set] = useState<Report>();
   const [err, fail] = useState('');
@@ -292,6 +294,9 @@ export default function DailyAudit() {
                     ? [r.Users, r.Hosts, r.Sessions, r.Commands, r.Risks][i]
                     : '—'}
                 </strong>
+                {i === 3 && (
+                  <button onClick={() => details({})}>查看命令明细 ↗</button>
+                )}
                 {i === 4 && <small>其中高风险 {r.High} 条</small>}
               </article>
             ))}
@@ -334,13 +339,18 @@ export default function DailyAudit() {
                       ? 'AI 仅供参考'
                       : 'AI 分析仅在生成日报时执行'}
               </small>
-              <details>
-                <summary>AI 配置与数据范围</summary>管理员在服务端
-                /etc/teleport-daily.env 设置
-                AUDIT_AI_ENABLED、AUDIT_AI_URL、AUDIT_AI_MODEL、AUDIT_AI_KEY。仅向指定
-                HTTPS
-                接口发送数字统计与固定规则类别，不发送用户名、机器、原始命令或录像。
-              </details>
+              <EngineSettings cluster={clusterId} />
+              <small>
+                日报仅发送匿名统计和固定风险类别，不发送用户名、机器、原始命令或录像。
+              </small>
+              {scope && (
+                <CommandList
+                  cluster={clusterId}
+                  day={day}
+                  scope={scope}
+                  close={() => details(undefined)}
+                />
+              )}
             </section>
           </div>
           <section>
@@ -379,7 +389,15 @@ export default function DailyAudit() {
                     <td title={p.ID}>{p.Host}</td>
                     <td>{p.Login || '—'}</td>
                     <td>{p.Sessions}</td>
-                    <td>{p.Commands}</td>
+                    <td>
+                      {p.Commands ? (
+                        <button onClick={() => details(p)}>
+                          {p.Commands} · 明细
+                        </button>
+                      ) : (
+                        '0'
+                      )}
+                    </td>
                     <td>{p.Risks ? <mark>{p.Risks}</mark> : '—'}</td>
                     <td>{p.Last}</td>
                   </tr>
